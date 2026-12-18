@@ -179,6 +179,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 .access-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
 .callbar a,.callbar a.naver{padding:13px 2px;font-size:clamp(14px,4vw,16px);line-height:1.5}
 .callbar{bottom:calc(12px + env(safe-area-inset-bottom))}
+#fees,#case,#stay{scroll-margin-top:120px}
 </style>
 </head>
 <body>
@@ -351,7 +352,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
         <li><b>진료 · 상담</b><span>촉진 검사와 관절 엑스레이로 기수와 뼈 정렬을 확인하고, 수술이 필요한지부터 설명합니다.</span></li>
         <li><b>수술 전 검사</b><span>흉복부 · 관절 방사선, 혈액검사(혈청화학 17종, CRP, CBC)를 기본으로 합니다. 노령견이나 심장 질환이 의심되면 심장 검사를 더합니다.</span></li>
         <li><b>마취 · 수술</b><span>호흡마취기(Dräger Atlan)와 환자 모니터로 마취 중 상태를 계속 확인하고, C-Arm(실시간 엑스레이)으로 뼈와 핀 위치를 보며 수술합니다.</span></li>
-        <li><b>당일 퇴원 원칙</b><span>수술 당일 퇴원이 원칙입니다. 당일 집에서 돌보기 어렵거나 퇴원 시간에 맞춰 방문하기 어려우시면 최대 1박 2일까지 입원이 가능합니다. 수술 전에 미리 문의해 주세요. 15kg 이하이고 월·목·금요일에 수술하는 경우에 한하며, 노령견이나 기저질환이 있는 경우 입원이 어려울 수 있습니다.</span></li>
+        <li id="stay"><b>당일 퇴원 원칙</b><span>수술 당일 퇴원이 원칙입니다. 당일 집에서 돌보기 어렵거나 퇴원 시간에 맞춰 방문하기 어려우시면 최대 1박 2일까지 입원이 가능합니다. 수술 전에 미리 문의해 주세요. 15kg 이하이고 월·목·금요일에 수술하는 경우에 한하며, 노령견이나 기저질환이 있는 경우 입원이 어려울 수 있습니다.</span></li>
         <li><b>재진 · 회복 관리</b><span>정형외과 수술 후 3개월 동안 방사선 촬영은 무료입니다. 필요하면 레이저 재활과 관절 주사를 함께 안내합니다.</span></li>
       </ol>
       <h3 style="margin-top:28px">수술에 쓰는 장비</h3>
@@ -368,7 +369,16 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
         </table>
       </div>
       <p class="quote"><b>재발 시 재수술 기준:</b> 본원에서 슬개골 탈구 수술 후 1년 이내에 재발하면, 재진단 결과에 따라 추가 비용 없이 재수술해 드립니다. 외부 요인에 의한 재발은 치료비가 발생할 수 있습니다.</p>
-      <p class="muted" style="margin-top:14px;font-size:15px">수술 비용은 체중과 필요한 술식에 따라 정해져 있으며, 상담 때 포함 항목을 하나씩 설명해 드립니다.</p>
+      <details id="fees">
+        <summary>수술 비용은 어떻게 결정되나요?</summary>
+        <p>수술 비용은 체중과 필요한 술식에 따라 정해집니다. 상담 때 예상 비용과 기본 비용에 포함되는 항목, 별도 비용이 들 수 있는 경우를 설명해 드립니다.</p>
+        <ul>
+          <li><b>수술 전</b> · 혈액검사와 방사선 검사 등 필요한 검사</li>
+          <li><b>수술 당일</b> · 마취와 모니터링, 수술 방법에 따른 핀이나 플레이트 등 고정 재료</li>
+          <li><b>수술 후</b> · 처방약, 재진 및 추가 처치</li>
+        </ul>
+        <p>본원 정형외과 수술 후 3개월 동안 방사선 촬영은 무료입니다.</p>
+      </details>
     </div>
   </section>
 
