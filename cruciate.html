@@ -96,26 +96,9 @@ img{max-width:100%;height:auto;display:block}
 .wrap{max-width:960px;margin:0 auto;padding:0 16px}
 
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px;max-width:1080px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;white-space:nowrap}
 .brand img{height:34px;width:auto}
 .brand b{color:var(--brand)}
-nav.links{display:flex;gap:20px;font-size:15px}
-nav.links a{text-decoration:none;color:var(--muted)}
-nav.links a:hover{color:var(--ink)}
-.call-mini{display:none;text-decoration:none;font-weight:700;color:var(--brand);font-size:15px}
-@media (max-width:820px){nav.links{display:none}.call-mini{display:inline}}
-/* nav v2: 2단 헤더, 칸 나눈 메뉴 */
-header.top .wrap{height:auto;flex-wrap:wrap;padding-top:6px;row-gap:4px}
-header.top .brand{min-height:46px}
-.call-mini{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
-nav.links{order:3;flex:1 0 100%;display:flex;gap:0;font-size:15px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-nav.links::-webkit-scrollbar{display:none}
-nav.links a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;white-space:nowrap;color:var(--ink);font-weight:600;border-right:1px solid var(--line);transition:background .15s,color .15s}
-nav.links a:first-child{border-left:1px solid var(--line)}
-nav.links a:hover,nav.links a:focus-visible{background:var(--brand);color:#fff}
-body section{scroll-margin-top:112px}
-@media (max-width:820px){nav.links{display:flex;font-size:14px;margin:0 -16px;padding:0 16px;width:calc(100% + 32px);flex-basis:calc(100% + 32px)}nav.links a{flex:0 0 auto;padding:0 12px;min-height:42px}}
 
 .crumb{font-size:14px;color:var(--muted);padding-top:22px}
 .crumb a{color:var(--muted)}
@@ -194,21 +177,49 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 .guide-links a:hover,.guide-links a:focus-visible{border-color:var(--brand)}
 @media(max-width:600px){.guide-links{display:grid;grid-template-columns:1fr 1fr}.guide-links a{display:flex;align-items:center;font-size:14px;padding:10px}}
 </style>
+<link rel="stylesheet" href="navigation.css">
+<script defer src="navigation.js"></script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="images/logo.png" alt="쿨펫외과동물병원 로고"><span><b>쿨펫</b> 외과동물병원</span></a>
-    <nav class="links" aria-label="주요 메뉴">
-      <a href="./">홈</a>
-      <a href="#what">십자인대 파열이란</a>
-      <a href="#surgery">수술 방법</a>
-      <a href="#care">수술 전후</a>
-      <a href="#faq">자주 묻는 질문</a>
-      <a href="patella.html">슬개골 클리닉</a>
+    <a class="brand" href="./" aria-label="쿨펫외과동물병원 홈"><img src="images/logo.png" alt=""><span><b>쿨펫</b> 외과동물병원</span></a>
+    <nav class="primary-nav" aria-label="주요 메뉴">
+      <a href="./#clinics">수술 안내</a>
+      <a href="cases.html">수술 사례</a>
+      <a href="director.html">원장 소개</a>
+      <a href="./#visit">오시는 길</a>
     </nav>
-    <a class="call-mini" href="tel:031-911-9975">031-911-9975</a>
+    <details class="site-menu">
+      <summary><span aria-hidden="true"></span>전체 메뉴</summary>
+      <nav aria-label="전체 메뉴">
+        <div><strong>정형외과</strong>
+          <a href="patella.html">슬개골 탈구</a>
+          <a href="cruciate.html">십자인대 파열</a>
+          <a href="hip.html">고관절</a>
+          <a href="fracture.html">골절</a>
+        </div>
+        <div><strong>무릎 수술</strong>
+          <a href="tplo.html">TPLO</a>
+          <a href="small-dog-tplo.html">소형견 hTPLO</a>
+          <a href="patella-cruciate.html">슬개골·십자인대 동시 수술</a>
+          <a href="cases.html">수술 사례</a>
+        </div>
+        <div><strong>진료 안내</strong>
+          <a href="./#decision">수술 판단 기준</a>
+          <a href="general-surgery.html">일반외과</a>
+          <a href="stone.html">결석 수술</a>
+          <a href="./#checkup">건강검진</a>
+        </div>
+        <div><strong>병원 안내</strong>
+          <a href="director.html">원장 소개</a>
+          <a href="./#tour">병원 둘러보기</a>
+          <a href="./#faq">자주 묻는 질문</a>
+          <a href="./#visit">진료시간·오시는 길</a>
+        </div>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -221,7 +232,9 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
       <p class="lead">본원에서는 십자인대 파열 수술에 <b>TPLO를 우선</b>합니다. 다리 기형으로 경골 교정 절골술(PTO)이 필요한 경우에는 <b>TPLO 대신 CTWO</b>를 시행합니다.<br>십자인대가 완전히 파열된 경우에는 손상된 측부인대의 회복을 돕기 위해 <b>ECS를 추가</b>합니다.</p>
       <p class="muted">3kg 이하 소형견부터 45kg 대형견까지, 십자인대 수술(TPLO · CTWO)을 누적 500건 이상 진행했습니다.</p>
       <p class="muted" style="font-size:15px">진료 월 · 화 · 목 · 금 · 토 10:00 ~ 19:00 (수 · 일 휴진) · 수술시간 오후 2~4시 · 수술 당일 퇴원 원칙 · 전화 <a href="tel:031-911-9975">031-911-9975</a></p>
-      <ul class="toc">
+      <details class="page-index">
+        <summary>이 페이지 목차</summary>
+        <ul class="toc">
         <li><a href="cases.html#tplo">십자인대 수술 사례</a></li>
         <li><a href="#what">십자인대 파열이란</a></li>
         <li><a href="#sign">증상과 진단</a></li>
@@ -231,6 +244,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
         <li><a href="#care">수술 전 검사 · 회복 일정</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
       </ul>
+      </details>
     </div>
   </div>
 

@@ -55,18 +55,48 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="navigation.css">
+<script defer src="navigation.js"></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="images/logo.png" alt="쿨펫외과동물병원 로고"><span><b>쿨펫</b> 외과동물병원</span></a>
-    <nav class="links" aria-label="주요 메뉴">
-      <a href="tplo.html" aria-label="TPLO 수술"><span>TPLO 수술</span><span class="short">TPLO</span></a>
-      <a href="small-dog-tplo.html" aria-current="page" aria-label="소형견 hTPLO"><span>소형견 hTPLO</span><span class="short">hTPLO</span></a>
-      <a href="patella-cruciate.html" aria-label="슬개골·십자인대 동시 수술"><span>슬개골·십자인대 동시 수술</span><span class="short">동시 수술</span></a>
-      <a href="director.html" aria-label="노현준 대표원장"><span>노현준 대표원장</span><span class="short">원장 소개</span></a>
+    <a class="brand" href="./" aria-label="쿨펫외과동물병원 홈"><img src="images/logo.png" alt=""><span><b>쿨펫</b> 외과동물병원</span></a>
+    <nav class="primary-nav" aria-label="주요 메뉴">
+      <a href="./#clinics">수술 안내</a>
+      <a href="cases.html">수술 사례</a>
+      <a href="director.html">원장 소개</a>
+      <a href="./#visit">오시는 길</a>
     </nav>
-    <a class="call-mini" href="tel:031-911-9975">031-911-9975</a>
+    <details class="site-menu">
+      <summary><span aria-hidden="true"></span>전체 메뉴</summary>
+      <nav aria-label="전체 메뉴">
+        <div><strong>정형외과</strong>
+          <a href="patella.html">슬개골 탈구</a>
+          <a href="cruciate.html">십자인대 파열</a>
+          <a href="hip.html">고관절</a>
+          <a href="fracture.html">골절</a>
+        </div>
+        <div><strong>무릎 수술</strong>
+          <a href="tplo.html">TPLO</a>
+          <a href="small-dog-tplo.html">소형견 hTPLO</a>
+          <a href="patella-cruciate.html">슬개골·십자인대 동시 수술</a>
+          <a href="cases.html">수술 사례</a>
+        </div>
+        <div><strong>진료 안내</strong>
+          <a href="./#decision">수술 판단 기준</a>
+          <a href="general-surgery.html">일반외과</a>
+          <a href="stone.html">결석 수술</a>
+          <a href="./#checkup">건강검진</a>
+        </div>
+        <div><strong>병원 안내</strong>
+          <a href="director.html">원장 소개</a>
+          <a href="./#tour">병원 둘러보기</a>
+          <a href="./#faq">자주 묻는 질문</a>
+          <a href="./#visit">진료시간·오시는 길</a>
+        </div>
+      </nav>
+    </details>
   </div>
 </header>
 
