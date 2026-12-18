@@ -365,6 +365,10 @@ section,#parking{scroll-margin-top:110px}
   .journey li span{grid-column:1/-1}
   section{padding-block:44px}
 }
+.guide-links{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.guide-links a{padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-weight:700;text-decoration:none}
+.guide-links a:hover,.guide-links a:focus-visible{border-color:var(--brand)}
+@media(max-width:600px){.guide-links{display:grid;grid-template-columns:1fr 1fr}.guide-links a{display:flex;align-items:center;font-size:14px;padding:10px}}
 </style>
 </head>
 <body>
@@ -440,7 +444,7 @@ section,#parking{scroll-margin-top:110px}
       <div>
         <h3>노현준 대표원장</h3>
         <p>슬개골 탈구와 십자인대 파열을 함께 교정하는 수술 방법을 비교해 국제학술지 <i>Animals</i>에 발표했습니다. 수의정형외과 아카데미에서는 TPLO 합병증을 강의했습니다.</p>
-        <a href="#doctor">원장 소개와 연구 실적 보기 →</a>
+        <a href="director.html">원장 소개와 연구 실적 보기 →</a>
       </div>
     </div>
   </section>
@@ -462,6 +466,10 @@ section,#parking{scroll-margin-top:110px}
     <div class="wrap">
       <p class="kicker">SURGERY</p>
       <h2>수술 분야</h2>
+      <div class="guide-links"><a href="tplo.html">TPLO 수술 →</a>
+        <a href="small-dog-tplo.html">소형견 hTPLO →</a>
+        <a href="patella-cruciate.html">슬개골·십자인대 동시 수술 →</a>
+        <a href="director.html">노현준 대표원장 →</a></div>
       <p class="sub">다른 동물병원에서도 수술을 의뢰하는 정형외과 수술 특화 병원입니다.</p>
       <div class="grid">
         <article class="card">
@@ -477,7 +485,7 @@ section,#parking{scroll-margin-top:110px}
         <article class="card">
           <span class="tag">정형외과</span>
           <h3>슬개골 탈구 + 십자인대 동시 교정</h3>
-          <p>두 질환이 함께 있는 경우, 아이의 뼈 모양과 상태에 따라 한 번의 수술로 동시에 교정할 수 있는지 상담해 드립니다.</p>
+          <p>두 질환이 함께 있는 경우, 아이의 뼈 모양과 상태에 따라 한 번의 수술로 동시에 교정할 수 있는지 상담해 드립니다. <a href="patella-cruciate.html">동시 수술 방법과 연구 결과 보기</a></p>
         </article>
         <article class="card">
           <span class="tag">정형외과</span>
