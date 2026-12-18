@@ -186,6 +186,8 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 .callbar{bottom:calc(12px + env(safe-area-inset-bottom))}
 #fees,#case,#stay{scroll-margin-top:120px}
 </style>
+<link rel="stylesheet" href="cases.css">
+<script defer src="cases.js"></script>
 </head>
 <body>
 
@@ -210,8 +212,9 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
     <p class="crumb"><a href="./">쿨펫외과동물병원</a> › 골절 수술 클리닉</p>
     <div class="intro">
       <p class="eyebrow">FRACTURE CLINIC</p>
-      <h1>골절 수술 클리닉</h1>
-      <p class="lead">강아지 앞다리(요척골) 골절은 <b>플레이트로 고정</b>합니다. 골절이 심한 경우에는 빠른 회복을 위해 <b>골이식재와 자가 해면골 이식</b>을 함께 하는 것을 기본으로 합니다. 모든 방법은 <b>아이 상태에 맞춰</b> 정합니다.</p>
+      <h1>강아지 골절 수술</h1>
+      <p class="lead"><b>요척골 · 대퇴골 · 경골 골절</b><br>노현준 대표원장이 직접 진료하고 수술합니다. 골절 부위와 형태, 체중과 뼈 크기를 확인해 수술을 계획합니다. 다른 병원에서 응급 처치를 받은 뒤에도 상담하실 수 있습니다.</p>
+      <div class="case-actions"><a class="case-primary" href="tel:031-911-9975">골절 수술 전화 상담</a><a href="#case">수술 전후 사진 보기 ↓</a></div>
       <p class="muted" style="font-size:15px">진료 월 · 화 · 목 · 금 · 토 10:00 ~ 19:00 (수 · 일 휴진) · 수술시간 오후 2~4시 · 수술 당일 퇴원 원칙 · 전화 <a href="tel:031-911-9975">031-911-9975</a></p>
       <ul class="toc">
         <li><a href="#after-er">응급 처치 후 내원</a></li>
@@ -228,11 +231,11 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
     <div class="wrap">
       <p class="kicker">AFTER EMERGENCY CARE</p>
       <h2>24시 병원에서 응급 처치를 받으셨나요?</h2>
-      <p class="muted">밤이나 휴일에 다쳐 24시 병원에서 부목 · 진통 처치를 받은 뒤, 수술할 병원을 다시 찾으시는 경우가 많습니다. 골절 수술은 다친 당일이 아니라 붓기와 아이 상태를 보고 날짜를 잡는 경우가 많아, 응급 처치 후 내원하셔도 괜찮습니다.</p>
+      <p class="muted">기존 병원에서 받은 응급 처치 내용을 알려주세요. 본원은 24시간 진료하지 않습니다. 방문 전에 전화로 진료 가능 시간을 확인해 주세요.</p>
       <div class="grid">
-        <article class="card"><span class="tag">보호자분</span><h3>엑스레이와 진료 기록을 가져오세요</h3><p>응급 처치를 받은 병원의 엑스레이 사진과 진료 기록이 있으면 골절 모양을 바로 확인하고 수술 방법을 설명해 드립니다.</p></article>
-        <article class="card"><span class="tag">보호자분</span><h3>오기 전에 전화 주세요</h3><p>진료일(월 · 화 · 목 · 금 · 토)에 전화로 상태를 알려 주시면 진료와 수술 일정을 빠르게 잡아 드립니다. <a href="tel:031-911-9975">031-911-9975</a></p></article>
-        <article class="card"><span class="tag red">동물병원</span><h3>수술 의뢰를 받습니다</h3><p>다른 동물병원에서도 정형외과 수술을 의뢰하는 병원입니다. 의뢰 병원에서 보내 주신 영상과 기록을 바탕으로 수술하고, 경과를 공유합니다.</p></article>
+        <article class="card"><span class="tag">보호자분</span><h3>엑스레이와 진료 기록을 가져오세요</h3><p>기존 엑스레이, 진료 기록, 검사 결과와 처방약 정보를 준비해 주세요. 사고가 난 날짜와 시간, 받은 처치도 알려주시면 상담에 도움이 됩니다.</p></article>
+        <article class="card"><span class="tag">보호자분</span><h3>오기 전에 전화 주세요</h3><p>월·화·목·금·토 오전 10시~오후 7시 진료합니다. 점심은 오후 1~2시, 수술은 오후 2~4시입니다. 수·일요일은 휴진입니다. <a href="tel:031-911-9975">031-911-9975</a></p></article>
+        <article class="card"><span class="tag red">동물병원</span><h3>정형외과 수술 의뢰</h3><p>의뢰 병원의 방사선 영상과 진료 기록을 검토한 뒤 수술 계획을 상담하고 수술 후 경과를 공유합니다. <a href="tel:031-911-9975">의뢰 문의 031-911-9975</a></p></article>
       </div>
     </div>
   </section>
@@ -296,12 +299,42 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 
   <section id="case" class="alt">
     <div class="wrap">
-      <p class="kicker">SURGICAL CASE</p>
-      <h2>구조견 흑진주의 뒷다리 골절 수술</h2>
-      <p>보호소에서 깁스를 한 채 병원에 온 흑진주는 체중이 14kg이었습니다. 뒷다리의 두 뼈인 경골과 비골이 여러 조각으로 부러져 있었습니다.</p>
-      <p>수술 전 엑스레이로 뼈의 굵기와 골절 모양을 확인했습니다. 뼈의 정렬을 맞춘 뒤 3.5와 2.7 두 규격의 플레이트로 고정했습니다.</p>
-      <p><a class="naver" href="https://blog.naver.com/coolpetkin/224509941490">흑진주의 엑스레이와 수술 기록 보기 ↗</a></p>
-      <p class="muted">병원 네이버 블로그에 실제 수술 장면이 포함되어 있습니다.</p>
+      <p class="kicker">수술 사례</p>
+      <h2>골절 부위별 수술 전후 사진</h2>
+      <p>사진을 눌러 고정 상태를 비교해 보세요. 골유합 여부는 이후 추적 검사에서 확인합니다. 블로그에는 실제 수술 장면이 포함됩니다.</p>
+      <div class="case-list">
+      <article class="case-item" data-groups="fracture">
+        <div class="films"><a href="images/tibia-before.jpg" aria-label="구조견 흑진주의 분쇄골절 수술 전 확대"><img src="images/tibia-before.jpg" alt="구조견 흑진주의 분쇄골절 · 수술 전" loading="lazy"><span>수술 전</span></a><a href="images/tibia-after.jpg" aria-label="구조견 흑진주의 분쇄골절 수술 후 확대"><img src="images/tibia-after.jpg" alt="구조견 흑진주의 분쇄골절 · 수술 후" loading="lazy"><span>수술 후</span></a></div>
+        <div class="case-text">
+          <p class="kicker">뒷다리 · 경골과 비골</p>
+          <h3>구조견 흑진주의 분쇄골절</h3>
+          <p>체중 14kg인 흑진주는 보호소에서 깁스를 한 채 내원했습니다. 여러 조각으로 부러진 뼈의 배열을 맞추고 3.5와 2.7 두 규격의 플레이트로 고정했습니다.</p>
+          <a href="fracture.html#care">수술 후 관리 →</a><a href="https://blog.naver.com/coolpetkin/224509941490">블로그 원문 ↗</a>
+        </div>
+        <details><summary>측면 사진도 비교하기</summary><div class="films"><a href="images/tibia-side-before.jpg" aria-label="흑진주 경골·비골 측면 수술 전 확대"><img src="images/tibia-side-before.jpg" alt="흑진주 경골·비골 측면 · 수술 전" loading="lazy"><span>수술 전</span></a><a href="images/tibia-side-after.jpg" aria-label="흑진주 경골·비골 측면 수술 후 확대"><img src="images/tibia-side-after.jpg" alt="흑진주 경골·비골 측면 · 수술 후" loading="lazy"><span>수술 후</span></a></div></details>
+      </article>
+      <article class="case-item" data-groups="fracture">
+        <div class="films"><a href="images/radius-before.jpg" aria-label="소파에서 떨어진 강아지의 앞다리 골절 수술 전 확대"><img src="images/radius-before.jpg" alt="소파에서 떨어진 강아지의 앞다리 골절 · 수술 전" loading="lazy"><span>수술 전</span></a><a href="images/radius-after.jpg" aria-label="소파에서 떨어진 강아지의 앞다리 골절 수술 후 확대"><img src="images/radius-after.jpg" alt="소파에서 떨어진 강아지의 앞다리 골절 · 수술 후" loading="lazy"><span>수술 후</span></a></div>
+        <div class="case-text">
+          <p class="kicker">앞다리 · 요척골</p>
+          <h3>소파에서 떨어진 강아지의 앞다리 골절</h3>
+          <p>엑스레이에서 앞다리의 두 뼈인 요골과 척골이 부러지고 배열이 어긋난 것을 확인했습니다. 뼈의 정렬을 맞추고 플레이트와 나사로 고정했습니다.</p>
+          <a href="fracture.html#surgery">골절 수술 방법 →</a><a href="https://blog.naver.com/coolpetkin/223403562225">블로그 원문 ↗</a>
+        </div>
+
+      </article>
+      <article class="case-item" data-groups="fracture">
+        <div class="films"><a href="images/femur-before.jpg" aria-label="8개월 비숑 만두의 왼쪽 대퇴골 골절 수술 전 확대"><img src="images/femur-before.jpg" alt="8개월 비숑 만두의 왼쪽 대퇴골 골절 · 수술 전" loading="lazy"><span>수술 전</span></a><a href="images/femur-after.jpg" aria-label="8개월 비숑 만두의 왼쪽 대퇴골 골절 수술 후 확대"><img src="images/femur-after.jpg" alt="8개월 비숑 만두의 왼쪽 대퇴골 골절 · 수술 후" loading="lazy"><span>수술 후</span></a></div>
+        <div class="case-text">
+          <p class="kicker">뒷다리 · 대퇴골</p>
+          <h3>8개월 비숑 만두의 왼쪽 대퇴골 골절</h3>
+          <p>체중 4.3kg인 만두는 허벅지뼈가 무릎 가까이에서 부러졌습니다. 뼈 조각이 작고 성장판이 가까워 러쉬핀으로 고정했습니다.</p>
+          <a href="fracture.html#what">골절 부위 안내 →</a><a href="https://blog.naver.com/coolpetkin/223724592053">블로그 원문 ↗</a>
+        </div>
+
+      </article>
+      </div>
+      <div class="case-actions"><a href="cases.html#fracture">골절 사례 모아보기 →</a><a href="cases.html">전체 수술 사례 →</a></div>
     </div>
   </section>
 
