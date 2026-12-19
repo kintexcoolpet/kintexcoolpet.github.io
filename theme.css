@@ -58,3 +58,29 @@ table.choice-table {table-layout:fixed;min-width:0;width:100%;word-break:keep-al
   #choices th:first-child {width:30%}
   .clinical-note p {font-size:16px;line-height:1.75}
 }
+
+/* 본문에 연결한 네이버 블로그 글 */
+main .related-post {
+  margin: 22px 0 12px;
+  padding: 16px 20px;
+  border-left: 3px solid #007c76;
+  background: #f0f7f6;
+  color: #112e43;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 120px;
+}
+main .related-post p { margin: 0 0 6px; line-height: 1.7; }
+main .related-post a {
+  display: inline-block;
+  padding: 9px 0;
+  color: #00635e;
+  font-weight: 700;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+main .related-post span { white-space: nowrap; }
+@media (max-width: 600px) {
+  main .related-post { padding: 12px 15px; }
+}
