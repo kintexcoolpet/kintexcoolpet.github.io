@@ -20,3 +20,44 @@ header .site-menu [role=navigation] a:hover{color:#007c76}
 @media(max-width:900px){header.wrap,header.mast{gap:8px}.site-menu [role=navigation]{grid-template-columns:repeat(2,1fr);gap:14px;padding:16px}header .site-menu summary{font-size:14px}.extra :is(.grid,.two){grid-template-columns:1fr}}
 @media(max-width:435px){header.wrap>.btn,header.mast>.btn{display:none}header .site-menu{margin-left:auto!important}}
 header .site-menu summary span{width:auto;height:auto;background:none;box-shadow:none} .extra .map{width:100%;height:320px;border:0}
+
+/* 진료 안내와 수술 페이지 바로가기 */
+.hours{display:flex;gap:4%;align-items:center;justify-content:center;padding:22px;background:#edf7f6;border-radius:14px;margin-bottom:40px}
+.hours span{display:block;font-size:14px;color:#425b6a}
+.hours strong,.hours a{color:#006c66;font-weight:700}
+.hours a{white-space:nowrap}
+#visit .arrival{display:grid;grid-template-columns:1fr 1fr;width:49%;gap:10px}
+.arrival figure{margin:0}
+.arrival figcaption{font-size:14px;margin-top:8px}
+#visit .arrival img{display:block;width:100%;height:230px;object-fit:cover;border-radius:12px}
+#safety .journey{display:grid;grid-template-columns:1fr 1fr;gap:14px;list-style:none;padding:0;counter-reset:stage}
+.journey li{background:#f1f6f7;padding:20px;border-radius:12px;counter-increment:stage}
+.journey li b,.journey li span{display:block}
+.journey li b{font-size:18px;margin-bottom:7px}
+.journey li b:before{content:counter(stage,decimal-leading-zero);color:#007c76;margin-right:10px}
+.journey li span{color:#425b6a;line-height:1.75}
+main .jump-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0;align-items:stretch}
+main .jump-list a[href]{display:flex;align-items:center;justify-content:center;margin:0;padding:7px 3px;line-height:1.35;min-height:44px;box-sizing:border-box;border-radius:7px;border:1px solid #547484;background:#1b4056;color:white;text-decoration:none;text-align:center;font-weight:600;font-size:14px;word-break:keep-all}
+main .jump-list a[href]:is(:hover,:focus-visible){background:#007c76;border-color:#90e5d7}
+main .jump-list:has(>a:nth-child(4):last-child){grid-template-columns:1fr 1fr}
+#stay{scroll-margin-top:24px}
+#surgery .cards a img{display:block;object-fit:contain;background:#101820;object-position:center;height:clamp(160px,18vw,250px)}
+#surgery .cards a[href="hip.html"] img{object-fit:cover;object-position:center 32%}
+#surgery .cards a[href="patella.html"] img,#surgery .cards a[href="cruciate.html"] img{background:white}
+@media(max-width:900px){
+.hours{display:grid;gap:10px;padding:18px;margin-bottom:24px;justify-content:start}
+#visit .arrival{order:2;width:100%}
+#visit .arrival img{height:clamp(130px,37vw,240px)}
+#safety .journey{grid-template-columns:1fr}
+#safety .wrap{width:100%}
+#surgery .cards a img{height:clamp(125px,34vw,220px)}
+}
+@media(max-width:410px){main .jump-list a[href]{font-size:13px}}
+@media(max-width:359px){main .jump-list{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.dock{padding-bottom:env(safe-area-inset-bottom)}body:has(.dock){padding-bottom:calc(58px + env(safe-area-inset-bottom))}}
+@media(min-width:721px) and (max-width:900px){
+.dock{display:flex;position:fixed;bottom:0;left:0;width:100%;background:#10283e;color:white;font-weight:bold}
+.dock a{flex:1;text-align:center;line-height:58px}
+.dock a:nth-child(2){background:#007c76;flex:1.4}
+body:has(.dock){padding-bottom:58px}
+}
