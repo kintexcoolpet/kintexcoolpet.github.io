@@ -138,7 +138,50 @@
 .grid{display:grid;grid-template-columns:repeat(4,1fr)}.stats{text-align:center;padding:38px 0 26px}.stats div+div{border-left:1px solid #dfe7eb}.stats strong{display:block;font:bold 44px Arial;color:#057b77;letter-spacing:-.04em}.stats small{display:block;color:#607384;margin-top:22px}section{padding:78px 0}.light{background:#f1f6f7}h2{font-size:clamp(28px,3vw,46px);letter-spacing:-.06em;margin:8px 0 26px;line-height:1.35}.cards{gap:18px}.cards a{background:white;border-radius:14px;overflow:hidden}.cards img{width:100%;height:190px;object-fit:cover;display:block}.cards h3{padding:20px;font-size:20px}.cards span{float:right;color:teal}.row{gap:6%}.row img{width:49%;height:380px;border-radius:16px;object-fit:cover}.row .btn{margin:22px 8px 0 0}details{padding:18px 0;border-bottom:1px solid #dce4e8}summary{cursor:pointer;font-weight:bold}details p{margin-top:12px}footer{background:#10283e;color:white}footer .wrap{font-size:14px}
 @media(max-width:900px){header{height:70px;gap:10px}.brand{font-size:17px}.brand img{width:43px}.brand small{font-size:10px}.menu{display:block;font-size:23px}header>.btn{margin-left:auto;padding:8px 12px;font-size:13px}nav{display:none}nav.show{display:grid;position:absolute;top:70px;background:white;left:0;width:100%;z-index:3;padding:24px 6%}.grid{grid-template-columns:1fr 1fr;row-gap:22px}.stats div:nth-child(3){border:0}.row{display:grid;gap:25px}.row img{width:100%;height:275px}.cards img{height:145px}.cards h3{font-size:16px;padding:13px}.stats strong{font-size:34px}section{padding:48px 0}}
 @media(max-width:720px){body{padding-bottom:58px;font-size:15px}.hero .wrap{height:565px;justify-content:end;padding-bottom:79px}.hero>img:first-child{width:590px;height:394px;left:auto;right:calc(30% - 272px)}.hero>img{height:390px}.hero:before{background:linear-gradient(0deg,#10283e 33%,rgba(16,40,62,.92) 52%,transparent 76%),linear-gradient(90deg,#10283eaa,transparent 65%)}h1{font-size:min(8.4vw,42px);margin:12px 0}.label{font-size:12px}.hero p{font-size:15px}.controls{bottom:21px}.actions{margin-top:18px}.btn{padding:11px 16px}.stats{padding:25px 0}.stats small{font-size:11px}.cards{gap:10px}.dock{display:flex;position:fixed;bottom:0;width:100%;background:#10283e;color:white;font-weight:bold}.dock a{flex:1;text-align:center;line-height:58px}.dock a:nth-child(2){background:#007c76;flex:1.4}footer .wrap{font-size:12px}.brand{gap:4px}header.wrap{width:94%}}
-.phone{font:bold 17px Arial;margin-left:auto}nav{margin-left:auto}@media(max-width:1070px){.phone{display:none}nav{margin:auto}}@media(max-width:355px){header>.btn{display:none}}.stats a{display:block;color:teal;font-weight:bold;margin-top:6px}.cards a[href="fracture.html"] img{object-fit:contain;background:#101820}.hero>img:first-child{clip-path:inset(0 0 0 0)}@media(max-width:720px){.hero>img:first-child{clip-path:inset(0 0 13% 0)}} </style>
+.phone{font:bold 17px Arial;margin-left:auto}nav{margin-left:auto}@media(max-width:1070px){.phone{display:none}nav{margin:auto}}@media(max-width:355px){header>.btn{display:none}}.stats a{display:block;color:teal;font-weight:bold;margin-top:6px}.cards a[href="fracture.html"] img{object-fit:contain;background:#101820}.hero>img:first-child{clip-path:inset(0 0 0 0)}@media(max-width:720px){.hero>img:first-child{clip-path:inset(0 0 13% 0)}} .case-options{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:auto}.visit-more{margin-top:16px;color:#006f69;font-weight:bold}.care-grid strong{color:#102d44}#care-guide{padding-bottom:64px}
+.care-grid,.rooms,#safety .equip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.care-grid article{display:flex;flex-direction:column;padding:26px 30px;border:1px solid #dbe7e9;border-radius:16px;background:#f6fafa}
+.care-grid h3,.follow h3{font-size:21px;line-height:1.45}
+.care-grid h3:before{content:"";display:block;background:#00847a;width:30px;height:3px;margin-bottom:15px}
+.care-grid p{margin:10px 0 18px}
+.care-grid a,.follow a,#access a,.other-questions>summary{color:#006f69;font-weight:bold}
+.care-grid a{margin-top:auto;align-self:start}
+#doctor p,.follow p{margin:12px 0}
+#doctor .row img{height:415px}
+.more-care{margin-top:36px}
+#doctor .extra section,#more .extra section{padding:14px 0}
+.extra .wrap{width:100%}
+.extra a.btn{color:white;text-decoration:none}
+.extra .card,.follow{background:white;border-radius:14px;padding:24px}
+.follow{margin:24px 0;border-left:4px solid #00847a;background:#edf7f6}
+#safety .equip img{height:180px;object-fit:contain}
+.rooms figure{margin:0}
+.rooms img{width:100%;aspect-ratio:1.62;object-fit:cover;border-radius:14px;display:block}
+.rooms figcaption{font-weight:bold;margin-top:10px}
+#access{margin-top:30px}
+#access .map{margin:18px 0;border-radius:12px}
+#parking dt{font-weight:bold;margin-top:12px}
+#parking dd{margin:3px 0;color:#516477}
+#faq details{border-color:#ccdcde}
+#faq details p{max-width:850px}
+#faq summary,#access>summary,#more>details>summary{padding-right:8px}
+.other-questions>summary span+span,.other-questions[open]>summary span:first-child{display:none}
+.other-questions[open]>summary span+span{display:inline}
+.other-questions>details{padding-left:16px}
+#more{padding-top:24px}
+@media(max-width:900px){#doctor .row img{height:260px}.care-grid article{padding:22px}}
+@media(max-width:650px){
+.care-grid,#safety .equip{grid-template-columns:1fr}
+.care-grid{gap:10px}.care-grid h3,.follow h3{font-size:18px}
+.care-grid article,.follow,.extra .card{padding:18px}
+.care-grid h3:before{display:none}
+.care-grid p{margin:6px 0 12px}
+.rooms{gap:10px}.rooms img{aspect-ratio:1.05}
+#doctor .row img{height:220px}
+#care-guide{padding-bottom:44px}
+#faq summary{line-height:1.55}
+}
+</style>
 <script defer src="menu.js"></script><link rel="stylesheet" href="menu.css">
 </head><body>
 <header class=wrap><a class=brand href=./><img src=images/logo.png alt=""><div>쿨펫외과동물병원<small>킨텍스로점</small></div></a><nav id=nav><a href=#surgery>수술 안내</a><a href=cases.html>수술 사례</a><a href=director.html>원장 소개</a><a href=#visit>오시는 길</a></nav><a class=phone href=tel:031-911-9975>031-911-9975</a><a class=btn href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약 ↗</a><details class="site-menu">
@@ -179,64 +222,37 @@
   <a href="#visit">오시는 길 ↓</a>
 </aside>
 <div id="clinics"></div><section id=surgery class=light><div class=wrap><div class=label>정형외과</div><h2>어떤 수술이 궁금하신가요?</h2><div class="grid cards"><a href=patella.html><img loading=lazy src=images/case_patella.jpg alt="슬개골 수술 전후 방사선 사진"><h3><span>↗</span>슬개골 탈구</h3></a><a href=cruciate.html><img loading=lazy src=images/case_tplo.jpg alt="십자인대 수술 방사선 사진"><h3><span>↗</span>십자인대 파열</h3></a><a href=hip.html><span class="hip-pair"><svg role="img" aria-label="왼쪽 고관절 수술 전" viewBox="450 250 386 906" overflow="hidden"><clipPath id="left-leg"><rect x="450" y="250" width="386" height="906"/></clipPath><g clip-path="url(#left-leg)"><image transform="translate(18 0) rotate(-5.6 570 700)" href="images/hip-siru-before.jpg" width="966" height="1156"/></g></svg><svg role="img" aria-label="왼쪽 고관절 수술 후" viewBox="0 0 621 1458" overflow="hidden"><image href="images/hip-siru-after.jpg" width="621" height="1458"/></svg></span><h3><span>↗</span>고관절</h3></a><a href=fracture.html><img loading=lazy src=images/tibia-after.jpg alt="흑진주 경골·비골 골절 수술 후 엑스레이"><h3><span>↗</span>골절</h3></a></div><div class=actions style="flex-wrap:wrap"><a href=tplo.html>TPLO 수술 ↗</a>　<a href=general-surgery.html>일반외과 ↗</a>　<a href=stone.html>결석 수술 ↗</a>　<a href=cases.html>수술 사례 전체 보기 ↗</a></div></div></section>
-<section id="doctor" class="wrap row"><img src=images/photo_consult.jpg alt="진료실"><div><div class=label>수의사 노현준</div><h2>수술을 결정하기 전,<br>충분히 이야기합니다.</h2><p>집에서 언제 다리를 불편해하는지 알려주세요.<br>걷는 모습과 검사 결과를 함께 살펴보고, 지금 수술이 필요한지 조금 더 지켜봐도 될지 설명드리겠습니다.</p><a class=btn href=director.html>대표원장 소개 ↗</a><a href=https://blog.naver.com/coolpetkin>병원 블로그 ↗</a></div></section>
-<section class=light id=visit><div class="wrap row"><div class="arrival"><figure><img src="images/photo_corner.jpg" alt="지하 2층 병원 모퉁이의 B2 표지와 간판" loading="lazy"><figcaption>① 지하 2층 A01 기둥 앞</figcaption></figure><figure><img src="images/photo_front.jpg" alt="쿨펫동물병원 정면 입구" loading="lazy"><figcaption>② 쿨펫 간판 아래 유리문</figcaption></figure></div><div><div class=label>오시는 길</div><h2>진료시간과 위치</h2><b>월 · 화 · 목 · 금 · 토　10:00 – 19:00</b><p>수요일 · 일요일 휴진　점심 13:00 – 14:00<br>14시부터 16시까지는 수술로 일반 진료가 어려울 수 있어 방문 전 전화 부탁드립니다.</p><br>경기도 고양시 일산서구 킨텍스로 171<br>스타필드마켓 일산 지하 2층 A01 기둥 앞 입구<br><a class=btn href=tel:031-911-9975>031-911-9975</a><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fhome&amp;searchType=place">네이버 지도 ↗</a></div></div></section>
-<section id="faq" class=wrap><h2>자주 묻는 질문</h2><details><summary>수술 상담은 어떻게 예약하나요?</summary><p><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약 ↗</a> 또는 <a href=tel:031-911-9975>031-911-9975</a>로 문의해 주세요.</p></details><details><summary>주차장에서 병원은 어떻게 찾나요?</summary><p>지하 2층 A01 기둥 앞 입구를 이용해 주세요.</p><img width=300 style="max-width:100%" src=images/photo_corner.jpg alt="주차장 입구"></details><details>
-        <summary>마취 전에는 어떤 검사를 하나요?</summary>
-        <p>혈액검사와 방사선 검사 등을 통해 건강 상태를 확인합니다. 나이와 기존 질환에 따라 추가 검사를 진행할 수 있습니다. <a href="#safety">마취 과정과 장비 보기</a></p>
-      </details>
-<details>
-        <summary>나이가 많은 강아지도 수술 상담을 받을 수 있나요?</summary>
-        <p>네. 아이의 나이와 현재 건강 상태, 기존 질환, 검사 결과를 함께 살펴보고 수술 가능 여부와 치료 방법을 상담합니다.</p>
-      </details>
-<details>
-        <summary>수술 후에는 언제 다시 방문하나요?</summary>
-        <p>십자인대와 골절 수술은 보통 수술 후 1·3·5·9주차에 방사선 검사로 회복 과정을 확인합니다. 재진 일정은 수술 종류와 회복 상태에 따라 달라집니다.</p>
-      </details>
-<details>
-        <summary>수술 후 방사선 검사 비용이 추가되나요?</summary>
-        <p>본원에서 정형외과 수술을 받은 경우 수술 후 3개월 동안 방사선 촬영은 무료입니다. 다른 검사와 처치 비용은 상담 시 확인해 주세요.</p>
-      </details>
-<details>
-        <summary>슬개골 탈구가 있으면 꼭 수술해야 하나요?</summary>
-        <p>아닙니다. 1~2기이고 통증이나 절뚝임이 없다면 수술보다 관리를 먼저 권합니다. 증상이 있거나 탈구가 심해 걸음이 불편할 때 수술을 상담해 드립니다. 아이를 직접 보고 수술이 필요한지부터 설명해 드립니다.</p>
-      </details>
-<details>
-        <summary>슬개골·십자인대 수술 후 입원해야 하나요?</summary>
-        <p>수술 당일 퇴원이 원칙입니다. 당일 집에서 돌보기 어렵거나 퇴원 시간에 맞춰 방문하기 어려우시면 최대 1박 2일까지 입원이 가능합니다. 수술 전에 미리 문의해 주세요. <a href="patella.html#stay">슬개골 수술 입원 조건 확인하기</a></p>
-      </details>
-<details>
-        <summary>슬개골 탈구와 십자인대 파열이 함께 있으면 수술을 두 번 해야 하나요?</summary>
-        <p>아이의 뼈 모양과 상태에 따라 한 번의 수술로 동시 교정이 가능한 경우가 있습니다. 동시 수술이 가능한지 진료 후 상담해 드립니다.</p>
-      </details>
-<details>
-        <summary>아주 작은 강아지나 대형견도 TPLO 수술이 되나요?</summary>
-        <p>3kg 이하 소형견은 5mm 쏘우를 사용하는 hTPLO로, 45kg 대형견은 3.5 브로드 플레이트를 사용한 TPLO로 수술한 사례가 있습니다. hTPLO(반원형 TPLO)는 쏘우를 더 작게 하고 자르는 원의 중심을 아래로 내려 위쪽 뼈 조각과 경골 조면을 더 크게 남기고, 돌려야 하는 호의 길이와 경골 중심축이 뒤로 넘어가는 정도도 줄여 국내에 많은 소형견에서 더 안정적으로 수술할 수 있습니다. 경골 조면의 면적도 커서 슬개골 탈구 수술을 같이 해야 하는 소형견에게 효과적입니다. <a href="cruciate.html#htplo">TPLO와 hTPLO 차이 자세히 보기</a></p>
-      </details>
-<details>
-        <summary>수술 후 재발하면 어떻게 하나요?</summary>
-        <p>본원에서 슬개골 탈구 수술 후 1년 이내에 재발하면 재진단 결과에 따라 추가 비용 없이 재수술해 드립니다. 외부 요인에 의한 재발은 치료비가 발생할 수 있습니다.</p>
-      </details>
-<details>
-        <summary>고양이도 진료하나요?</summary>
-        <p>네. 고양이 건강검진 프로그램을 따로 운영하며, 노령묘 관절 관리도 상담해 드립니다.</p>
-      </details>
-<details>
-        <summary>오후에 방문해도 되나요?</summary>
-        <p>오후 2시~4시는 수술시간이라 진료가 어려울 수 있습니다. 내원 전에 031-911-9975로 미리 연락해 주세요.</p>
-      </details></section><div class="wrap" id="more"><h2>병원 상세 안내</h2><details class="extra" id="tour"><summary>병원 둘러보기</summary><section>
-    <div class="wrap">
-      <p class="kicker">HOSPITAL TOUR</p>
-
-      <p class="sub">스타필드마켓 일산 지하 2층, 주차장에서 바로 이어지는 곳에 있습니다. 밝고 깨끗한 공간에서 아이와 보호자 모두 편안하게 진료받으실 수 있습니다.</p>
-      <div class="gallery">
-        <figure class="tall"><img src="images/photo_consult.jpg" alt="쿨펫외과동물병원 진료실 내부. 관절 모형과 현미경이 놓인 책상" loading="lazy"><figcaption>진료실</figcaption></figure>
-        <figure><img src="images/photo_waiting.jpg" alt="쿨펫외과동물병원 접수 데스크와 소파가 있는 대기실" loading="lazy"><figcaption>접수 · 대기실</figcaption></figure>
-        <figure><img src="images/photo_front.jpg" alt="쿨펫동물병원 정면 입구. 슬개골 탈구 십자인대 파열 수술전문병원 간판" loading="lazy"><figcaption>병원 입구</figcaption></figure>
-      </div>
+<section id="care-guide" class="wrap">
+  <div class="label">쿨펫외과동물병원</div>
+  <h2>수술을 고민하는 보호자분께</h2>
+  <div class="care-grid">
+    <article><h3>대표원장이 직접 진료합니다</h3>
+      <p>처음 상담한 노현준 대표원장이 수술을 집도하고 재진 때도 직접 회복 상태를 살핍니다.</p>
+      <a href="director.html">대표원장 소개 →</a></article>
+    <article><h3>수술 당일 퇴원이 원칙입니다</h3>
+      <p>집에서 돌보기 어렵거나 퇴원 시간에 맞춰 오시기 어려우시면 수술 전에 입원 가능 여부를 문의해 주세요.</p>
+      <a href="patella.html#stay">슬개골 수술 입원 조건 →</a></article>
+    <article><h3>정형외과 수술 후 촬영 비용</h3>
+      <p>본원에서 정형외과 수술을 받은 아이는 <strong>수술 후 3개월간 방사선 촬영이 무료</strong>입니다. 다른 검사와 처치 비용은 상담 시 확인해 주세요.</p>
+      <a href="#safety">수술과 재진 안내 ↓</a></article>
+    <article id="cases"><h3>실제 수술 전후 사진을 비교해 보세요</h3>
+      <p>슬개골, 십자인대, 고관절, 골절 수술 사례를 부위별로 모았습니다. 사진을 누르면 확대해서 볼 수 있습니다.</p>
+      <div class="case-options"><a href="cases.html">수술 사례 전체 →</a><a href="fracture.html#case">골절 전후 사진 →</a></div></article>
+  </div>
+</section>
+<section id="doctor" class="light">
+  <div class="wrap row">
+    <img src="images/photo_consult.jpg" alt="관절 모형이 놓인 쿨펫외과동물병원 진료실" loading="lazy">
+    <div><div class="label">수의사 노현준</div>
+      <h2>수술을 결정하기 전,<br>충분히 이야기합니다.</h2>
+      <p>같은 슬개골 탈구 2기라도 어떤 아이는 산책하다가 한쪽 다리를 들고, 어떤 아이는 불편한 기색 없이 잘 걷습니다.</p>
+      <p>그래서 저는 집에서 언제, 얼마나 자주 다리를 저는지 먼저 여쭤봅니다. 걷는 모습을 보고 무릎을 직접 만져 보면서 통증이 있는지, 관절을 움직일 때 거친 마찰이 느껴지는지 확인합니다.</p>
+      <p>수술이 필요하면 그 이유를, 조금 더 지켜봐도 되면 집에서 관리하는 방법을 설명드립니다.</p>
+      <a class="btn" href="director.html">대표원장 소개 ↗</a><a href="https://blog.naver.com/coolpetkin">병원 블로그 ↗</a>
     </div>
-  </section></details>
-<details class="extra" id="decision"><summary>수술 여부부터 정확하게 판단합니다</summary><section>
+  </div>
+  <div class="wrap more-care">
+    <details class="extra" id="decision"><summary>슬개골 탈구, 수술과 생활 관리를 어떻게 결정하나요?</summary><section>
     <div class="wrap">
       <p class="philosophy">사람의 일생에서 동물은 일부지만, <b>동물의 일생에서 당신은 전부</b>입니다.</p>
       <p>슬개골 탈구 수술 3,000건 이상의 경험을 바탕으로 수술이 필요한 경우와 경과를 지켜볼 수 있는 경우를 구분합니다.</p>
@@ -268,7 +284,7 @@
       <p style="margin-top:18px"><a class="btn primary" href="patella.html">슬개골 탈구 1~4기 기준과 수술 방법 자세히 보기</a></p>
     </div>
   </section></details>
-<details class="extra" id="cruciate"><summary>십자인대 파열이란?</summary><section>
+    <details class="extra" id="cruciate"><summary>십자인대 파열이란?</summary><section>
     <div class="wrap">
       <div class="two">
         <div>
@@ -291,45 +307,23 @@
       </div>
     </div>
   </section></details>
-<details class="extra" id="cases"><summary>수술 사례</summary><section class="alt">
-    <div class="wrap">
-      <p class="kicker">CASES</p>
-
-      <p class="sub">본원에서 진행한 수술의 엑스레이 사진입니다.</p>
-      <div class="cases">
-        <div class="row">
-          <figure class="case">
-            <img src="images/case_patella.jpg" alt="슬개골 탈구 수술 전후 엑스레이. 수술 전 양쪽 슬개골이 안쪽으로 빠져 있고 수술 후 제자리에 고정" loading="lazy">
-            <div class="cap"><strong>슬개골 탈구 수술</strong><span>양쪽 슬개골 탈구 수술 전 · 후</span></div>
-          </figure>
-          <figure class="case">
-            <img src="images/case_tplo.jpg" alt="십자인대 파열 TPLO 수술 사례 두 건의 엑스레이" loading="lazy">
-            <div class="cap"><strong>십자인대 파열 수술 (TPLO)</strong><span>사례 1 수술 전 · 후 / 사례 2 정면 · 측면</span></div>
-          </figure>
-        </div>
-        <figure class="case">
-          <img src="images/case_tplo_size.jpg" alt="3kg 이하 소형견 hTPLO와 45kg 대형견 TPLO 수술 엑스레이" loading="lazy">
-          <div class="cap"><strong>체중에 맞춘 TPLO</strong><span>3kg 이하 소형견 hTPLO(5mm 쏘우) · 45kg 대형견 TPLO(3.5 브로드 플레이트)</span></div>
-        </figure>
-      </div>
-    </div>
-    <div class="access-links"><a class="btn primary" href="cases.html">실제 수술 사례 전체 보기 →</a><a class="btn" href="fracture.html#case">골절 수술 전후 사진</a></div>
-    <div class="access-links"><a class="naver" href="https://blog.naver.com/coolpetkin">네이버 블로그 수술 기록 보기</a></div>
-  </section></details>
-<details class="extra" id="safety"><summary>수술 전 검사부터 회복까지</summary><section>
-    <div class="wrap">
-      <p class="kicker">SURGICAL CARE</p>
-
-      <ol class="journey">
-        <li><b>수술 전 검사</b><span>혈액검사와 방사선 검사로 건강 상태를 확인하고 필요하면 추가 검사를 합니다.</span>
-        <li><b>마취와 관찰</b><span>호흡마취기를 사용하며 마취 중에는 환자 모니터로 상태를 계속 살핍니다.</span>
-        <li><b>정형외과 수술</b><span>수술 방법에 따라 실시간 엑스레이(C-Arm)로 뼈의 정렬과 고정 상태를 확인합니다.</span>
-        <li><b>퇴원과 재진</b><span>당일 퇴원을 원칙으로 하며, 수술에 맞춰 집에서 돌보는 방법과 재진 일정을 안내합니다.</span>
+  </div>
+</section>
+<section id="safety" class="wrap">
+  <div class="label">수술과 회복</div>
+  <h2>수술 전 검사부터 회복까지</h2>
+        <ol class="journey">
+        <li><b>수술 전 검사</b><span>혈액검사와 방사선 검사로 건강 상태를 확인하고 필요하면 추가 검사를 합니다.</span></li>
+        <li><b>마취와 관찰</b><span>호흡마취기를 사용하며 마취 중에는 환자 모니터로 상태를 계속 살핍니다.</span></li>
+        <li><b>정형외과 수술</b><span>수술 방법에 따라 실시간 엑스레이(C-Arm)로 뼈의 정렬과 고정 상태를 확인합니다.</span></li>
+        <li><b>퇴원과 재진</b><span>당일 퇴원을 원칙으로 하며, 수술에 맞춰 집에서 돌보는 방법과 재진 일정을 안내합니다.</span></li>
       </ol>
-      <p class="followup">본원에서 정형외과 수술을 받으면 <strong>수술 후 3개월간 방사선 촬영이 무료</strong>입니다.</p>
-      <p class="kicker">EQUIPMENT</p>
-      <h2>안전한 수술을 위한 장비</h2>
-      <p class="sub">마취와 수술 중 상태 변화를 바로 확인하고 대응할 수 있도록 갖췄습니다.</p>
+  <div class="follow"><h3>수술 후에도 제가 직접 확인합니다.</h3>
+    <p>“언제부터 다리를 디뎌도 될까요?” “산책은 언제 다시 나가도 될까요?”</p>
+    <p>재진 때는 아이가 다리를 어떻게 쓰는지 살피고, 필요한 경우 엑스레이로 뼈가 잘 붙고 있는지 확인합니다. 그날 확인한 회복 상태에 맞춰 집에서 어느 정도 움직여도 되는지, 언제부터 산책하면 좋을지 말씀드립니다.</p>
+    <a href="#faq">재진 일정과 촬영 비용 안내 ↓</a>
+  </div>
+  <details class="extra"><summary>마취와 수술에 사용하는 장비 보기</summary><section>      <p class="sub">마취와 수술 중 상태 변화를 바로 확인하고 대응할 수 있도록 갖췄습니다.</p>
       <div class="equip">
         <article class="card">
           <div class="pic"><img src="images/eq_drager.jpg" alt="Dräger Atlan 호흡마취기" loading="lazy"></div>
@@ -351,58 +345,18 @@
           <div class="pic"><img src="images/eq_aniconju.jpg" alt="애니콘주 관절 주사" loading="lazy"></div>
           <div class="body"><h3>관절 주사 애니콘주</h3><p>PN(폴리뉴클레오타이드) 성분의 동물용 관절 주사 의료기기입니다. 노령견·노령묘의 관절 불편이나 수술 후 관리가 필요할 때 상담해 주세요.</p></div>
         </article>
-      </div>
-    </div>
-  </section></details>
-<details class="extra" id="checkup"><summary>강아지 · 고양이 건강검진</summary><section>
-    <div class="wrap">
-      <p class="kicker">CHECK-UP</p>
-
-      <p class="sub">"우리 아이의 검진은 언제가 마지막이었나요?" 1년에 한 번, 나이에 맞춘 건강검진을 권합니다.</p>
-      <div class="table-scroll">
-        <table class="checkup">
-          <thead><tr><th>프로그램</th><th>권장 나이</th><th>강아지</th><th>고양이</th></tr></thead>
-          <tbody>
-            <tr><td><strong>기본</strong></td><td>3살 이하</td>
-              <td>신체검사, 혈청화학검사, CBC, 흉부·복부·관절 X-ray, 심장사상충 검사, 방광 초음파</td>
-              <td>신체검사, 혈청화학검사, CBC, 흉부·복부·관절 X-ray, FSAA 검사, 방광 초음파</td></tr>
-            <tr><td><strong>SILVER</strong></td><td>5살 이하</td>
-              <td>기본 항목 + 소변검사, 키트검사·염증검사(심장사상충, CRP), 복부 초음파, 항체검사(파보, 홍역)</td>
-              <td>기본 항목 + 소변검사, 키트검사·염증검사(pro-BNP), 복부 초음파, 항체검사(범백, 허피스, 칼리시)</td></tr>
-            <tr class="gold"><td><strong>GOLD</strong></td><td>7살 이상</td>
-              <td>SILVER 항목 + 심장사상충·진드기 검사, 심전도, 조기 심장검사, 갑상선 호르몬, 8종 항체, 안압, 눈물량, 조기 신장검사</td>
-              <td>SILVER 항목 + 갑상선 호르몬, 혈청화학검사 24종, 심전도, 조기 신장검사(SDMA), 조기 심장검사(pro-BNP), 6종 항체, 안압, 눈물량</td></tr>
-            <tr class="special"><td><strong>SPECIAL</strong></td><td>10살 이상</td>
-              <td colspan="2">GOLD 항목 + 종양검사, 에디슨병 감별, 췌장염 검사</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">검진 결과는 2주 안에 메일로 보내 드립니다. 자세한 사항은 데스크에 문의해 주세요.</p>
-    </div>
-  </section></details>
-<details class="extra" id="access"><summary>진료시간 · 오시는 길</summary><section>
-    <div class="wrap">
-      <p class="kicker">VISIT</p>
-
-      <a class="visit-jump" href="#parking">김포·파주에서 오시나요? 주차와 수술 전후 방문 일정 보기 ↓</a>
-      <div class="two" style="align-items:start;margin-top:24px">
-        <div>
-          <dl class="hours">
-            <dt>주소</dt><dd>경기도 고양시 일산서구 킨텍스로 171<br>스타필드마켓 일산 지하 2층</dd>
-            <dt>전화</dt><dd><a href="tel:031-911-9975"><strong>031-911-9975</strong></a></dd>
-            <dt>진료시간</dt><dd>월·화·목·금·토 오전 10시 ~ 오후 7시</dd>
-            <dt>점심시간</dt><dd>오후 1시 ~ 2시</dd>
-            <dt>수술시간</dt><dd>오후 2시 ~ 4시 (진료가 어려울 수 있음)</dd>
-            <dt>휴진</dt><dd>매주 수요일, 일요일</dd>
-            <dt>주차</dt><dd>스타필드마켓 지하 2층에 주차하시면 가깝습니다.</dd>
-          </dl>
-          <p class="notice">수술시간(오후 2~4시)에는 진료가 어려울 수 있으니 내원 전에 연락 부탁드립니다.</p>
-          <div class="access-links"><a class="naver" href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fhome&amp;searchType=place">네이버 지도 · 길찾기</a><a class="naver" href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Freview%2Fvisitor&amp;searchType=place">네이버 플레이스 리뷰</a></div>
-
-        </div>
-        <iframe class="map" title="쿨펫외과동물병원 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      </div></section></details>
+</section>
+<section id="tour" class="light">
+  <div class="wrap"><div class="label">병원 둘러보기</div><h2>대기실과 진료실</h2>
+    <div class="rooms">        <figure><img src="images/photo_waiting.jpg" alt="쿨펫외과동물병원 접수 데스크와 소파가 있는 대기실" loading="lazy"><figcaption>접수 · 대기실</figcaption></figure>        <figure class="tall"><img src="images/photo_consult.jpg" alt="쿨펫외과동물병원 진료실 내부. 관절 모형과 현미경이 놓인 책상" loading="lazy"><figcaption>진료실</figcaption></figure></div>
+  </div>
+</section>
+<section id=visit><div class="wrap row"><div class="arrival"><figure><img src="images/photo_corner.jpg" alt="지하 2층 병원 모퉁이의 B2 표지와 간판" loading="lazy"><figcaption>① 지하 2층 A01 기둥 앞</figcaption></figure><figure><img src="images/photo_front.jpg" alt="쿨펫동물병원 정면 입구" loading="lazy"><figcaption>② 쿨펫 간판 아래 유리문</figcaption></figure></div><div><div class=label>오시는 길</div><h2>진료시간과 위치</h2><b>월 · 화 · 목 · 금 · 토　10:00 – 19:00</b><p>수요일 · 일요일 휴진　점심 13:00 – 14:00<br>14시부터 16시까지는 수술로 일반 진료가 어려울 수 있어 방문 전 전화 부탁드립니다.</p><br>경기도 고양시 일산서구 킨텍스로 171<br>스타필드마켓 일산 지하 2층 A01 기둥 앞 입구<br><a class=btn href=tel:031-911-9975>031-911-9975</a><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fhome&amp;searchType=place">네이버 지도 ↗</a><p class="visit-more"><a href="#parking">주차와 방문 준비 ↓</a>　<a class="reviews" href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Freview%2Fvisitor&amp;searchType=place">네이버 플레이스 리뷰</a></p></div></div>
+<div class="wrap">
+ <details class="extra" id="access"><summary>주차장 위치와 방문 전 준비사항 · 김포·파주에서 오시는 길</summary>
+         <iframe class="map" title="쿨펫외과동물병원 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC%20%ED%82%A8%ED%85%8D%EC%8A%A4%EB%A1%9C%20171&z=16&output=embed"></iframe>
-      </div>
       <div id="parking">
         <h3>처음 방문하시는 보호자님께</h3>
         <p>내비게이션에서 <b>스타필드마켓 일산</b>(구 이마트타운 킨텍스점)을 검색해 주세요. 지하 2층 주차장에서 병원으로 바로 연결됩니다.</p>
@@ -430,15 +384,91 @@
           </details>
           <p><a href="cases.html">슬개골·십자인대·골절·고관절 수술 사례와 방사선 사진 보기 →</a></p>
         </div>
-        <div class="two">
-          <figure><img src="images/photo_corner.jpg" alt="병원 모퉁이 천장의 B2 표지판과 쿨펫 간판" loading="lazy"><figcaption>① B2 표지판 옆 쿨펫 간판을 찾아주세요.</figcaption></figure>
-          <figure><img src="images/photo_front.jpg" alt="Cool Pet 간판 아래 병원 정면 유리 출입문" loading="lazy"><figcaption>② Cool Pet 간판 아래 유리문으로 들어오세요.</figcaption></figure>
-        </div>
         <p>입구를 찾기 어려우시면 <a href="tel:031-911-9975">031-911-9975</a>로 전화해 주세요.</p>
       </div>
+ </details>
+</div>
+</section>
+<section id="faq" class="light"><div class="wrap">
+  <div class="label">보호자 안내</div><h2>자주 묻는 질문</h2>
+  <details><summary>수술 상담은 어떻게 예약하나요?</summary><p><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약 ↗</a> 또는 <a href=tel:031-911-9975>031-911-9975</a>로 문의해 주세요.</p></details>
+<details>
+        <summary>슬개골·십자인대 수술 후 입원해야 하나요?</summary>
+        <p>수술 당일 퇴원이 원칙입니다. 당일 집에서 돌보기 어렵거나 퇴원 시간에 맞춰 방문하기 어려우시면 최대 1박 2일까지 입원이 가능합니다. 수술 전에 미리 문의해 주세요. <a href="patella.html#stay">슬개골 수술 입원 조건 확인하기</a></p>
+      </details>
+<details>
+        <summary>마취 전에는 어떤 검사를 하나요?</summary>
+        <p>혈액검사와 방사선 검사 등을 통해 건강 상태를 확인합니다. 나이와 기존 질환에 따라 추가 검사를 진행할 수 있습니다. <a href="#safety">마취 과정과 장비 보기</a></p>
+      </details>
+<details>
+        <summary>수술 후에는 언제 다시 방문하나요?</summary>
+        <p>십자인대와 골절 수술은 보통 수술 후 1·3·5·9주차에 방사선 검사로 회복 과정을 확인합니다. 재진 일정은 수술 종류와 회복 상태에 따라 달라집니다.</p>
+      </details>
+<details>
+        <summary>수술 후 방사선 검사 비용이 추가되나요?</summary>
+        <p>본원에서 정형외과 수술을 받은 경우 수술 후 3개월 동안 방사선 촬영은 무료입니다. 다른 검사와 처치 비용은 상담 시 확인해 주세요.</p>
+      </details>
+  <details class="other-questions"><summary><span>다른 질문 8개 더 보기</span><span>추가 질문 접기</span></summary>
+  <details><summary>주차장에서 병원은 어떻게 찾나요?</summary><p>지하 2층 A01 기둥 앞 입구를 이용해 주세요. <a href="#visit">입구 사진 보기 →</a></p><img width=300 style="max-width:100%" src=images/photo_corner.jpg alt="주차장 입구"></details>
+<details>
+        <summary>나이가 많은 강아지도 수술 상담을 받을 수 있나요?</summary>
+        <p>네. 아이의 나이와 현재 건강 상태, 기존 질환, 검사 결과를 함께 살펴보고 수술 가능 여부와 치료 방법을 상담합니다.</p>
+      </details>
+<details>
+        <summary>슬개골 탈구가 있으면 꼭 수술해야 하나요?</summary>
+        <p>아닙니다. 1~2기이고 통증이나 절뚝임이 없다면 수술보다 관리를 먼저 권합니다. 증상이 있거나 탈구가 심해 걸음이 불편할 때 수술을 상담해 드립니다. 아이를 직접 보고 수술이 필요한지부터 설명해 드립니다.</p>
+      </details>
+<details>
+        <summary>슬개골 탈구와 십자인대 파열이 함께 있으면 수술을 두 번 해야 하나요?</summary>
+        <p>아이의 뼈 모양과 상태에 따라 한 번의 수술로 동시 교정이 가능한 경우가 있습니다. 동시 수술이 가능한지 진료 후 상담해 드립니다.</p>
+      </details>
+<details>
+        <summary>아주 작은 강아지나 대형견도 TPLO 수술이 되나요?</summary>
+        <p>3kg 이하 소형견은 5mm 쏘우를 사용하는 hTPLO로, 45kg 대형견은 3.5 브로드 플레이트를 사용한 TPLO로 수술한 사례가 있습니다. hTPLO(반원형 TPLO)는 쏘우를 더 작게 하고 자르는 원의 중심을 아래로 내려 위쪽 뼈 조각과 경골 조면을 더 크게 남기고, 돌려야 하는 호의 길이와 경골 중심축이 뒤로 넘어가는 정도도 줄여 국내에 많은 소형견에서 더 안정적으로 수술할 수 있습니다. 경골 조면의 면적도 커서 슬개골 탈구 수술을 같이 해야 하는 소형견에게 효과적입니다. <a href="cruciate.html#htplo">TPLO와 hTPLO 차이 자세히 보기</a></p>
+      </details>
+<details>
+        <summary>수술 후 재발하면 어떻게 하나요?</summary>
+        <p>본원에서 슬개골 탈구 수술 후 1년 이내에 재발하면 재진단 결과에 따라 추가 비용 없이 재수술해 드립니다. 외부 요인에 의한 재발은 치료비가 발생할 수 있습니다.</p>
+      </details>
+<details>
+        <summary>고양이도 진료하나요?</summary>
+        <p>네. 고양이 건강검진 프로그램을 따로 운영하며, 노령묘 관절 관리도 상담해 드립니다.</p>
+      </details>
+<details>
+        <summary>오후에 방문해도 되나요?</summary>
+        <p>오후 2시~4시는 수술시간이라 진료가 어려울 수 있습니다. 내원 전에 031-911-9975로 미리 연락해 주세요. <a href="#visit">진료시간 보기 →</a></p>
+      </details>
+  </details>
+</div></section>
+<div class="wrap" id="more">
+  <details class="extra" id="checkup"><summary>강아지 · 고양이 건강검진</summary><section>
+    <div class="wrap">
+      <p class="kicker">CHECK-UP</p>
+
+      <p class="sub">"우리 아이의 검진은 언제가 마지막이었나요?" 1년에 한 번, 나이에 맞춘 건강검진을 권합니다.</p>
+      <div class="table-scroll">
+        <table class="checkup">
+          <thead><tr><th>프로그램</th><th>권장 나이</th><th>강아지</th><th>고양이</th></tr></thead>
+          <tbody>
+            <tr><td><strong>기본</strong></td><td>3살 이하</td>
+              <td>신체검사, 혈청화학검사, CBC, 흉부·복부·관절 X-ray, 심장사상충 검사, 방광 초음파</td>
+              <td>신체검사, 혈청화학검사, CBC, 흉부·복부·관절 X-ray, FSAA 검사, 방광 초음파</td></tr>
+            <tr><td><strong>SILVER</strong></td><td>5살 이하</td>
+              <td>기본 항목 + 소변검사, 키트검사·염증검사(심장사상충, CRP), 복부 초음파, 항체검사(파보, 홍역)</td>
+              <td>기본 항목 + 소변검사, 키트검사·염증검사(pro-BNP), 복부 초음파, 항체검사(범백, 허피스, 칼리시)</td></tr>
+            <tr class="gold"><td><strong>GOLD</strong></td><td>7살 이상</td>
+              <td>SILVER 항목 + 심장사상충·진드기 검사, 심전도, 조기 심장검사, 갑상선 호르몬, 8종 항체, 안압, 눈물량, 조기 신장검사</td>
+              <td>SILVER 항목 + 갑상선 호르몬, 혈청화학검사 24종, 심전도, 조기 신장검사(SDMA), 조기 심장검사(pro-BNP), 6종 항체, 안압, 눈물량</td></tr>
+            <tr class="special"><td><strong>SPECIAL</strong></td><td>10살 이상</td>
+              <td colspan="2">GOLD 항목 + 종양검사, 에디슨병 감별, 췌장염 검사</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">검진 결과는 2주 안에 메일로 보내 드립니다. 자세한 사항은 데스크에 문의해 주세요.</p>
     </div>
-  </section></details></div></main>
-<footer><div class=wrap>쿨펫외과동물병원 킨텍스로점 · 대표 노현준<a href="#more">병원 상세 안내 ↑</a></div></footer>
+  </section></details>
+</div></main>
+<footer><div class=wrap>쿨펫외과동물병원 킨텍스로점 · 대표 노현준<a href="#more">건강검진 ↑</a></div></footer>
 <div class=dock><a href=tel:031-911-9975>전화 상담</a><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약</a><a href="#visit">오시는 길</a></div>
 <script>
 let pos=0;function slide(d){pos=(pos+d+3)%3;document.querySelectorAll('.hero>img').forEach((im,i)=>im.hidden=i!==pos);document.querySelector('.controls span').textContent='0'+(pos+1);document.querySelector('.controls b').style.width=(pos+1)*100/3+'%';document.querySelector('h1').innerHTML=['우리 아이가 다시<br>편하게 걷도록','아이와 함께<br>기다리는 공간','일산 킨텍스에서<br>2015년부터 함께했습니다'][pos]}
