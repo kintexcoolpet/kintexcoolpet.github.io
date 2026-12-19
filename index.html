@@ -25,7 +25,7 @@
   "@id": "https://kintexcoolpet.github.io/#clinic",
   "name": "쿨펫외과동물병원 킨텍스로점",
   "alternateName": ["쿨펫동물병원 킨텍스로점", "쿨펫외과동물병원", "쿨펫 외과 동물병원", "쿨펫동물병원", "Cool Pet Surgical Animal Hospital"],
-  "description": "일산 킨텍스로 스타필드마켓 지하 2층에 있는 정형외과 수술 특화 동물병원입니다. 2015년 개원 이래 슬개골 탈구, 십자인대 파열(TPLO·CTWO), 고관절, 골절 수술을 중점 진료하며 정형외과 수술 후 당일 퇴원이 가능합니다.",
+  "description": "고양시 일산서구 킨텍스로 171 스타필드마켓 일산 지하 2층에 있는 정형외과 수술 특화 동물병원입니다. 2015년 개원 이래 슬개골 탈구, 십자인대 파열(TPLO·CTWO), 고관절, 골절 수술을 중점 진료하며 정형외과 수술 후 당일 퇴원이 가능합니다.",
   "url": "https://kintexcoolpet.github.io/",
   "telephone": "+82-31-911-9975",
   "image": [
@@ -35,11 +35,11 @@
     "https://kintexcoolpet.github.io/images/photo_consult.jpg"
   ],
   "logo": "https://kintexcoolpet.github.io/images/logo.png",
-  "sameAs": ["https://blog.naver.com/coolpetkin", "https://www.instagram.com/kintex_coolpet_surgery_ah/"],
+  "sameAs": ["https://blog.naver.com/coolpetkin", "https://www.instagram.com/kintex_coolpet_surgery_ah/", "https://map.naver.com/p/entry/place/37455090"],
   "foundingDate": "2015",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "킨텍스로 171 스타필드마켓 지하 2층",
+    "streetAddress": "킨텍스로 171 스타필드마켓 일산 지하 2층",
     "addressLocality": "고양시 일산서구",
     "addressRegion": "경기도",
     "addressCountry": "KR"
@@ -58,12 +58,13 @@
       "closes": "19:00"
     }
   ],
-  "areaServed": ["일산", "고양시"],
+  "areaServed": ["일산", "고양시", "김포시", "파주시"],
   "availableService": [
     {"@type": "MedicalProcedure", "name": "슬개골 탈구 수술", "url": "https://kintexcoolpet.github.io/patella.html"},
-    {"@type": "MedicalProcedure", "name": "십자인대 파열 수술 (TPLO)", "url": "https://kintexcoolpet.github.io/cruciate.html"},
+    {"@type": "MedicalProcedure", "name": "십자인대 파열 수술 (TPLO)", "url": "https://kintexcoolpet.github.io/tplo.html"},
+    {"@type": "MedicalProcedure", "name": "소형견 TPLO 수술 (hTPLO)", "url": "https://kintexcoolpet.github.io/small-dog-tplo.html"},
     {"@type": "MedicalProcedure", "name": "십자인대 파열 수술 (CTWO)", "url": "https://kintexcoolpet.github.io/cruciate.html"},
-    {"@type": "MedicalProcedure", "name": "슬개골 탈구·십자인대 파열 동시 교정 수술"},
+    {"@type": "MedicalProcedure", "name": "슬개골 탈구·십자인대 파열 동시 교정 수술", "url": "https://kintexcoolpet.github.io/patella-cruciate.html"},
     {"@type": "MedicalProcedure", "name": "고관절 수술", "url": "https://kintexcoolpet.github.io/hip.html"},
     {"@type": "MedicalProcedure", "name": "골절 수술", "url": "https://kintexcoolpet.github.io/fracture.html"},
     {"@type": "MedicalProcedure", "name": "뼈 기형 교정 수술"},
@@ -94,6 +95,9 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {"@type":"Question","name":"킨텍스 쿨펫동물병원의 정확한 위치는 어디인가요?","acceptedAnswer":{"@type":"Answer","text":"쿨펫동물병원 킨텍스로점은 경기도 고양시 일산서구 킨텍스로 171, 스타필드마켓 일산 지하 2층에 있습니다. 내비게이션에서 ‘쿨펫동물병원 킨텍스로점’ 또는 ‘스타필드마켓 일산’을 검색해 주세요."}},
+    {"@type":"Question","name":"김포나 파주에서도 정형외과 수술 상담을 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 김포 한강신도시와 파주 운정·교하 등 인근 지역에서도 강아지 슬개골 탈구, 십자인대 파열(TPLO 수술 포함), 골절, 고관절 질환에 대해 상담받으실 수 있습니다."}},
+    {"@type":"Question","name":"수술 상담 전에 무엇을 준비하면 좋을까요?","acceptedAnswer":{"@type":"Answer","text":"다른 병원에서 찍은 방사선 사진이나 검사 결과가 있다면 가져와 주세요. 평소 걷는 모습을 찍어 둔 영상도 도움이 됩니다."}},
     {
       "@type": "Question",
       "name": "슬개골 탈구가 있으면 꼭 수술해야 하나요?",
@@ -314,6 +318,7 @@ section,#parking{scroll-margin-top:110px}
 .journey li::before{content:counter(stage,decimal-leading-zero);font-weight:800;color:var(--brown)}
 .followup{padding:18px;background:var(--surface);border-radius:14px;margin:0 0 44px}
 #parking{margin-top:36px}
+#parking .visit-guide{margin:18px 0 24px;word-break:keep-all;overflow-wrap:anywhere}
 #parking figure{margin:0}
 #parking img{width:100%;border-radius:16px}
 #parking figcaption{margin-top:8px;font-weight:700}
@@ -776,8 +781,27 @@ section,#parking{scroll-margin-top:110px}
           src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC%20%ED%82%A8%ED%85%8D%EC%8A%A4%EB%A1%9C%20171&z=16&output=embed"></iframe>
       </div>
       <div id="parking">
-        <h3>처음 방문하시나요?</h3>
-        <p>내비게이션에 <b>스타필드마켓 일산</b>을 입력하고 지하 2층에 주차하세요. 주차장에서 병원까지 바로 연결됩니다.</p>
+        <h3>처음 방문하시는 보호자님께</h3>
+        <p>내비게이션에서 <b>스타필드마켓 일산</b>을 검색해 주세요. 지하 2층 주차장에서 병원으로 바로 연결됩니다.</p>
+        <div class="visit-guide">
+          <details>
+            <summary>킨텍스 쿨펫동물병원의 정확한 위치는 어디인가요?</summary>
+            <p>쿨펫동물병원 킨텍스로점은 경기도 고양시 일산서구 킨텍스로 171, 스타필드마켓 일산 지하 2층에 있습니다. 내비게이션에서 ‘쿨펫동물병원 킨텍스로점’ 또는 ‘스타필드마켓 일산’을 검색해 주세요.</p>
+          </details>
+          <details>
+            <summary>김포나 파주에서도 정형외과 수술 상담을 받을 수 있나요?</summary>
+            <p>네. 김포 한강신도시와 파주 운정·교하 등 인근 지역에서도 강아지 슬개골 탈구, 십자인대 파열(TPLO 수술 포함), 골절, 고관절 질환에 대해 상담받으실 수 있습니다.</p>
+            <p><strong>김포에서 오실 때</strong> 장기·구래·운양·풍무·마산동에서 출발하신다면 내비게이션 목적지를 스타필드마켓 일산으로 설정해 주세요.</p>
+            <p><strong>파주에서 오실 때</strong> 운정·교하·야당·금촌에서 출발하신다면 목적지가 고양시 일산서구 킨텍스로 171인지 확인해 주세요.</p>
+            <p>교통 상황에 따라 이동 시간이 달라지니 출발 전에 예상 도착 시간을 확인해 주세요.</p>
+          </details>
+          <details>
+            <summary>수술 상담 전에 무엇을 준비하면 좋을까요?</summary>
+            <p>다른 병원에서 찍은 방사선 사진이나 검사 결과가 있다면 가져와 주세요. 평소 걷는 모습을 찍어 둔 영상도 도움이 됩니다.</p>
+            <p>오후 2~4시에는 수술로 진료가 어려울 수 있습니다. 먼 곳에서 오신다면 출발 전에 <a href="tel:031-911-9975">031-911-9975</a>로 진료 가능 시간을 확인해 주세요. 퇴원과 재진 일정은 수술 종류와 회복 상태에 따라 달라집니다.</p>
+            <p><a href="cases.html">슬개골·십자인대·골절 수술 사례와 방사선 사진 보기 →</a></p>
+          </details>
+        </div>
         <div class="two">
           <figure><img src="images/photo_corner.jpg" alt="병원 모퉁이 천장의 B2 표지판과 쿨펫 간판" loading="lazy"><figcaption>① B2 표지판 옆 쿨펫 간판을 찾아주세요.</figcaption></figure>
           <figure><img src="images/photo_front.jpg" alt="Cool Pet 간판 아래 병원 정면 유리 출입문" loading="lazy"><figcaption>② Cool Pet 간판 아래 유리문으로 들어오세요.</figcaption></figure>
