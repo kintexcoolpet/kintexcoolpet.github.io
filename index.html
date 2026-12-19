@@ -133,259 +133,17 @@
 </script>
 
 <style>
-:root{
-  --bg:#f3eee8; --surface:#fffdfa; --ink:#2b2420; --muted:#6e625a; --line:#e6dbcf;
-  --brand:#a51e2a; --brand-soft:#f6e6e3;
-  --brown:#8b6a52; --brown-dark:#6f5a4c; --brown-band:#9c8372; --brown-soft:#efe4d8;
-  --accent-soft:#efe4d8;
-  --shadow:0 8px 24px rgba(91,64,44,.12);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#1b1714; --surface:#25201c; --ink:#f1ebe5; --muted:#bfb2a7; --line:#3a322b;
-    --brand:#e0636b; --brand-soft:#3a2224;
-    --brown:#c39a7c; --brown-dark:#4e4037; --brown-band:#5c4c40; --brown-soft:#352b24;
-    --accent-soft:#352b24;
-    --shadow:0 8px 24px rgba(0,0,0,.45);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#1b1714; --surface:#25201c; --ink:#f1ebe5; --muted:#bfb2a7; --line:#3a322b;
-  --brand:#e0636b; --brand-soft:#3a2224;
-  --brown:#c39a7c; --brown-dark:#4e4037; --brown-band:#5c4c40; --brown-soft:#352b24;
-  --accent-soft:#352b24;
-  --shadow:0 8px 24px rgba(0,0,0,.45);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
-a{color:inherit}
-img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-
-/* header */
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;white-space:nowrap}
-.brand img{height:34px;width:auto}
-.brand b{color:var(--brand)}
-
-/* hero */
-.hero{position:relative;display:flex;align-items:flex-end;color:#fff;background:#5a4636 url("images/hero_director.jpg?v=4") center top/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#291e16eb,rgba(42,28,19,.72) 33%,transparent 66%),linear-gradient(0deg,#24170ec9,transparent 44%)}
-.hero p.lead{text-shadow:0 1px 3px rgba(0,0,0,.7)}
-.hero .wrap{position:relative;padding-top:70px;padding-bottom:105px;width:100%}
-.hero .eyebrow{display:inline-block;background:rgba(139,106,82,.95);color:#fff;font-weight:700;font-size:14px;padding:5px 14px;border-radius:999px;margin:0 0 16px}
-.hero h1{font-size:clamp(30px,5.6vw,54px);line-height:1.25;margin:0 0 14px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
-.hero p.lead{font-size:clamp(16px,2.2vw,20px);margin:0;max-width:620px;color:rgba(255,255,255,.92)}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.btn.primary{background:var(--brown);border-color:var(--brown);color:#fff}
-.btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6);color:#fff;backdrop-filter:blur(4px)}
-
-/* stats */
-.stats{position:relative;z-index:2;margin-top:-62px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center;box-shadow:var(--shadow)}
-.stat strong{display:block;font-size:clamp(22px,3.4vw,32px);color:var(--brown);line-height:1.2}
-.stat span{font-size:14px;color:var(--muted)}
-@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
-
-/* sections */
-section{padding:72px 0;scroll-margin-top:62px}
-section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.kicker{color:var(--brown);font-weight:800;font-size:14px;letter-spacing:.06em;margin:0 0 6px}
-section h2{font-size:clamp(24px,3.6vw,34px);line-height:1.3;margin:0 0 10px}
-section .sub{color:var(--muted);margin:0 0 32px;max-width:680px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
-section.alt .card{background:var(--surface)}
-section.alt{background:var(--brown-soft)!important}
-.card h3{margin:0 0 8px;font-size:18px}
-.card p,.card ul{margin:0;color:var(--muted);font-size:15px}
-.card ul{padding-left:18px}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--brown);padding:3px 14px;border-radius:999px;margin-bottom:10px}
-
-/* gallery */
-.gallery{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
-.gallery figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:#ddd}
-.gallery figure.tall{grid-row:span 2}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.gallery figure:hover img{transform:scale(1.03)}
-.gallery figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px}
-@media (max-width:720px){.gallery{grid-template-columns:1fr;grid-template-rows:none}.gallery figure.tall{grid-row:auto}.gallery figure{aspect-ratio:4/3}}
-
-/* split */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-@media (max-width:820px){.two{grid-template-columns:1fr}}
-figure{margin:0}
-.shot img{border-radius:16px;border:1px solid var(--line);background:#fff}
-.shot figcaption{font-size:13px;color:var(--muted);margin-top:8px}
-.symptoms{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
-.symptoms li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center}
-.symptoms b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font-size:14px}
-
-/* cases */
-.cases{display:grid;gap:18px}
-.cases .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:820px){.cases .row{grid-template-columns:1fr}}
-.case{background:var(--brown-dark);border-radius:18px;overflow:hidden;color:#fff;box-shadow:var(--shadow)}
-.case img{width:100%;background:#fff}
-.case .cap{padding:14px 18px}
-.case .cap strong{display:block;font-size:16px}
-.case .cap span{font-size:14px;color:#e6d8cc}
-
-/* equipment */
-.equip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.equip .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.equip .pic{background:#fff;height:200px;display:grid;place-items:center;padding:16px;border-bottom:1px solid var(--line)}
-.equip .pic img{max-height:168px;width:auto;object-fit:contain}
-.equip .body{padding:18px 20px 22px}
-
-/* doctor */
-.doctor{display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:start}
-@media (max-width:820px){.doctor{grid-template-columns:1fr}}
-.doctor .paper img{border-radius:12px;box-shadow:var(--shadow);max-width:280px}
-.creds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-@media (max-width:560px){.creds{grid-template-columns:1fr}}
-.creds div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
-.paper-cite{font-size:14px;color:var(--muted)}
-
-/* table */
-table.checkup{width:100%;min-width:640px;border-collapse:collapse;background:var(--surface);font-size:14px}
-table.checkup th,table.checkup td{border:1px solid var(--line);padding:12px;vertical-align:top;text-align:left}
-table.checkup thead th{background:var(--accent-soft)}
-table.checkup tr.gold td:first-child{background:#fbf1cf;color:#5b4700}
-table.checkup tr.special td:first-child{background:var(--brown-dark);color:#fff}
-.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;border:1px solid var(--line)}
-.note{font-size:14px;color:var(--muted);margin-top:12px}
-
-/* faq */
-details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-details summary{cursor:pointer;font-weight:700}
-details p{margin:10px 0 0;color:var(--muted)}
-
-/* visit */
-.hours{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0}
-.hours dt{font-weight:700}
-.hours dd{margin:0;color:var(--muted)}
-.map{width:100%;aspect-ratio:4/3;border:0;border-radius:16px;background:var(--surface)}
-.notice{background:var(--brand-soft);border-radius:12px;padding:12px 16px;font-size:14px;margin-top:16px}
-
-/* call bar (mobile) */
-.callbar{display:none}
-@media (max-width:720px){
-  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:8px}
-  .callbar a{flex:1;text-align:center;padding:14px;border-radius:14px;font-weight:800;text-decoration:none;box-shadow:var(--shadow)}
-  .callbar .c1{background:var(--brown);color:#fff}
-  .callbar .c2{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-  footer{padding-bottom:96px!important}
-}
-
-.band{background:var(--brown-band);color:#fff;padding:44px 0;text-align:center}
-.band .label{margin:0;font-size:15px;opacity:.9}
-.band .tel{display:inline-block;font-size:clamp(28px,5vw,38px);font-weight:800;color:#fff;text-decoration:none;letter-spacing:.02em;margin:4px 0 14px}
-.band .box{display:inline-block;background:var(--brown-dark);border-radius:12px;padding:12px 22px;font-size:14px;line-height:1.8}
-.band .box em{font-style:normal;color:#f3c58a}
-.stats-note{text-align:center;margin:18px 0 0;font-size:clamp(15px,2vw,17px);color:var(--muted)}
-.stats-note b{color:var(--ink)}
-.decision-note{margin:20px 0 0;color:var(--muted);font-size:15px}
-footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-footer .brand{margin-bottom:10px}
-.naver,.band a.naver,.callbar a.naver{display:inline-block;background:#087740;color:#fff;padding:11px 18px;border-radius:14px;text-decoration:none;font-weight:700;text-align:center}
-.access-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
-.callbar a,.callbar a.naver{padding:13px 2px;font-size:clamp(14px,4vw,16px);line-height:1.5}
-.callbar{bottom:calc(12px + env(safe-area-inset-bottom))}
-
-section,#parking{scroll-margin-top:110px}
-.hero .cta .naver{border-radius:999px;display:flex;align-items:center}
-.surgeon{margin:6px 0 24px;font-weight:700;color:white}
-.stay{text-align:center;margin:6px auto 0;font-size:15px;color:var(--muted)}
-#clinics{padding-top:40px;padding-bottom:0}
-.choices,.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 30px}
-.choices a{position:relative;text-decoration:none;color:var(--ink);padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
-.choices svg{width:36px;height:36px;stroke:var(--brown);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.choices a::after{content:"↗";position:absolute;right:16px;top:12px;font-size:21px;color:var(--brown)}
-.choices a:hover,.choices a:focus-visible{border-color:var(--brown);box-shadow:var(--shadow)}
-.choices b,.journey b{display:block;font-size:19px;color:var(--ink);margin:5px 0}
-.choices span{font-size:14px;color:var(--muted)}
-.bio{display:flex;align-items:center;gap:26px;border-block:1px solid var(--line);padding:24px 0}
-.bio img{width:124px;height:140px;object-fit:cover;object-position:55% top;border-radius:16px}
-.bio h3,#parking h3{font-size:23px;margin:0}
-.bio p{margin:5px 0 10px}
-.bio a,.stay a,#parking a{color:var(--brown);font-weight:700}
-.philosophy{font-size:clamp(18px,2.5vw,25px);border-left:3px solid var(--brown);padding-left:18px;margin:0 0 36px}
-.journey{list-style:none;counter-reset:stage;padding:0}
-.journey li{counter-increment:stage;border-top:2px solid var(--line);padding:12px 8px 0 0;color:var(--muted)}
-.journey li::before{content:counter(stage,decimal-leading-zero);font-weight:800;color:var(--brown)}
-.followup{padding:18px;background:var(--surface);border-radius:14px;margin:0 0 44px}
-#parking{margin-top:36px}
-.visit-jump{display:inline-block;margin-top:12px;font-weight:700;color:var(--brown);text-decoration:underline;text-underline-offset:5px}
-.visit-steps{margin:20px 0;padding:clamp(16px,3vw,28px);background:#f5efe8;border-radius:16px;color:#312820;word-break:keep-all}
-.visit-steps dl{margin:14px 0 0}
-.visit-steps dl>div{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:13px 0;border-top:1px solid #d9ccbf}
-.visit-steps dt{font-weight:700;color:#704c35}
-.visit-steps dd{margin:0}
-.visit-steps a{white-space:nowrap}
-@media(max-width:600px){.visit-steps dl>div{grid-template-columns:1fr;gap:4px}}
-#parking .visit-guide{margin:18px 0 24px;word-break:keep-all;overflow-wrap:anywhere}
-#parking figure{margin:0}
-#parking img{width:100%;border-radius:16px}
-#parking figcaption{margin-top:8px;font-weight:700}
-@media(max-width:900px){
-  .choices,.journey{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .choices a{padding:15px}
-  .hero{background-position:30% top}
-}
-@media(max-width:720px){
-  .hero{background-position:10% top}
-  .hero::before{background:linear-gradient(90deg,#251b14a6,transparent 80%),linear-gradient(0deg,#24170ef5 4%,#24170ebd 41%,transparent 78%)}
-  .hero .wrap{padding-top:84px;padding-bottom:52px}
-  .hero h1{font-size:clamp(25px,6.6vw,34px);margin-bottom:20px}
-  .hero .eyebrow{font-size:12px;margin-bottom:12px}
-  .hero p.lead{font-size:15px}
-  .hero p.lead strong{font-size:18px}
-  .surgeon{font-size:15px;margin:6px 0 0}
-  .hero .cta{display:none}
-  .stats{gap:8px;margin-top:-32px}
-  .stat{padding:12px 4px}
-  .stats-note,.stay{font-size:14px}
-  #clinics{padding-top:26px}
-  #clinics h2{font-size:clamp(19px,5.5vw,25px)}
-  .choices a{padding:13px 10px}
-  .choices b,.journey b{font-size:17px}
-  .choices span{display:block;line-height:1.5}
-  .bio{display:grid;grid-template-columns:74px 1fr;gap:14px}
-  .bio div{display:contents}
-  .bio img{width:74px;height:74px;border-radius:50%}
-  .bio p,.bio a{grid-column:1/-1;margin:0}
-  .journey{grid-template-columns:1fr}
-  .journey b{display:inline-block;margin-left:12px}
-
-  .journey li{display:grid;grid-template-columns:auto 1fr;align-items:center}
-  .journey li span{grid-column:1/-1}
-  section{padding-block:44px}
-}
-.guide-links{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.guide-links a{padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-weight:700;text-decoration:none}
-.guide-links a:hover,.guide-links a:focus-visible{border-color:var(--brand)}
-@media(max-width:600px){.guide-links{display:grid;grid-template-columns:1fr 1fr}.guide-links a{display:flex;align-items:center;font-size:14px;padding:10px}}
-</style>
-<link rel="stylesheet" href="navigation.css">
-<script defer src="navigation.js"></script>
-</head>
-<body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="쿨펫외과동물병원 홈"><img src="images/logo.png" alt=""><span><b>쿨펫</b> 외과동물병원</span></a>
-    <nav class="primary-nav" aria-label="주요 메뉴">
-      <a href="./#clinics">수술 안내</a>
-      <a href="cases.html">수술 사례</a>
-      <a href="director.html">원장 소개</a>
-      <a href="./#visit">오시는 길</a>
-    </nav>
-    <details class="site-menu">
-      <summary><span aria-hidden="true"></span>전체 메뉴</summary>
-      <nav aria-label="전체 메뉴">
+*{box-sizing:border-box}body{margin:0;color:#102d44;font:16px/1.65 "Malgun Gothic",sans-serif;letter-spacing:-.04em;word-break:keep-all}a{color:inherit;text-decoration:none}button{cursor:pointer;color:inherit;background:none;border:0;font:inherit}a:hover,button:hover{opacity:.78}.wrap{width:min(88%,1280px);margin:auto}header,.brand,nav,.actions,.controls,.row,footer .wrap{display:flex;align-items:center;gap:22px}header,footer .wrap{height:86px;justify-content:space-between}.brand{font-size:21px;gap:9px;font-weight:800;line-height:1.3}.brand img{width:60px}.brand small{display:block;font-size:11px;letter-spacing:.19em;color:#007e78}nav{font-weight:bold;gap:3vw}.btn{display:inline-block;border-radius:7px;background:#007c76;color:white;padding:12px 23px;font-weight:bold}.menu,.dock{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#10283e;color:white}.hero>img,.hero:before{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}.hero>img:first-child{left:19%;object-position:center top}.hero:before{content:'';z-index:-1;background:linear-gradient(90deg,#10283e 19%,rgba(16,40,62,.82) 36%,transparent 74%)}.hero .wrap{height:clamp(515px,42vw,740px);display:flex;flex-direction:column;justify-content:center;align-items:start;padding-bottom:38px}.label{font-size:14px;color:#007e78;font-weight:bold;letter-spacing:.04em}.hero .label{color:#9af1df}.label:before{content:"";display:inline-block;width:32px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,4.05vw,75px);line-height:1.24;letter-spacing:-.065em;margin:18px 0}p{color:#516477}.hero p{color:#eef5fa;font-size:clamp(17px,1.35vw,23px)}.actions{margin-top:28px;gap:12px}.hero .btn{background:#fff;color:#112e46}.hero .btn+ .btn{background:transparent;color:white;border:1px solid #ffffff85}.controls{position:absolute;bottom:6%;gap:10px;font:14px Arial;letter-spacing:.05em}.controls button{border:1px solid #ffffff70;border-radius:50%;width:37px;height:37px;font-size:20px}.controls i{width:84px;height:2px;background:#ffffff50;margin:0 5px}.controls b{display:block;height:100%;background:#86e7d7;width:33%}
+.grid{display:grid;grid-template-columns:repeat(4,1fr)}.stats{text-align:center;padding:38px 0 26px}.stats div+div{border-left:1px solid #dfe7eb}.stats strong{display:block;font:bold 44px Arial;color:#057b77;letter-spacing:-.04em}.stats small{display:block;color:#607384;margin-top:22px}section{padding:78px 0}.light{background:#f1f6f7}h2{font-size:clamp(28px,3vw,46px);letter-spacing:-.06em;margin:8px 0 26px;line-height:1.35}.cards{gap:18px}.cards a{background:white;border-radius:14px;overflow:hidden}.cards img{width:100%;height:190px;object-fit:cover;display:block}.cards h3{padding:20px;font-size:20px}.cards span{float:right;color:teal}.row{gap:6%}.row img{width:49%;height:380px;border-radius:16px;object-fit:cover}.row .btn{margin:22px 8px 0 0}details{padding:18px 0;border-bottom:1px solid #dce4e8}summary{cursor:pointer;font-weight:bold}details p{margin-top:12px}footer{background:#10283e;color:white}footer .wrap{font-size:14px}
+@media(max-width:900px){header{height:70px;gap:10px}.brand{font-size:17px}.brand img{width:43px}.brand small{font-size:10px}.menu{display:block;font-size:23px}header>.btn{margin-left:auto;padding:8px 12px;font-size:13px}nav{display:none}nav.show{display:grid;position:absolute;top:70px;background:white;left:0;width:100%;z-index:3;padding:24px 6%}.grid{grid-template-columns:1fr 1fr;row-gap:22px}.stats div:nth-child(3){border:0}.row{display:grid;gap:25px}.row img{width:100%;height:275px}.cards img{height:145px}.cards h3{font-size:16px;padding:13px}.stats strong{font-size:34px}section{padding:48px 0}}
+@media(max-width:720px){body{padding-bottom:58px;font-size:15px}.hero .wrap{height:565px;justify-content:end;padding-bottom:79px}.hero>img:first-child{width:590px;height:394px;left:auto;right:calc(30% - 272px)}.hero>img{height:390px}.hero:before{background:linear-gradient(0deg,#10283e 33%,rgba(16,40,62,.92) 52%,transparent 76%),linear-gradient(90deg,#10283eaa,transparent 65%)}h1{font-size:min(8.4vw,42px);margin:12px 0}.label{font-size:12px}.hero p{font-size:15px}.controls{bottom:21px}.actions{margin-top:18px}.btn{padding:11px 16px}.stats{padding:25px 0}.stats small{font-size:11px}.cards{gap:10px}.dock{display:flex;position:fixed;bottom:0;width:100%;background:#10283e;color:white;font-weight:bold}.dock a{flex:1;text-align:center;line-height:58px}.dock a:nth-child(2){background:#007c76;flex:1.4}footer .wrap{font-size:12px}.brand{gap:4px}header.wrap{width:94%}}
+.phone{font:bold 17px Arial;margin-left:auto}nav{margin-left:auto}@media(max-width:1070px){.phone{display:none}nav{margin:auto}}@media(max-width:355px){header>.btn{display:none}}.stats a{display:block;color:teal;font-weight:bold;margin-top:6px}.cards a[href="fracture.html"] img{object-fit:contain;background:#101820}.hero>img:first-child{clip-path:inset(0 0 0 0)}@media(max-width:720px){.hero>img:first-child{clip-path:inset(0 0 13% 0)}} </style>
+<script defer src="menu.js"></script><link rel="stylesheet" href="menu.css">
+</head><body>
+<header class=wrap><a class=brand href=./><img src=images/logo.png alt=""><div>쿨펫외과동물병원<small>킨텍스로점</small></div></a><nav id=nav><a href=#surgery>수술 안내</a><a href=cases.html>수술 사례</a><a href=director.html>원장 소개</a><a href=#visit>오시는 길</a></nav><a class=phone href=tel:031-911-9975>031-911-9975</a><a class=btn href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약 ↗</a><details class="site-menu">
+      <summary><span aria-hidden="true">☰</span> 전체 메뉴</summary>
+      <div role="navigation" aria-label="전체 메뉴">
         <div><strong>정형외과</strong>
           <a href="patella.html">슬개골 탈구</a>
           <a href="cruciate.html">십자인대 파열</a>
@@ -410,71 +168,61 @@ section,#parking{scroll-margin-top:110px}
           <a href="./#faq">자주 묻는 질문</a>
           <a href="./#visit">진료시간·오시는 길</a>
         </div>
-      </nav>
-    </details>
-  </div>
-</header>
-
-<main>
-  <div class="hero">
-    <div class="wrap">
-      <p class="eyebrow">일산 킨텍스로 · 2015년 개원</p>
-      <h1>쿨펫외과동물병원<br>킨텍스로점</h1>
-      <p class="lead"><strong>강아지 정형외과 수술 중점 진료</strong><br>슬개골 탈구 · 십자인대 파열(TPLO) · 고관절 · 골절</p>
-      <p class="surgeon">노현준 대표원장이 직접 진료하고 수술합니다.</p>
-      <div class="cta">
-        <a class="btn primary" href="tel:031-911-9975">전화 031-911-9975</a>
-        <a class="naver" href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약</a>
-        <a class="btn ghost" href="#visit">진료시간 · 오시는 길</a>
       </div>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="stats" role="list">
-      <div class="stat" role="listitem"><strong>3,000건+</strong><span>슬개골 탈구 수술</span></div>
-      <div class="stat" role="listitem"><strong>500건+</strong><span>십자인대 수술</span></div>
-      <div class="stat" role="listitem"><strong>300건+</strong><span>고관절 수술</span></div>
-      <div class="stat" role="listitem"><strong>100건+</strong><span>골절 수술</span></div>
-    </div>
-    <p class="stats-note">노현준 대표원장 누적 집도 기준 · 십자인대는 TPLO와 CTWO 합계<br>정형외과 수술은 당일 퇴원을 원칙으로 합니다.</p>
-      <p class="stay">집에서 돌보기 어렵거나 당일 퇴원 시간이 맞지 않으면 최대 1박 2일 입원을 상담해 주세요. <a href="patella.html#stay">슬개골 입원 조건</a></p>
-  </div>
-
-  <section id="clinics" class="wrap">
-    <h2>어떤 수술을 알아보고 계신가요?</h2>
-    <nav class="choices" aria-label="정형외과 수술 바로가기">
-      <a href="patella.html">
-        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 3v9q-5 6 2 8m9-17v8q5 7-1 9M8 29q-3-6 5-6h8q6 1 3 6M12 29v5m9-5v5M16 12a4 5 0 1 0 .1 0"/></svg>
-        <b>슬개골 탈구</b><span>1~4기 진단과 수술 판단</span>
-      </a>
-      <a href="cruciate.html">
-        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 3l-2 8q-6 5 1 6h11q7-2 1-7l1-7M7 25q9-3 18 0l-3 4v5M8 26l3 4v4M11 14l11 12m0-12L11 26"/></svg>
-        <b>십자인대 파열</b><span>TPLO · hTPLO · CTWO</span>
-      </a>
-      <a href="hip.html">
-        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M17 5q-5 6-11 2Q1 18 14 20l3 6 3-6Q33 18 28 7q-6 4-11-2M8 22l-5 5 1 7m22-12 5 5-1 7M12 23a3 3 0 1 1-6 0 3 3 0 1 1 6 0m16 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>
-        <b>고관절 수술</b><span>고관절 탈구 · FHNO</span>
-      </a>
-      <a href="fracture.html">
-        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 19l-3 3a4 4 0 1 0 0 8 4 4 0 1 0 8 0l5-5-6 1 2-6zM24 17l3-3a4 4 0 1 0 0-8 4 4 0 1 0-8 0l-5 5 6-1-2 6z"/></svg>
-        <b>골절 수술</b><span>플레이트 고정 · 골이식</span>
-      </a>
-    </nav>
-    <div class="bio">
-      <img src="images/hero_director.jpg" alt="노현준 대표원장" loading="lazy">
-      <div>
-        <h3>노현준 대표원장</h3>
-        <p>슬개골 탈구와 십자인대 파열을 함께 교정하는 수술 방법을 비교해 국제학술지 <i>Animals</i>에 발표했습니다. 수의정형외과 아카데미에서는 TPLO 합병증을 강의했습니다.</p>
-        <a href="director.html">원장 소개와 연구 실적 보기 →</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="tour">
+    </details></header>
+<main><div class=hero><img  src=images/hero_director.jpg alt="노현준 대표원장"><img hidden src=images/photo_waiting.jpg alt="병원 대기실"><img hidden src=images/photo_front.jpg alt="병원 입구">
+<div class=wrap><div class=label>일산 킨텍스 · 강아지 정형외과</div><div aria-live=polite><h1>우리 아이가 다시<br>편하게 걷도록</h1><p>노현준 대표원장이 직접 상담하고<br>수술 후 회복까지 살핍니다.</p></div><div class=actions><a class=btn href=#surgery>수술 안내　↓</a><a class=btn href=director.html>원장 소개　↗</a></div><div class=controls><button aria-label="이전 사진" onclick="slide(-1)">←</button><button aria-label="다음 사진" onclick="slide(1)">→</button>　<span>01</span><i><b></b></i>03</div></div></div>
+<div class="wrap stats"><div class=grid><div><strong>3,000+</strong>슬개골 탈구 수술</div><div><strong>500+</strong>십자인대 수술</div><div><strong>300+</strong>고관절 수술</div><div><strong>100+</strong>골절 수술</div></div><small>노현준 대표원장 누적 집도 건수 · 십자인대는 TPLO와 CTWO 합계</small><a href="patella.html#stay">슬개골 수술 당일 퇴원과 입원 조건 보기 →</a></div>
+<div id="clinics"></div><section id=surgery class=light><div class=wrap><div class=label>정형외과</div><h2>어떤 수술이 궁금하신가요?</h2><div class="grid cards"><a href=patella.html><img loading=lazy src=images/case_patella.jpg alt=""><h3><span>↗</span>슬개골 탈구</h3></a><a href=cruciate.html><img loading=lazy src=images/case_tplo.jpg alt=""><h3><span>↗</span>십자인대 파열</h3></a><a href=hip.html><img loading=lazy src=images/hip-bap-before.jpg alt="수술 전 대퇴골두 위치를 표시한 고관절 엑스레이"><h3><span>↗</span>고관절</h3></a><a href=fracture.html><img loading=lazy src=images/tibia-after.jpg alt="흑진주 경골·비골 골절 수술 후 엑스레이"><h3><span>↗</span>골절</h3></a></div><div class=actions style="flex-wrap:wrap"><a href=tplo.html>TPLO 수술 ↗</a>　<a href=general-surgery.html>일반외과 ↗</a>　<a href=stone.html>결석 수술 ↗</a>　<a href=cases.html>수술 사례 전체 보기 ↗</a></div></div></section>
+<section id="doctor" class="wrap row"><img src=images/photo_consult.jpg alt="진료실"><div><div class=label>수의사 노현준</div><h2>수술을 결정하기 전,<br>충분히 이야기합니다.</h2><p>집에서 언제 다리를 불편해하는지 알려주세요.<br>걷는 모습과 검사 결과를 함께 살펴보고, 지금 수술이 필요한지 조금 더 지켜봐도 될지 설명드리겠습니다.</p><a class=btn href=director.html>대표원장 소개 ↗</a><a href=https://blog.naver.com/coolpetkin>병원 블로그 ↗</a></div></section>
+<section class=light id=visit><div class="wrap row"><img src=images/photo_front.jpg alt="병원 입구"><div><div class=label>오시는 길</div><h2>진료시간과 위치</h2><b>월 · 화 · 목 · 금 · 토　10:00 – 19:00</b><p>수요일 · 일요일 휴진　점심 13:00 – 14:00<br>14시부터 16시까지는 수술로 일반 진료가 어려울 수 있어 방문 전 전화 부탁드립니다.</p><br>경기도 고양시 일산서구 킨텍스로 171<br>스타필드마켓 일산 지하 2층 A01 기둥 앞 입구<br><a class=btn href=tel:031-911-9975>031-911-9975</a><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fhome&amp;searchType=place">네이버 길찾기 ↗</a></div></div></section>
+<section id="faq" class=wrap><h2>자주 묻는 질문</h2><details><summary>수술 상담은 어떻게 예약하나요?</summary><p><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약 ↗</a> 또는 <a href=tel:031-911-9975>031-911-9975</a>로 문의해 주세요.</p></details><details><summary>주차장에서 병원은 어떻게 찾나요?</summary><p>지하 2층 A01 기둥 앞 입구를 이용해 주세요.</p><img width=300 style="max-width:100%" src=images/photo_corner.jpg alt="주차장 입구"></details><details>
+        <summary>마취 전에는 어떤 검사를 하나요?</summary>
+        <p>혈액검사와 방사선 검사 등을 통해 건강 상태를 확인합니다. 나이와 기존 질환에 따라 추가 검사를 진행할 수 있습니다. <a href="#safety">마취 과정과 장비 보기</a></p>
+      </details>
+<details>
+        <summary>나이가 많은 강아지도 수술 상담을 받을 수 있나요?</summary>
+        <p>네. 아이의 나이와 현재 건강 상태, 기존 질환, 검사 결과를 함께 살펴보고 수술 가능 여부와 치료 방법을 상담합니다.</p>
+      </details>
+<details>
+        <summary>수술 후에는 언제 다시 방문하나요?</summary>
+        <p>십자인대와 골절 수술은 보통 수술 후 1·3·5·9주차에 방사선 검사로 회복 과정을 확인합니다. 재진 일정은 수술 종류와 회복 상태에 따라 달라집니다.</p>
+      </details>
+<details>
+        <summary>수술 후 방사선 검사 비용이 추가되나요?</summary>
+        <p>본원에서 정형외과 수술을 받은 경우 수술 후 3개월 동안 방사선 촬영은 무료입니다. 다른 검사와 처치 비용은 상담 시 확인해 주세요.</p>
+      </details>
+<details>
+        <summary>슬개골 탈구가 있으면 꼭 수술해야 하나요?</summary>
+        <p>아닙니다. 1~2기이고 통증이나 절뚝임이 없다면 수술보다 관리를 먼저 권합니다. 증상이 있거나 탈구가 심해 걸음이 불편할 때 수술을 상담해 드립니다. 아이를 직접 보고 수술이 필요한지부터 설명해 드립니다.</p>
+      </details>
+<details>
+        <summary>슬개골·십자인대 수술 후 입원해야 하나요?</summary>
+        <p>수술 당일 퇴원이 원칙입니다. 당일 집에서 돌보기 어렵거나 퇴원 시간에 맞춰 방문하기 어려우시면 최대 1박 2일까지 입원이 가능합니다. 수술 전에 미리 문의해 주세요. <a href="patella.html#stay">슬개골 수술 입원 조건 확인하기</a></p>
+      </details>
+<details>
+        <summary>슬개골 탈구와 십자인대 파열이 함께 있으면 수술을 두 번 해야 하나요?</summary>
+        <p>아이의 뼈 모양과 상태에 따라 한 번의 수술로 동시 교정이 가능한 경우가 있습니다. 동시 수술이 가능한지 진료 후 상담해 드립니다.</p>
+      </details>
+<details>
+        <summary>아주 작은 강아지나 대형견도 TPLO 수술이 되나요?</summary>
+        <p>3kg 이하 소형견은 5mm 쏘우를 사용하는 hTPLO로, 45kg 대형견은 3.5 브로드 플레이트를 사용한 TPLO로 수술한 사례가 있습니다. hTPLO(반원형 TPLO)는 쏘우를 더 작게 하고 자르는 원의 중심을 아래로 내려 위쪽 뼈 조각과 경골 조면을 더 크게 남기고, 돌려야 하는 호의 길이와 경골 중심축이 뒤로 넘어가는 정도도 줄여 국내에 많은 소형견에서 더 안정적으로 수술할 수 있습니다. 경골 조면의 면적도 커서 슬개골 탈구 수술을 같이 해야 하는 소형견에게 효과적입니다. <a href="cruciate.html#htplo">TPLO와 hTPLO 차이 자세히 보기</a></p>
+      </details>
+<details>
+        <summary>수술 후 재발하면 어떻게 하나요?</summary>
+        <p>본원에서 슬개골 탈구 수술 후 1년 이내에 재발하면 재진단 결과에 따라 추가 비용 없이 재수술해 드립니다. 외부 요인에 의한 재발은 치료비가 발생할 수 있습니다.</p>
+      </details>
+<details>
+        <summary>고양이도 진료하나요?</summary>
+        <p>네. 고양이 건강검진 프로그램을 따로 운영하며, 노령묘 관절 관리도 상담해 드립니다.</p>
+      </details>
+<details>
+        <summary>오후에 방문해도 되나요?</summary>
+        <p>오후 2시~4시는 수술시간이라 진료가 어려울 수 있습니다. 내원 전에 031-911-9975로 미리 연락해 주세요.</p>
+      </details></section><div class="wrap" id="more"><h2>병원 상세 안내</h2><details class="extra" id="tour"><summary>병원 둘러보기</summary><section>
     <div class="wrap">
       <p class="kicker">HOSPITAL TOUR</p>
-      <h2>병원 둘러보기</h2>
+
       <p class="sub">스타필드마켓 일산 지하 2층, 주차장에서 바로 이어지는 곳에 있습니다. 밝고 깨끗한 공간에서 아이와 보호자 모두 편안하게 진료받으실 수 있습니다.</p>
       <div class="gallery">
         <figure class="tall"><img src="images/photo_consult.jpg" alt="쿨펫외과동물병원 진료실 내부. 관절 모형과 현미경이 놓인 책상" loading="lazy"><figcaption>진료실</figcaption></figure>
@@ -482,63 +230,13 @@ section,#parking{scroll-margin-top:110px}
         <figure><img src="images/photo_front.jpg" alt="쿨펫동물병원 정면 입구. 슬개골 탈구 십자인대 파열 수술전문병원 간판" loading="lazy"><figcaption>병원 입구</figcaption></figure>
       </div>
     </div>
-  </section>
-
-  <section id="surgery" class="alt">
-    <div class="wrap">
-      <p class="kicker">SURGERY</p>
-      <h2>수술 분야</h2>
-      <div class="guide-links"><a href="tplo.html">TPLO 수술 →</a>
-        <a href="small-dog-tplo.html">소형견 hTPLO →</a>
-        <a href="patella-cruciate.html">슬개골·십자인대 동시 수술 →</a>
-        <a href="director.html">노현준 대표원장 →</a></div>
-      <p class="sub">다른 동물병원에서도 수술을 의뢰하는 정형외과 수술 특화 병원입니다.</p>
-      <div class="grid">
-        <article class="card">
-          <span class="tag">정형외과</span>
-          <h3>슬개골 탈구 수술</h3>
-          <p>누적 3,000건 이상. <a href="patella.html">슬개골 탈구 클리닉 안내</a> · <a href="patella.html#revision">재수술과 핀 제거 기준</a>. 본원에서 슬개골 탈구 수술 후 1년 이내 재발하면 재진단 결과에 따라 추가 비용 없이 재수술해 드립니다. 외부 요인에 의한 재발은 치료비가 발생할 수 있습니다.</p>
-        </article>
-        <article class="card">
-          <span class="tag">정형외과</span>
-          <h3>십자인대 파열 수술 (TPLO · CTWO)</h3>
-          <p>누적 500건 이상. 3kg 이하 소형견은 더 안정적인 hTPLO(반원형 TPLO)로, 45kg 대형견까지 수술합니다. <a href="cruciate.html">십자인대 파열 클리닉 안내</a></p>
-        </article>
-        <article class="card">
-          <span class="tag">정형외과</span>
-          <h3>슬개골 탈구 + 십자인대 동시 교정</h3>
-          <p>두 질환이 함께 있는 경우, 아이의 뼈 모양과 상태에 따라 한 번의 수술로 동시에 교정할 수 있는지 상담해 드립니다. <a href="patella-cruciate.html">동시 수술 방법과 연구 결과 보기</a></p>
-        </article>
-        <article class="card">
-          <span class="tag">정형외과</span>
-          <h3>고관절 수술 (탈구 · 레그페르테스 · FHNO)</h3>
-          <p>노현준 대표원장이 고관절 수술을 300건 이상 집도했습니다. 고관절 탈구, 레그-칼베-페르테스병, 고관절 이형성증을 진료하고 대퇴골두 · 경부 절제술(FHNO)을 합니다. <a href="hip.html">고관절 수술 안내</a> · <a href="hip.html#case">수술 전후 사진</a></p>
-        </article>
-        <article class="card">
-          <span class="tag">정형외과</span>
-          <h3>골절 · 뼈 기형 교정</h3>
-          <p>대표원장이 요척골·대퇴골·경골 골절과 분쇄골절을 직접 수술합니다. 골절 상태에 따라 플레이트나 핀으로 고정하고 필요한 경우 골이식을 합니다. 24시 병원에서 응급 처치를 받은 뒤에도 상담하실 수 있습니다. <a href="fracture.html">골절 수술 안내</a> · <a href="fracture.html#case">수술 전후 사진</a></p>
-        </article>
-        <article class="card">
-          <span class="tag">일반외과</span>
-          <h3>일반외과 수술</h3>
-          <ul><li><a href="general-surgery.html">중성화 · 잠복고환 수술</a></li><li><a href="stone.html">결석 수술 (방광 · 요도)</a></li><li><a href="general-surgery.html#mass">혹 · 유선종양 · 비장종양 제거</a></li></ul>
-        </article>
-        <article class="card">
-          <span class="tag">내과 · 치과 · 피부</span>
-          <h3>그 밖의 진료</h3>
-          <ul><li>건강검진</li><li>치과: 치아 방사선, 스케일링, 발치, 레진</li><li>피부: 알레르기, 외이염</li></ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="decision">
+  </section></details>
+<details class="extra" id="decision"><summary>수술 여부부터 정확하게 판단합니다</summary><section>
     <div class="wrap">
       <p class="philosophy">사람의 일생에서 동물은 일부지만, <b>동물의 일생에서 당신은 전부</b>입니다.</p>
       <p>슬개골 탈구 수술 3,000건 이상의 경험을 바탕으로 수술이 필요한 경우와 경과를 지켜볼 수 있는 경우를 구분합니다.</p>
       <p class="kicker">BEFORE SURGERY</p>
-      <h2>수술 여부부터 정확하게 판단합니다</h2>
+
       <p class="sub">슬개골 탈구가 있다고 모두 수술하지 않습니다. 엑스레이 결과와 함께 걸음걸이, 통증, 나이, 체중을 직접 보고, 수술이 꼭 필요한지부터 설명해 드립니다.</p>
       <div class="grid">
         <article class="card">
@@ -564,14 +262,13 @@ section,#parking{scroll-margin-top:110px}
       <p class="decision-note">설명을 듣고 충분히 고민하신 뒤 결정하셔도 됩니다. 궁금한 점은 언제든 다시 물어봐 주세요.</p>
       <p style="margin-top:18px"><a class="btn primary" href="patella.html">슬개골 탈구 1~4기 기준과 수술 방법 자세히 보기</a></p>
     </div>
-  </section>
-
-  <section id="cruciate">
+  </section></details>
+<details class="extra" id="cruciate"><summary>십자인대 파열이란?</summary><section>
     <div class="wrap">
       <div class="two">
         <div>
           <p class="kicker">ABOUT TPLO</p>
-          <h2>십자인대 파열이란?</h2>
+
           <p>무릎 안에서 정강이뼈가 앞쪽으로 밀리지 않도록 잡아 주는 줄(십자인대)이 닳거나 끊어진 상태를 말합니다.</p>
           <p><strong>TPLO 수술</strong>은 경골 고원의 각도(TPA)를 조절해 십자인대 없이도 정상적으로 걸을 수 있도록 돕는 수술입니다.</p>
           <h3 style="font-size:17px;margin:22px 0 4px">이런 증상이 있으면 진료를 받아 보세요</h3>
@@ -588,12 +285,11 @@ section,#parking{scroll-margin-top:110px}
         </figure>
       </div>
     </div>
-  </section>
-
-  <section id="cases" class="alt">
+  </section></details>
+<details class="extra" id="cases"><summary>수술 사례</summary><section class="alt">
     <div class="wrap">
       <p class="kicker">CASES</p>
-      <h2>수술 사례</h2>
+
       <p class="sub">본원에서 진행한 수술의 엑스레이 사진입니다.</p>
       <div class="cases">
         <div class="row">
@@ -614,12 +310,11 @@ section,#parking{scroll-margin-top:110px}
     </div>
     <div class="access-links"><a class="btn primary" href="cases.html">실제 수술 사례 전체 보기 →</a><a class="btn" href="fracture.html#case">골절 수술 전후 사진</a></div>
     <div class="access-links"><a class="naver" href="https://blog.naver.com/coolpetkin">네이버 블로그 수술 기록 보기</a></div>
-  </section>
-
-  <section id="safety">
+  </section></details>
+<details class="extra" id="safety"><summary>수술 전 검사부터 회복까지</summary><section>
     <div class="wrap">
       <p class="kicker">SURGICAL CARE</p>
-      <h2>수술 전 검사부터 회복까지</h2>
+
       <ol class="journey">
         <li><b>수술 전 검사</b><span>혈액검사와 방사선 검사로 건강 상태를 확인하고 필요하면 추가 검사를 합니다.</span>
         <li><b>마취와 관찰</b><span>호흡마취기를 사용하며 마취 중에는 환자 모니터로 상태를 계속 살핍니다.</span>
@@ -653,45 +348,11 @@ section,#parking{scroll-margin-top:110px}
         </article>
       </div>
     </div>
-  </section>
-
-  <section id="doctor" class="alt">
-    <div class="wrap">
-      <div class="doctor">
-        <figure class="paper">
-          <img src="images/paper_cover.jpg" alt="노현준 원장 논문이 실린 국제 학술지 Animals 표지" loading="lazy">
-        </figure>
-        <div>
-          <p class="kicker">DOCTOR</p>
-          <h2>노현준 대표원장</h2>
-          <p style="color:var(--muted);margin:0">정형외과 수술 전문 수의사</p>
-          <div class="creds">
-            <div>수의 외과 석사 수료</div>
-            <div>수의사 정형외과 수술 교육 프로그램 강사</div>
-            <div>수의 외과 학회 정회원</div>
-            <div>골관절학회 정회원</div>
-            <div>AO principle course 이수</div>
-            <div>TPLO + MPL 관련 논문 게재</div>
-          </div>
-          <h3 style="font-size:18px;margin:0 0 6px">국제 학술지 논문</h3>
-          <h3>슬개골 탈구와 십자인대 파열이 함께 있다면 어떻게 수술할까요?</h3>
-          <p>노현준 대표원장은 두 질환이 함께 있는 소형견의 무릎 20개를 대상으로 수술 후 방사선 사진을 분석했습니다. 두 가지 동시 교정 방법(TPLO+TTT, CTWO+TTT)에 따라 정강이뼈의 길이와 슬개골 위치가 어떻게 달라지는지 비교한 연구입니다.</p>
-          <p class="paper-cite"><em lang="en">Comparison of Radiographic Outcomes Between TPLO + TTT and CTWO + TTT in Dogs with Concurrent Cranial Cruciate Ligament Rupture and Medial Patellar Luxation</em> (Hyun-Joon Roh, Jeonghyun Seo, Chun-Sik Bae) · <a href="https://doi.org/10.3390/ani16182912" rel="noopener">doi.org/10.3390/ani16182912</a></p>
-          <h3 style="font-size:18px;margin:18px 0 6px">언론 보도 · 강의</h3>
-          <p>이 논문은 언론에도 소개되었습니다. 소형견에게 함께 오는 십자인대 파열과 슬개골 탈구를 한 번에 수술할 때, TPLO가 다리뼈 길이와 슬개골 위치를 지키는 데 유리했다는 연구 결과입니다.</p>
-          <p class="paper-cite">데일리개원, 2026.12.08 · <a href="https://www.dailygaewon.com/news/articleView.html?idxno=18810" rel="noopener">노현준 원장 ‘십자인대·슬개골 탈구 수술비교’ 국제학술지 Animals 게재</a></p>
-          <p class="paper-cite">이로운넷, 2026.11.18 ·<a href="https://www.eroun.net/news/articleView.html?idxno=95911" rel="noopener">쿨펫외과동물병원 킨텍스로점 노현준 원장, 소형견 십자인대 수술 비교연구 국제학술지 'Animals' 게재</a></p>
-          <p><strong>수의사 대상 TPLO 수술 합병증 강의</strong><br>노현준 대표원장은 2026년 11월 29일 부천대학교 소사캠퍼스에서 열린 수의정형외과 아카데미 컨퍼런스에서 임상수의사와 수의대생을 대상으로 강아지 십자인대 파열 수술인 TPLO의 합병증에 대해 강의했습니다.</p>
-          <p class="paper-cite">데일리벳, 2026.11.18 · <a href="https://www.dailyvet.co.kr/v/304831" rel="noopener">‘FHNO·MPL·TPLO·AAI 수술 과정 실시간 공개’ 수의정형외과 컨퍼런스 29일 개최</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="checkup">
+  </section></details>
+<details class="extra" id="checkup"><summary>강아지 · 고양이 건강검진</summary><section>
     <div class="wrap">
       <p class="kicker">CHECK-UP</p>
-      <h2>강아지 · 고양이 건강검진</h2>
+
       <p class="sub">"우리 아이의 검진은 언제가 마지막이었나요?" 1년에 한 번, 나이에 맞춘 건강검진을 권합니다.</p>
       <div class="table-scroll">
         <table class="checkup">
@@ -713,63 +374,11 @@ section,#parking{scroll-margin-top:110px}
       </div>
       <p class="note">검진 결과는 2주 안에 메일로 보내 드립니다. 자세한 사항은 데스크에 문의해 주세요.</p>
     </div>
-  </section>
-
-  <section id="faq" class="alt">
-    <div class="wrap">
-      <p class="kicker">FAQ</p>
-      <h2>자주 묻는 질문</h2>
-      <details>
-        <summary>마취 전에는 어떤 검사를 하나요?</summary>
-        <p>혈액검사와 방사선 검사 등을 통해 건강 상태를 확인합니다. 나이와 기존 질환에 따라 추가 검사를 진행할 수 있습니다. <a href="#safety">마취 과정과 장비 보기</a></p>
-      </details>
-      <details>
-        <summary>나이가 많은 강아지도 수술 상담을 받을 수 있나요?</summary>
-        <p>네. 아이의 나이와 현재 건강 상태, 기존 질환, 검사 결과를 함께 살펴보고 수술 가능 여부와 치료 방법을 상담합니다.</p>
-      </details>
-      <details>
-        <summary>수술 후에는 언제 다시 방문하나요?</summary>
-        <p>십자인대와 골절 수술은 보통 수술 후 1·3·5·9주차에 방사선 검사로 회복 과정을 확인합니다. 재진 일정은 수술 종류와 회복 상태에 따라 달라집니다.</p>
-      </details>
-      <details>
-        <summary>수술 후 방사선 검사 비용이 추가되나요?</summary>
-        <p>본원에서 정형외과 수술을 받은 경우 수술 후 3개월 동안 방사선 촬영은 무료입니다. 다른 검사와 처치 비용은 상담 시 확인해 주세요.</p>
-      </details>
-      <details>
-        <summary>슬개골 탈구가 있으면 꼭 수술해야 하나요?</summary>
-        <p>아닙니다. 1~2기이고 통증이나 절뚝임이 없다면 수술보다 관리를 먼저 권합니다. 증상이 있거나 탈구가 심해 걸음이 불편할 때 수술을 상담해 드립니다. 아이를 직접 보고 수술이 필요한지부터 설명해 드립니다.</p>
-      </details>
-      <details>
-        <summary>슬개골·십자인대 수술 후 입원해야 하나요?</summary>
-        <p>수술 당일 퇴원이 원칙입니다. 당일 집에서 돌보기 어렵거나 퇴원 시간에 맞춰 방문하기 어려우시면 최대 1박 2일까지 입원이 가능합니다. 수술 전에 미리 문의해 주세요. <a href="patella.html#stay">슬개골 수술 입원 조건 확인하기</a></p>
-      </details>
-      <details>
-        <summary>슬개골 탈구와 십자인대 파열이 함께 있으면 수술을 두 번 해야 하나요?</summary>
-        <p>아이의 뼈 모양과 상태에 따라 한 번의 수술로 동시 교정이 가능한 경우가 있습니다. 동시 수술이 가능한지 진료 후 상담해 드립니다.</p>
-      </details>
-      <details>
-        <summary>아주 작은 강아지나 대형견도 TPLO 수술이 되나요?</summary>
-        <p>3kg 이하 소형견은 5mm 쏘우를 사용하는 hTPLO로, 45kg 대형견은 3.5 브로드 플레이트를 사용한 TPLO로 수술한 사례가 있습니다. hTPLO(반원형 TPLO)는 쏘우를 더 작게 하고 자르는 원의 중심을 아래로 내려 위쪽 뼈 조각과 경골 조면을 더 크게 남기고, 돌려야 하는 호의 길이와 경골 중심축이 뒤로 넘어가는 정도도 줄여 국내에 많은 소형견에서 더 안정적으로 수술할 수 있습니다. 경골 조면의 면적도 커서 슬개골 탈구 수술을 같이 해야 하는 소형견에게 효과적입니다. <a href="cruciate.html#htplo">TPLO와 hTPLO 차이 자세히 보기</a></p>
-      </details>
-      <details>
-        <summary>수술 후 재발하면 어떻게 하나요?</summary>
-        <p>본원에서 슬개골 탈구 수술 후 1년 이내에 재발하면 재진단 결과에 따라 추가 비용 없이 재수술해 드립니다. 외부 요인에 의한 재발은 치료비가 발생할 수 있습니다.</p>
-      </details>
-      <details>
-        <summary>고양이도 진료하나요?</summary>
-        <p>네. 고양이 건강검진 프로그램을 따로 운영하며, 노령묘 관절 관리도 상담해 드립니다.</p>
-      </details>
-      <details>
-        <summary>오후에 방문해도 되나요?</summary>
-        <p>오후 2시~4시는 수술시간이라 진료가 어려울 수 있습니다. 내원 전에 031-911-9975로 미리 연락해 주세요.</p>
-      </details>
-    </div>
-  </section>
-
-  <section id="visit">
+  </section></details>
+<details class="extra" id="access"><summary>진료시간 · 오시는 길</summary><section>
     <div class="wrap">
       <p class="kicker">VISIT</p>
-      <h2>진료시간 · 오시는 길</h2>
+
       <a class="visit-jump" href="#parking">김포·파주에서 오시나요? 주차와 수술 전후 방문 일정 보기 ↓</a>
       <div class="two" style="align-items:start;margin-top:24px">
         <div>
@@ -823,36 +432,10 @@ section,#parking{scroll-margin-top:110px}
         <p>입구를 찾기 어려우시면 <a href="tel:031-911-9975">031-911-9975</a>로 전화해 주세요.</p>
       </div>
     </div>
-  </section>
-  <div class="band">
-    <div class="wrap">
-      <p class="label">진료 상담 및 예약</p>
-      <p>수술 상담이 필요하시면 전화 또는 네이버 예약을 이용해 주세요.</p>
-      <div class="access-links"><a class="naver" href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약</a></div>
-      <a class="tel" href="tel:031-911-9975">031-911-9975</a><br>
-      <div class="box">
-        진료 10:00 ~ 19:00 · 점심 13:00 ~ 14:00 · 휴진 수요일, 일요일<br>
-        <em>※ 오후 2~4시는 수술시간으로 진료가 어렵습니다</em>
-        <br><a href="https://blog.naver.com/coolpetkin" rel="noopener">블로그</a> · <a href="https://www.instagram.com/kintex_coolpet_surgery_ah/" rel="noopener">인스타그램</a>
-      </div>
-    </div>
-  </div>
-</main>
+  </section></details></div></main>
+<footer><div class=wrap>쿨펫외과동물병원 킨텍스로점 · 대표 노현준<a href="#more">병원 상세 안내 ↑</a></div></footer>
+<div class=dock><a href=tel:031-911-9975>전화 상담</a><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약</a><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fhome&amp;searchType=place">길찾기</a></div>
+<script>
+let pos=0;function slide(d){pos=(pos+d+3)%3;document.querySelectorAll('.hero>img').forEach((im,i)=>im.hidden=i!==pos);document.querySelector('.controls span').textContent='0'+(pos+1);document.querySelector('.controls b').style.width=(pos+1)*100/3+'%';document.querySelector('h1').innerHTML=['우리 아이가 다시<br>편하게 걷도록','아이와 함께<br>기다리는 공간','일산 킨텍스에서<br>2015년부터 함께했습니다'][pos]}
 
-<div class="callbar">
-  <a class="c1" href="tel:031-911-9975">전화 상담</a>
-  <a class="naver" href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약</a>
-  <a class="c2" href="#visit">오시는 길</a>
-</div>
-
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#"><img src="images/logo.png" alt=""><span><b>쿨펫</b> 외과동물병원</span></a>
-    <p>쿨펫외과동물병원 킨텍스로점 · Cool Pet Surgical Animal Hospital<br>
-    경기도 고양시 일산서구 킨텍스로 171 스타필드마켓 일산 지하 2층 · 전화 031-911-9975 · 대표원장 노현준</p>
-    <p>진료 결과는 아이의 상태에 따라 다를 수 있습니다.</p>
-  </div>
-</footer>
-
-</body>
-</html>
+</script></body></html>

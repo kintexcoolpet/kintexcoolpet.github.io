@@ -1,0 +1,22 @@
+header.wrap,header.mast{position:relative;z-index:12;gap:16px}
+header.mast nav,header.wrap nav{gap:2vw}
+header details.site-menu{background:none;border:0;padding:0;margin:0;box-shadow:none}
+header .site-menu summary{list-style:none;font-size:15px;white-space:nowrap;cursor:pointer;color:#102d44;padding:10px 0}
+.site-menu summary::-webkit-details-marker{display:none}
+.site-menu[open] summary{color:#007c76}
+.site-menu [role=navigation]{position:absolute;top:100%;left:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;background:white;border:1px solid #dde7ed;border-radius:0 0 15px 15px;box-shadow:0 16px 24px #10283e25;padding:25px;max-height:calc(100dvh - 150px);overflow:auto}
+.site-menu [role=navigation] strong{display:block;color:#007c76;border-bottom:1px solid #dae5eb;padding-bottom:9px}
+header .site-menu [role=navigation] a{display:block;color:#102d44;font-size:15px;font-weight:500;padding:9px 0;line-height:1.5}
+header .site-menu [role=navigation] a:hover{color:#007c76}
+.cards a[href="hip.html"] img{object-position:50% 32%}
+#more{padding-bottom:64px}
+.extra>section{padding:24px 0}
+.extra img{width:100%;height:auto;border-radius:10px}
+.extra :is(.grid,.two){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.extra a,#faq details a{color:#007c76;text-decoration:underline}
+.extra figure{margin:0}
+.extra p,.extra h3{margin:10px 0}
+@media(max-width:1150px){header .phone{display:none}}
+@media(max-width:900px){header.wrap,header.mast{gap:8px}.site-menu [role=navigation]{grid-template-columns:repeat(2,1fr);gap:14px;padding:16px}header .site-menu summary{font-size:14px}.extra :is(.grid,.two){grid-template-columns:1fr}}
+@media(max-width:435px){header.wrap>.btn,header.mast>.btn{display:none}header .site-menu{margin-left:auto!important}}
+header .site-menu summary span{width:auto;height:auto;background:none;box-shadow:none} .extra .map{width:100%;height:320px;border:0}

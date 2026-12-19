@@ -181,22 +181,14 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 @media(max-width:600px){.guide-links{display:grid;grid-template-columns:1fr 1fr}.guide-links a{display:flex;align-items:center;font-size:14px;padding:10px}}
 </style>
 <link rel="stylesheet" href="navigation.css">
-<script defer src="navigation.js"></script>
+<script defer src="menu.js"></script>
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="menu.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="쿨펫외과동물병원 홈"><img src="images/logo.png" alt=""><span><b>쿨펫</b> 외과동물병원</span></a>
-    <nav class="primary-nav" aria-label="주요 메뉴">
-      <a href="./#clinics">수술 안내</a>
-      <a href="cases.html">수술 사례</a>
-      <a href="director.html">원장 소개</a>
-      <a href="./#visit">오시는 길</a>
-    </nav>
-    <details class="site-menu">
-      <summary><span aria-hidden="true"></span>전체 메뉴</summary>
-      <nav aria-label="전체 메뉴">
+<header class=mast><a class=brand href=./><img src=images/logo.png alt=""><div>쿨펫외과동물병원<small>킨텍스로점</small></div></a><nav id=nav><a href=./#surgery>수술 안내</a><a href=cases.html>수술 사례</a><a href=director.html>원장 소개</a><a href=./#visit>오시는 길</a></nav><a class=phone href=tel:031-911-9975>031-911-9975</a><a class=btn href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약 ↗</a><details class="site-menu">
+      <summary><span aria-hidden="true">☰</span> 전체 메뉴</summary>
+      <div role="navigation" aria-label="전체 메뉴">
         <div><strong>정형외과</strong>
           <a href="patella.html">슬개골 탈구</a>
           <a href="cruciate.html">십자인대 파열</a>
@@ -221,15 +213,13 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
           <a href="./#faq">자주 묻는 질문</a>
           <a href="./#visit">진료시간·오시는 길</a>
         </div>
-      </nav>
-    </details>
-  </div>
-</header>
+      </div>
+    </details></header>
 
 <main>
   <div class="wrap">
     <p class="crumb"><a href="./">쿨펫외과동물병원</a> › 십자인대 파열 클리닉</p>
-    <div class="intro">
+    <div class="intro"><figure class="plates "><div><img src="images/case_tplo.jpg" alt="십자인대 수술 사례"></div><figcaption>십자인대 수술 사례</figcaption></figure>
       <p class="eyebrow">CRUCIATE CLINIC</p>
       <h1>십자인대 파열 클리닉</h1>
       <p class="lead">본원에서는 십자인대 파열 수술에 <b>TPLO를 우선</b>합니다. 다리 기형으로 경골 교정 절골술(PTO)이 필요한 경우에는 <b>TPLO 대신 CTWO</b>를 시행합니다.<br>십자인대가 완전히 파열된 경우에는 손상된 측부인대의 회복을 돕기 위해 <b>ECS를 추가</b>합니다.</p>

@@ -61,21 +61,13 @@
 }
 </script>
 <link rel="stylesheet" href="navigation.css">
-<script defer src="navigation.js"></script>
+<script defer src="menu.js"></script>
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="menu.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="쿨펫외과동물병원 홈"><img src="images/logo.png" alt=""><span><b>쿨펫</b> 외과동물병원</span></a>
-    <nav class="primary-nav" aria-label="주요 메뉴">
-      <a href="./#clinics">수술 안내</a>
-      <a href="cases.html">수술 사례</a>
-      <a href="director.html">원장 소개</a>
-      <a href="./#visit">오시는 길</a>
-    </nav>
-    <details class="site-menu">
-      <summary><span aria-hidden="true"></span>전체 메뉴</summary>
-      <nav aria-label="전체 메뉴">
+<header class=mast><a class=brand href=./><img src=images/logo.png alt=""><div>쿨펫외과동물병원<small>킨텍스로점</small></div></a><nav id=nav><a href=./#surgery>수술 안내</a><a href=cases.html>수술 사례</a><a href=director.html>원장 소개</a><a href=./#visit>오시는 길</a></nav><a class=phone href=tel:031-911-9975>031-911-9975</a><a class=btn href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약 ↗</a><details class="site-menu">
+      <summary><span aria-hidden="true">☰</span> 전체 메뉴</summary>
+      <div role="navigation" aria-label="전체 메뉴">
         <div><strong>정형외과</strong>
           <a href="patella.html">슬개골 탈구</a>
           <a href="cruciate.html">십자인대 파열</a>
@@ -100,10 +92,8 @@
           <a href="./#faq">자주 묻는 질문</a>
           <a href="./#visit">진료시간·오시는 길</a>
         </div>
-      </nav>
-    </details>
-  </div>
-</header>
+      </div>
+    </details></header>
 
 
 <main>
