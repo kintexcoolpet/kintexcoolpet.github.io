@@ -148,11 +148,11 @@
 
 <style>
 *{box-sizing:border-box}body{margin:0;color:#102d44;font:16px/1.65 "Malgun Gothic",sans-serif;letter-spacing:-.04em;word-break:keep-all}a{color:inherit;text-decoration:none}button{cursor:pointer;color:inherit;background:none;border:0;font:inherit}a:hover,button:hover{opacity:.78}.wrap{width:min(88%,1280px);margin:auto}header,.brand,nav,.actions,.controls,.row,footer .wrap{display:flex;align-items:center;gap:22px}header,footer .wrap{height:86px;justify-content:space-between}.brand{font-size:21px;gap:9px;font-weight:800;line-height:1.3}.brand img{width:60px}.brand small{display:block;font-size:11px;letter-spacing:.19em;color:#007e78}nav{font-weight:bold;gap:3vw}.btn{display:inline-block;border-radius:7px;background:#007c76;color:white;padding:12px 23px;font-weight:bold}.menu,.dock{display:none}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#10283e;color:white}.hero>img,.hero:before{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}.hero>img:first-child{left:19%;object-position:center top}.hero:before{content:'';z-index:-1;background:linear-gradient(90deg,#10283e 19%,rgba(16,40,62,.82) 36%,transparent 74%)}.hero .wrap{height:clamp(515px,42vw,740px);display:flex;flex-direction:column;justify-content:center;align-items:start;padding-bottom:38px}.label{font-size:14px;color:#007e78;font-weight:bold;letter-spacing:.04em}.hero .label{color:#9af1df}.label:before{content:"";display:inline-block;width:32px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,4.05vw,75px);line-height:1.24;letter-spacing:-.065em;margin:18px 0}p{color:#516477}.hero p{color:#eef5fa;font-size:clamp(17px,1.35vw,23px)}.actions{margin-top:28px;gap:12px}.hero .btn{background:#fff;color:#112e46}.hero .btn+ .btn{background:transparent;color:white;border:1px solid #ffffff85}.controls{position:absolute;bottom:6%;gap:10px;font:14px Arial;letter-spacing:.05em}.controls button{border:1px solid #ffffff70;border-radius:50%;width:37px;height:37px;font-size:20px}.controls i{width:84px;height:2px;background:#ffffff50;margin:0 5px}.controls b{display:block;height:100%;background:#86e7d7;width:33%}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#10283e;color:white}.hero>video,.hero:before{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}.hero>video:first-child{left:19%;object-position:center top}.hero:before{content:'';z-index:-1;background:linear-gradient(90deg,#10283e 19%,rgba(16,40,62,.82) 36%,transparent 74%)}.hero .wrap{height:clamp(515px,42vw,740px);display:flex;flex-direction:column;justify-content:center;align-items:start;padding-bottom:38px}.label{font-size:14px;color:#007e78;font-weight:bold;letter-spacing:.04em}.hero .label{color:#9af1df}.label:before{content:"";display:inline-block;width:32px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,4.05vw,75px);line-height:1.24;letter-spacing:-.065em;margin:18px 0}p{color:#516477}.hero p{color:#eef5fa;font-size:clamp(17px,1.35vw,23px)}.actions{margin-top:28px;gap:12px}.hero .btn{background:#fff;color:#112e46}.hero .btn+ .btn{background:transparent;color:white;border:1px solid #ffffff85}.controls{position:absolute;bottom:6%;gap:10px;font:14px Arial;letter-spacing:.05em}.controls button{border:1px solid #ffffff70;border-radius:50%;width:37px;height:37px;font-size:20px}.controls i{width:84px;height:2px;background:#ffffff50;margin:0 5px}.controls b{display:block;height:100%;background:#86e7d7;width:33%}
 .grid{display:grid;grid-template-columns:repeat(4,1fr)}.stats{text-align:center;padding:38px 0 26px}.stats div+div{border-left:1px solid #dfe7eb}.stats strong{display:block;font:bold 44px Arial;color:#057b77;letter-spacing:-.04em}.stats small{display:block;color:#607384;margin-top:22px}section{padding:78px 0}.light{background:#f1f6f7}h2{font-size:clamp(28px,3vw,46px);letter-spacing:-.06em;margin:8px 0 26px;line-height:1.35}.cards{gap:18px}.cards a{background:white;border-radius:14px;overflow:hidden}.cards img{width:100%;height:190px;object-fit:cover;display:block}.cards h3{padding:20px;font-size:20px}.cards span{float:right;color:teal}.row{gap:6%}.row img{width:49%;height:380px;border-radius:16px;object-fit:cover}.row .btn{margin:22px 8px 0 0}details{padding:18px 0;border-bottom:1px solid #dce4e8}summary{cursor:pointer;font-weight:bold}details p{margin-top:12px}footer{background:#10283e;color:white}footer .wrap{font-size:14px}
 @media(max-width:900px){header{height:70px;gap:10px}.brand{font-size:17px}.brand img{width:43px}.brand small{font-size:10px}.menu{display:block;font-size:23px}header>.btn{margin-left:auto;padding:8px 12px;font-size:13px}nav{display:none}nav.show{display:grid;position:absolute;top:70px;background:white;left:0;width:100%;z-index:3;padding:24px 6%}.grid{grid-template-columns:1fr 1fr;row-gap:22px}.stats div:nth-child(3){border:0}.row{display:grid;gap:25px}.row img{width:100%;height:275px}.cards img{height:145px}.cards h3{font-size:16px;padding:13px}.stats strong{font-size:34px}section{padding:48px 0}}
-@media(max-width:720px){body{padding-bottom:58px;font-size:15px}.hero .wrap{height:565px;justify-content:end;padding-bottom:79px}.hero>img:first-child{width:590px;height:394px;left:auto;right:calc(30% - 272px)}.hero>img{height:390px}.hero:before{background:linear-gradient(0deg,#10283e 33%,rgba(16,40,62,.92) 52%,transparent 76%),linear-gradient(90deg,#10283eaa,transparent 65%)}h1{font-size:min(8.4vw,42px);margin:12px 0}.label{font-size:12px}.hero p{font-size:15px}.controls{bottom:21px}.actions{margin-top:18px}.btn{padding:11px 16px}.stats{padding:25px 0}.stats small{font-size:11px}.cards{gap:10px}.dock{display:flex;position:fixed;bottom:0;width:100%;background:#10283e;color:white;font-weight:bold}.dock a{flex:1;text-align:center;line-height:58px}.dock a:nth-child(2){background:#007c76;flex:1.4}footer .wrap{font-size:12px}.brand{gap:4px}header.wrap{width:94%}}
-.phone{font:bold 17px Arial;margin-left:auto}nav{margin-left:auto}@media(max-width:1070px){.phone{display:none}nav{margin:auto}}@media(max-width:355px){header>.btn{display:none}}.stats a{display:block;color:teal;font-weight:bold;margin-top:6px}.cards a[href="fracture.html"] img{object-fit:contain;background:#101820}.hero>img:first-child{clip-path:inset(0 0 0 0)}@media(max-width:720px){.hero>img:first-child{clip-path:inset(0 0 13% 0)}} .case-options{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:auto}.visit-more{margin-top:16px;color:#006f69;font-weight:bold}.care-grid strong{color:#102d44}#care-guide{padding-bottom:64px}
+@media(max-width:720px){body{padding-bottom:58px;font-size:15px}.hero .wrap{height:565px;justify-content:end;padding-bottom:79px}.hero>video:first-child{width:590px;height:394px;left:auto;right:calc(30% - 272px)}.hero>video{height:390px}.hero:before{background:linear-gradient(0deg,#10283e 33%,rgba(16,40,62,.92) 52%,transparent 76%),linear-gradient(90deg,#10283eaa,transparent 65%)}h1{font-size:min(8.4vw,42px);margin:12px 0}.label{font-size:12px}.hero p{font-size:15px}.controls{bottom:21px}.actions{margin-top:18px}.btn{padding:11px 16px}.stats{padding:25px 0}.stats small{font-size:11px}.cards{gap:10px}.dock{display:flex;position:fixed;bottom:0;width:100%;background:#10283e;color:white;font-weight:bold}.dock a{flex:1;text-align:center;line-height:58px}.dock a:nth-child(2){background:#007c76;flex:1.4}footer .wrap{font-size:12px}.brand{gap:4px}header.wrap{width:94%}}
+.phone{font:bold 17px Arial;margin-left:auto}nav{margin-left:auto}@media(max-width:1070px){.phone{display:none}nav{margin:auto}}@media(max-width:355px){header>.btn{display:none}}.stats a{display:block;color:teal;font-weight:bold;margin-top:6px}.cards a[href="fracture.html"] img{object-fit:contain;background:#101820}.hero>video:first-child{clip-path:inset(0 0 0 0)}@media(max-width:720px){.hero>video:first-child{clip-path:inset(0 0 13% 0)}} .case-options{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:auto}.visit-more{margin-top:16px;color:#006f69;font-weight:bold}.care-grid strong{color:#102d44}#care-guide{padding-bottom:64px}
 .care-grid,.rooms,#safety .equip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .care-grid article{display:flex;flex-direction:column;padding:26px 30px;border:1px solid #dbe7e9;border-radius:16px;background:#f6fafa}
 .care-grid h3,.follow h3{font-size:21px;line-height:1.45}
@@ -202,7 +202,19 @@
 .film-caption b+b{background:#007c76}
 </style>
 <script defer src="menu.js"></script><link rel="stylesheet" href="menu.css">
-</head><body>
+<style>
+.channels{background:#f2f7f7;border-bottom:1px solid #e3eeee}
+.channels .wrap,.channels a{display:flex;align-items:center;justify-content:flex-end;gap:22px}
+.channels a{gap:7px;min-height:40px;font-size:14px;font-weight:700}
+.channels b{background:#03b75a;color:white;font:900 13px/18px Arial;text-align:center;width:18px;border-radius:5px}
+.hero .controls{font:600 14px/1.5 "Malgun Gothic",sans-serif;letter-spacing:0}
+.hero .controls button{font:700 14px Arial;background:#10283e66}
+@media(max-width:720px){.channels .wrap{justify-content:center;gap:32px}}
+</style><link rel="stylesheet" href="clinic.css"></head><body>
+<div class="channels"><div class="wrap">
+<a href="https://blog.naver.com/coolpetkin" target="_blank" rel="noopener"><b>N</b>네이버 블로그</a>
+<a href="https://www.instagram.com/kintex_coolpet_surgery_ah/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect width="20" height="20" rx="6" fill="url(#ig)"/><defs><linearGradient id="ig" x2="1" y2="1"><stop stop-color="#6938ce"/><stop offset=".55" stop-color="#dd2564"/><stop offset="1" stop-color="#ffac36"/></linearGradient></defs><rect x="3" y="3" width="14" height="14" rx="4" stroke="white" stroke-width="1.6"/><circle cx="10" cy="10" r="3.3" stroke="white" stroke-width="1.6"/><circle cx="14.3" cy="5.8" r="1" fill="white"/></svg>인스타그램</a>
+</div></div>
 <header class=wrap><a class=brand href=./><img src=images/logo.png alt=""><div>쿨펫외과동물병원<small>킨텍스로점</small></div></a><nav id=nav><a href=#surgery>수술 안내</a><a href=cases.html>수술 사례</a><a href=director.html>원장 소개</a><a href=#visit>오시는 길</a></nav><a class=phone href=tel:031-911-9975>031-911-9975</a><a class=btn href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약 ↗</a><details class="site-menu">
       <summary><span aria-hidden="true">☰</span> 전체 메뉴</summary>
       <div role="navigation" aria-label="전체 메뉴">
@@ -232,8 +244,37 @@
         </div>
       </div>
     </details></header>
-<main><div class=hero><img  src=images/hero_director.jpg alt="노현준 대표원장"><img hidden src=images/photo_waiting.jpg alt="병원 대기실"><img hidden src=images/photo_front.jpg alt="병원 입구">
-<div class=wrap><div class=label>일산 킨텍스 · 강아지 정형외과</div><div aria-live=polite><h1>우리 아이가 다시<br>편하게 걷도록</h1><p>노현준 대표원장이 직접 상담하고<br>수술 후 회복까지 살핍니다.</p></div><div class=actions><a class=btn href=#surgery>수술 안내　↓</a><a class=btn href=director.html>원장 소개　↗</a></div><div class=controls><button aria-label="이전 사진" onclick="slide(-1)">←</button><button aria-label="다음 사진" onclick="slide(1)">→</button>　<span>01</span><i><b></b></i>03</div></div></div>
+<main>
+<div class="story">
+  <div class="scene" id="walk">
+    <video muted playsinline loop preload="metadata" poster="images/walk-frame.jpg" src="images/walk.mp4" aria-label="수술 후 야외에서 산책하는 강아지"></video>
+    <div class="wrap">
+      <div class="chapter">일산 킨텍스 · 강아지 정형외과</div>
+      <h1>우리 아이가 다시<br><em>편하게</em> 걷도록</h1>
+      <p>노현준 대표원장이 직접 상담하고<br>수술 후 회복까지 살핍니다.</p>
+      <a href="#surgery">수술 안내　↗</a>
+    </div>
+    <button type="button">영상 재생</button>
+  </div>
+  <div class="scene" id="operating">
+    <img src="images/operating-room.jpg" alt="쿨펫외과동물병원 수술실">
+    <div class="wrap">
+      <div class="chapter">수술실</div>
+      <h2>수술을 앞두고<br><em>무엇을 확인할까요?</em></h2>
+      <p>수술 전 검사부터 마취 중 모니터링,<br>회복 과정까지 살펴보세요.</p>
+      <a href="#safety">수술 과정 보기　↗</a>
+    </div>
+  </div>
+  <div class="scene" id="lecture-scene">
+    <video id="lecture" muted playsinline loop preload="none" poster="images/lecture.jpg" src="images/lecture.mp4" aria-label="노현준 대표원장의 정형외과 강연"></video>
+    <div class="wrap">
+      <div class="chapter">노현준 대표원장</div>
+      <h2>진료실에서 얻은<br><em>경험을 나눕니다</em></h2>
+      <a href="director.html">원장 소개　↗</a>
+    </div>
+    <button type="button">영상 재생</button>
+  </div>
+</div>
 <div class="wrap stats"><div class=grid><div><strong>3,000+</strong>슬개골 탈구 수술</div><div><strong>500+</strong>십자인대 수술</div><div><strong>300+</strong>고관절 수술</div><div><strong>100+</strong>골절 수술</div></div><small>노현준 대표원장 누적 집도 건수 · 십자인대는 TPLO와 CTWO 합계</small><a href="patella.html#stay">슬개골 수술 당일 퇴원과 입원 조건 보기 →</a></div>
 <aside class="hours wrap" aria-label="진료시간">
   <div><strong>진료시간　10:00 – 19:00</strong><span>월 · 화 · 목 · 금 · 토 진료　수 · 일 휴진</span></div>
@@ -261,7 +302,9 @@
 </section>
 <section id="doctor" class="light">
   <div class="wrap row">
-    <img src="images/photo_consult.jpg" alt="관절 모형이 놓인 쿨펫외과동물병원 진료실" loading="lazy">
+    <figure class="director-portrait">
+      <img src="images/hero_director.jpg" alt="흰 가운을 입은 노현준 대표원장" width="1600" height="1066" loading="lazy">
+    </figure>
     <div><div class="label">수의사 노현준</div>
       <h2>수술을 결정하기 전,<br>충분히 이야기합니다.</h2>
       <p>같은 슬개골 탈구 2기라도 어떤 아이는 산책하다가 한쪽 다리를 들고, 어떤 아이는 불편한 기색 없이 잘 걷습니다.</p>
@@ -271,6 +314,14 @@
     </div>
   </div>
   <div class="wrap more-care">
+    <details class="extra"><summary>수술 전후 걷는 모습 비교하기</summary>
+      <div class="walk-pair">
+        <figure><figcaption>수술 전 <span>병원에서 보행 평가</span></figcaption>
+          <video controls muted playsinline preload="none" poster="images/gait-frame.jpg" src="images/gait.mp4" aria-label="수술 전 보행 평가"></video></figure>
+        <figure><figcaption>수술 후 <span>야외 산책</span></figcaption>
+          <video controls muted playsinline preload="none" poster="images/walk-frame.jpg" src="images/walk.mp4" aria-label="수술 후 야외 산책"></video></figure>
+      </div>
+    </details>
     <details class="extra" id="decision"><summary>슬개골 탈구, 수술과 생활 관리를 어떻게 결정하나요?</summary><section>
     <div class="wrap">
       <p class="philosophy">사람의 일생에서 동물은 일부지만, <b>동물의 일생에서 당신은 전부</b>입니다.</p>
@@ -492,6 +543,52 @@
 <footer><div class=wrap>쿨펫외과동물병원 킨텍스로점 · 대표 노현준<a href="#more">건강검진 ↑</a></div></footer>
 <div class=dock><a href=tel:031-911-9975>전화 상담</a><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약</a><a href="#visit">오시는 길</a></div>
 <script>
-let pos=0;function slide(d){pos=(pos+d+3)%3;document.querySelectorAll('.hero>img').forEach((im,i)=>im.hidden=i!==pos);document.querySelector('.controls span').textContent='0'+(pos+1);document.querySelector('.controls b').style.width=(pos+1)*100/3+'%';document.querySelector('h1').innerHTML=['우리 아이가 다시<br>편하게 걷도록','아이와 함께<br>기다리는 공간','일산 킨텍스에서<br>2015년부터 함께했습니다'][pos]}
-
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for(const entry of entries) if(entry.isIntersecting){
+      entry.target.classList.remove('await-scroll');
+      observer.unobserve(entry.target);
+    }
+  }, {rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('main > section h2, #doctor p, .stats .grid > div, .cards > a, .hours > div').forEach(el => {
+    if(el.getBoundingClientRect().top < innerHeight) return;
+    el.classList.add('await-scroll');
+    observer.observe(el);
+  });
+}
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const scenes = [...document.querySelectorAll('.story .scene')];
+for(const scene of scenes){
+  const steps = document.createElement('div');
+  steps.className = 'scene-steps';
+  steps.setAttribute('role','navigation');
+  steps.setAttribute('aria-label','병원 소개 장면');
+  for(const [i,target] of scenes.entries()){
+    const link = document.createElement('a');
+    link.href = '#' + target.id;
+    link.textContent = String(i+1).padStart(2,'0');
+    link.setAttribute('aria-label',link.textContent+' '+target.querySelector('.chapter').textContent);
+    if(target===scene) link.setAttribute('aria-current','step');
+    steps.append(link);
+  }
+  scene.append(steps);
+  const video=scene.querySelector('video'), button=scene.querySelector('button');
+  let manualPause=false;
+  if(video){
+    const sync=()=>button.textContent=video.paused?'▷　영상 재생':'Ⅱ　일시정지';
+    video.onplay=video.onpause=sync;
+    button.onclick=()=>{
+      manualPause=!video.paused;
+      if(manualPause)video.pause(); else video.play().catch(sync);
+    };
+  }
+  if(!('IntersectionObserver' in window))continue;
+  new IntersectionObserver(([entry])=>{
+    const active=entry.isIntersecting && entry.intersectionRatio >= .32;
+    scene.classList.toggle('show',active);
+    if(!video)return;
+    if(!active)video.pause();
+    else if(!manualPause&&!motion.matches&&!navigator.connection?.saveData)video.play().catch(()=>{});
+  },{threshold:[0,.32]}).observe(scene);
+}
 </script></body></html>
