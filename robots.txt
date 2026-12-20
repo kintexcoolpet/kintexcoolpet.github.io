@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kintexcoolpet.github.io/sitemap.xml
+Sitemap: https://kintexcoolpet.co.kr/sitemap.xml
