@@ -1,5 +1,6 @@
 // Show only upcoming closures, using the clinic's time zone.
 function updateHolidayNotice() {
+  if (document.querySelector('#clinic-calendar')) return;
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
   const periods = [
     ['2026-12-25', '2026년 12월 23일(수)~25일(금)'],

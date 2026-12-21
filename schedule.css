@@ -1,0 +1,32 @@
+#clinic-calendar{margin:auto;padding:0;width:min(416px,92vw);max-width:none;max-height:94dvh;border:none;border-radius:24px;background:white;color:#122f43;box-shadow:0 25px 90px #00152155;letter-spacing:-.03em;line-height:1.4;text-align:left}
+#clinic-calendar::backdrop{background:rgba(4,22,34,.64);backdrop-filter:blur(4px)}
+html:has(#clinic-calendar[open]){overflow:hidden}
+#clinic-calendar button,#schedule-open{font:inherit;cursor:pointer;letter-spacing:inherit;border:none;background:none;color:inherit;padding:0}
+#clinic-calendar button:focus-visible{outline:2px solid #37b7b3;outline-offset:-4px}
+#schedule-open{color:#007870;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.cal-top{position:relative;background:linear-gradient(110deg,#102c42,#103d51);color:white;padding:24px 7% 21px;overflow:hidden}
+.cal-top small{display:flex;align-items:center;gap:9px;color:#b3e6df;font-size:14px;font-weight:600}
+.cal-top i{width:1px;height:12px;background:#ffffff66}
+#month-title{font-size:clamp(25px,7.6vw,32px);letter-spacing:-.045em;margin:6px 0 0;color:white;font-weight:720;line-height:1.25;position:relative;z-index:1}
+.cal-top svg{position:absolute;right:0;bottom:0;width:38%;height:auto}
+#clinic-calendar .cal-top button{position:absolute;right:10px;top:7px;width:42px;height:42px;font:300 29px Arial;z-index:2}
+.cal-body{padding:18px 6% 0}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;text-align:center;font-size:17px;font-weight:550;font-variant-numeric:tabular-nums}
+.cal-days b{font-size:14px;color:#617484;border-bottom:1px solid #e2ebee;padding-bottom:10px;margin-bottom:4px}
+.cal-days span{justify-self:center;width:clamp(32px,4.5vh,38px);line-height:clamp(32px,4.5vh,38px);border-radius:50%}
+.cal-days .off{background:#ffebea;color:#be3638;font-weight:720}
+.cal-key{display:flex;align-items:center;justify-content:center;gap:6px;color:#bc3039;font-size:13px;font-weight:650;margin:15px 0 17px}
+.cal-key:before{content:"";background:#da5255;border-radius:100%;width:7px;height:7px}
+.cal-key span{border-left:1px solid #cddadf;padding-left:10px;margin-left:4px;color:#526777;font-weight:500}
+.cal-breaks:not(:empty){background:#eff7f6;border-radius:13px;padding:12px 6%;font-weight:620;font-size:clamp(14px,4vw,16px)}
+.cal-breaks div{display:flex;justify-content:space-between;align-items:center}
+.cal-breaks div+div{margin-top:8px}
+.cal-breaks b{color:#006e69}
+#clinic-calendar .cal-body a{display:flex;justify-content:center;align-items:center;gap:10px;color:#496471;font-size:14px;padding:15px 0;text-decoration:none}
+.cal-body a b{font-size:19px;color:#102f44;letter-spacing:0}
+.cal-end{display:flex;border-top:1px solid #e5edef;background:#f8fafb;font-size:15px;color:#526777}
+#clinic-calendar .cal-end button{flex:1;height:51px}
+#clinic-calendar .cal-end button+button{border-left:1px solid #e5edef;color:#007771;font-weight:700}
+@media(prefers-reduced-motion:no-preference){#clinic-calendar[open]{animation:cal-in .34s ease-out}@keyframes cal-in{from{opacity:0;transform:translateY(12px)}}}
+@media(max-height:680px){.cal-top{padding-block:14px}.cal-days{row-gap:2px}.cal-key{margin:10px 0}}
+#month-title:focus{outline:none}
