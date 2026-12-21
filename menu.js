@@ -1,3 +1,31 @@
+// Show only upcoming closures, using the clinic's time zone.
+function updateHolidayNotice() {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+  const periods = [
+    ['2026-12-25', '2026년 12월 23일(수)~25일(금)'],
+    ['2027-01-01', '2027년 1월 1일(금)']
+  ].filter(([end]) => today <= end);
+  document.querySelector('#holiday-notice')?.remove();
+  if (!periods.length) return;
+  const notice = document.createElement('aside');
+  notice.id = 'holiday-notice';
+  notice.setAttribute('aria-label', '연말연시 휴진 안내');
+  const title = document.createElement('strong');
+  title.textContent = '휴진 안내';
+  notice.append(title);
+  for (const [, label] of periods) {
+    const item = document.createElement('span');
+    item.textContent = label;
+    notice.append(item);
+  }
+  document.querySelector('header')?.after(notice);
+}
+updateHolidayNotice();
+window.addEventListener('pageshow', updateHolidayNotice);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateHolidayNotice();
+});
+
 const menu = document.querySelector('.site-menu');
 document.addEventListener('click', event => {
   if (menu.open && (!menu.contains(event.target) || event.target.closest('a'))) {
