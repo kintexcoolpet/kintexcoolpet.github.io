@@ -209,8 +209,8 @@
 .film-caption b+b{background:#007c76}
 </style>
 <script defer src="menu.js?v=holiday12"></script><link rel="stylesheet" href="menu.css?v=5690171">
-<link rel="stylesheet" href="schedule.css">
-<script defer src="schedule.js"></script>
+<link rel="stylesheet" href="schedule.css?v=2">
+<script defer src="schedule.js?v=2"></script>
 <style>
 .channels{background:#f2f7f7;border-bottom:1px solid #e3eeee}
 .channels .wrap,.channels a{display:flex;align-items:center;justify-content:flex-end;gap:22px}
@@ -219,8 +219,8 @@
 .hero .controls{font:600 14px/1.5 "Malgun Gothic",sans-serif;letter-spacing:0}
 .hero .controls button{font:700 14px Arial;background:#10283e66}
 @media(max-width:720px){.channels .wrap{justify-content:center;gap:32px}}
-</style><link rel="stylesheet" href="clinic.css"><link rel="stylesheet" href="gait.css">
-<script defer src="gait.js"></script><link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="plan.css">
+</style><link rel="stylesheet" href="clinic.css?v=1222"><link rel="stylesheet" href="gait.css">
+<script defer src="gait.js?v=2"></script><link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="plan.css">
 <link rel="stylesheet" href="visit.css">
 </head><body>
 <div class="channels"><div class="wrap">
@@ -259,26 +259,31 @@
 <main>
 <div class="story">
   <div class="scene" id="lecture-scene">
-    <video id="lecture" muted playsinline loop preload="metadata" poster="images/lecture.jpg" src="images/lecture.mp4" aria-label="노현준 대표원장의 정형외과 강연"></video>
+    <video id="lecture" muted playsinline loop preload="none" poster="images/lecture.jpg" src="images/lecture.mp4" aria-label="노현준 대표원장의 정형외과 강연"></video>
     <div class="wrap">
-      <div class="chapter">노현준 대표원장</div>
-      <h2>진료실에서 얻은<br><em>경험을 나눕니다</em></h2>
+      <div class="chapter">KINTEX COOLPET SURGICAL ANIMAL HOSPITAL</div>
+      <h1>우리 아이가 다시<br><em>편하게</em> 걷도록</h1>
+      <p>슬개골 탈구부터 십자인대 파열까지<br>노현준 대표원장이 직접 진료하고 수술합니다.</p>
+      <a href="#surgery">수술 안내　↓</a>
       <a href="director.html">원장 소개　↗</a>
     </div>
     <button type="button">영상 재생</button>
   </div>
+  <nav class="clinic-shortcuts" aria-label="진료 바로가기">
+    <a href="#surgery">수술 안내</a><a href="cases.html">수술 사례</a><a href="#fees">수술 비용</a><a href="#visit-hours">진료시간</a>
+  </nav>
   <div class="scene" id="walk">
-    <video muted playsinline loop preload="metadata" poster="images/walk-frame.jpg" src="images/walk.mp4" aria-label="수술 후 야외에서 산책하는 강아지"></video>
+    <video muted playsinline loop preload="none" poster="images/walk-frame.jpg" src="images/walk.mp4" aria-label="수술 후 야외에서 산책하는 강아지"></video>
     <div class="wrap">
       <div class="chapter">일산 킨텍스 · 강아지 정형외과</div>
-      <h1>우리 아이가 다시<br><em>편하게</em> 걷도록</h1>
-      <p>산책하다 한쪽 다리를 들거나 자주 절뚝이나요?</p><p>노현준 대표원장이 직접 진료하고<br>치료 방법과 회복 과정을 설명드립니다.</p><div class="actions"><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약</a><a href="tel:031-911-9975">전화 상담</a><a href="#surgery">수술 전후 보기　↓</a></div>
+      <h2>산책할 때 한쪽 다리를<br><em>들고 걷나요?</em></h2>
+      <p>걸음걸이와 통증을 살펴 수술이 필요한지,<br>지켜봐도 되는지 설명드립니다.</p><div class="actions"><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약</a><a href="tel:031-911-9975">전화 상담</a><a href="#surgery">수술 전후 보기　↓</a></div>
     </div>
     <button type="button">영상 재생</button>
   </div>
   <div id="clinics"></div><section id=surgery class=light><div class=wrap><div class=label>정형외과</div><h2>수술이 꼭 필요할까요?</h2><p class="intro16">걸음걸이와 통증, 엑스레이를 함께 살펴<br>수술이 필요한지, 지켜봐도 되는지 설명드립니다.</p><div class="grid cards"><a href=patella.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="슬개골 수술 전" viewBox="60 80 414 627"><clipPath id="patella-film-0"><rect x="60" y="80" width="414" height="627"/></clipPath><image clip-path="url(#patella-film-0)" href="images/case_patella.jpg" width="1095" height="720"/></svg><svg role="img" aria-label="슬개골 수술 후" viewBox="618 80 414 627"><clipPath id="patella-film-1"><rect x="618" y="80" width="414" height="627"/></clipPath><image clip-path="url(#patella-film-1)" href="images/case_patella.jpg" width="1095" height="720"/></svg></span><h3><span>↗</span>슬개골 탈구</h3></a><a href=cruciate.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="TPLO 수술 전" viewBox="6 148 195 393"><clipPath id="TPLO0"><rect x="6" y="148" width="195" height="393"/></clipPath><image clip-path="url(#TPLO0)" href="images/case_tplo.jpg" width="1400" height="554"/></svg><svg role="img" aria-label="TPLO 수술 후" viewBox="380 148 195 393"><clipPath id="TPLO1"><rect x="380" y="148" width="195" height="393"/></clipPath><image clip-path="url(#TPLO1)" href="images/case_tplo.jpg" width="1400" height="554"/></svg></span><h3><span>↗</span>십자인대 파열</h3></a><a href=hip.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="왼쪽 고관절 수술 전" viewBox="450 250 386 906" overflow="hidden"><clipPath id="left-leg"><rect x="450" y="250" width="386" height="906"/></clipPath><g clip-path="url(#left-leg)"><image transform="translate(18 0) rotate(-5.6 570 700)" href="images/hip-siru-before.jpg" width="966" height="1156"/></g></svg><svg role="img" aria-label="왼쪽 고관절 수술 후" viewBox="0 0 621 1458" overflow="hidden"><image href="images/hip-siru-after.jpg" width="621" height="1458"/></svg></span><h3><span>↗</span>고관절</h3></a><a href=fracture.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="흑진주 골절 수술 전" viewBox="0 0 966 2056"><clipPath id="fracture-film-0"><rect x="0" y="0" width="966" height="2056"/></clipPath><image clip-path="url(#fracture-film-0)" href="images/tibia-before.jpg" width="966" height="2056"/></svg><svg role="img" aria-label="흑진주 골절 수술 후" viewBox="0 0 840 2101"><clipPath id="fracture-film-1"><rect x="0" y="0" width="840" height="2101"/></clipPath><image clip-path="url(#fracture-film-1)" href="images/tibia-after.jpg" width="840" height="2101"/></svg></span><h3><span>↗</span>골절</h3></a></div><div class=actions style="flex-wrap:wrap"><a href=tplo.html>TPLO 수술 ↗</a>　<a href=general-surgery.html>일반외과 ↗</a>　<a href=stone.html>결석 수술 ↗</a>　<a href=cases.html>수술 사례 전체 보기 ↗</a></div></div></section><section id="gait" aria-labelledby="gait-title"><div class="wrap gait-layout">
 <div class="gait-copy"><div class="gait-label">보행 기록</div><h2 id="gait-title">수술 전과 후,<br>걸음이 어떻게 <br>달라졌을까요?</h2><p>병원에서 걷던 모습과<br>수술 후 산책하는 모습을 함께 보세요.</p></div>
-<div class="gait-pair"><figure><figcaption>수술 전<span>병원 보행</span></figcaption><video muted playsinline preload="metadata" poster="images/gait-frame.jpg" src="images/gait.mp4" aria-label="수술 전 병원 보행"></video></figure><figure><figcaption>수술 후<span>야외 산책</span></figcaption><video muted playsinline preload="metadata" poster="images/walk-frame.jpg" src="images/walk.mp4" aria-label="수술 후 야외 산책"></video></figure></div>
+<div class="gait-pair"><figure><figcaption>수술 전<span>병원 보행</span></figcaption><video muted playsinline preload="none" poster="images/gait-frame.jpg" src="images/gait.mp4" aria-label="수술 전 병원 보행"></video></figure><figure><figcaption>수술 후<span>야외 산책</span></figcaption><video muted playsinline preload="none" poster="images/walk-frame.jpg" src="images/walk.mp4" aria-label="수술 후 야외 산책"></video></figure></div>
 <div class="gait-ctrl"><div class="gait-bar"><i></i></div><div><button type="button">두 영상 재생</button><button type="button">↺　처음부터</button></div><small>두 영상은 촬영 장소와 각도가 다릅니다.<br>회복 과정은 아이마다 다를 수 있습니다.</small></div>
 </div></section>
 <section id="experience" aria-labelledby="exp-title">
@@ -628,7 +633,7 @@ for(const scene of scenes){
   }
   scene.append(steps);
   const video=scene.querySelector('video'), button=scene.querySelector('button');
-  let manualPause=false;
+  let manualPause=false, active=false;
   if(video){
     const sync=()=>button.textContent=video.paused?'▷　영상 재생':'Ⅱ　일시정지';
     video.onplay=video.onpause=sync;
@@ -637,13 +642,21 @@ for(const scene of scenes){
       if(manualPause)video.pause(); else video.play().catch(sync);
     };
   }
+  let ready=false;
+  document.addEventListener('DOMContentLoaded',()=>{ready=true;syncScene()});
+  function syncScene(){
+    if(!ready)return;
+    if(!video)return;
+    if(!active || document.hidden || document.querySelector('#clinic-calendar[open]')) video.pause();
+    else if(!manualPause && !motion.matches && !navigator.connection?.saveData) video.play().catch(()=>{});
+  }
+  document.addEventListener('visibilitychange',syncScene);
+  document.addEventListener('calendar-change',syncScene);
   if(!('IntersectionObserver' in window))continue;
   new IntersectionObserver(([entry])=>{
-    const active=entry.isIntersecting && entry.intersectionRatio >= .32;
+    active=entry.isIntersecting && entry.intersectionRatio >= .32;
     scene.classList.toggle('show',active);
-    if(!video)return;
-    if(!active)video.pause();
-    else if(!manualPause&&!motion.matches&&!navigator.connection?.saveData)video.play().catch(()=>{});
+    syncScene();
   },{threshold:[0,.32]}).observe(scene);
 }
 </script><script defer src="experience.js"></script></body></html>

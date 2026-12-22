@@ -30,3 +30,8 @@ html:has(#clinic-calendar[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){#clinic-calendar[open]{animation:cal-in .34s ease-out}@keyframes cal-in{from{opacity:0;transform:translateY(12px)}}}
 @media(max-height:680px){.cal-top{padding-block:14px}.cal-days{row-gap:2px}.cal-key{margin:10px 0}}
 #month-title:focus{outline:none}
+
+#clinic-calendar.compact :is(.cal-days,.cal-key),#clinic-calendar:not(.compact) .expand-month{display:none}
+#clinic-calendar .expand-month{display:block;margin:14px auto 0;color:#00716a;font-weight:650;min-height:38px}
+.cal-breaks small{display:block;text-align:right;color:#42616a;font-size:14px;margin-top:4px;font-weight:500}
+.cal-breaks small+div{border-top:1px solid #d1e3e1;margin-top:10px;padding-top:10px}

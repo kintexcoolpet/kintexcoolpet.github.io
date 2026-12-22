@@ -3,8 +3,8 @@
   if (!open || !window.HTMLDialogElement) return;
   const date = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
   const breaks = [
-    ['2026-12-23','2026-12-25','연말 휴진','12월 23일(수) – 25일(금)'],
-    ['2027-01-01','2027-01-01','신정 휴진','1월 1일(금)']
+    ['2026-12-23','2026-12-25','연말 휴진','12월 23일(수) – 25일(금)','12월 26일(토)'],
+    ['2027-01-01','2027-01-01','신정 휴진','2027년 1월 1일(금)','1월 2일(토)']
   ];
   const dialog = document.createElement('dialog');
   dialog.id = 'clinic-calendar';
@@ -26,18 +26,25 @@
       <div class="cal-days"></div>
       <div class="cal-key">휴진일 <span>매주 수요일 · 일요일 정기 휴진</span></div>
       <div class="cal-breaks"></div>
+      <button class="expand-month">전체 진료 일정 보기　→</button>
       <a href="tel:031-911-9975">전화 문의 <b>031-911-9975</b></a>
     </div>
     <div class="cal-end"><button>오늘 하루 보지 않기</button><button>닫기</button></div>`;
   document.body.append(dialog);
   const get = selector => dialog.querySelector(selector);
-  function render() {
+  function upcoming(){
+    const today=date();
+    const limit=new Date(Date.parse(today)+7*86400000).toISOString().slice(0,10);
+    return breaks.some(([start,end])=>start<=limit && today<=end);
+  }
+  function render(compact=false) {
+    dialog.classList.toggle('compact',compact);
     const today = date();
     const [y,m] = today.split('-').map(Number);
     const month = today.slice(0,7);
     const next = new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);
-    get('small span').textContent = y+'년';
-    get('h2').textContent = m+'월 진료 일정';
+    get('small span').textContent = compact ? "진료 일정" : y+"년";
+    get('h2').textContent = compact ? '휴진 안내' : m+'월 진료 일정';
     get('svg').style.visibility = [12,1,2].includes(m)?'visible':'hidden';
     const days = get('.cal-days');
     days.innerHTML = [...'일월화수목금토'].map(d=>'<b>'+d+'</b>').join('');
@@ -53,20 +60,23 @@
       days.append(cell);
     }
     get('.cal-breaks').innerHTML=breaks.filter(([a,b])=>b>=today && a.slice(0,7)<=next)
-      .map(([, ,label,range])=>'<div><b>'+label+'</b>'+range+'</div>').join('');
+      .map(([, ,label,range,resume])=>'<div><b>'+label+'</b>'+range+'</div><small>'+resume+' 진료 재개</small>').join('');
   }
-  function show(){ render();dialog.showModal(); }
+  const notify=()=>document.dispatchEvent(new Event('calendar-change'));
+  function show(compact=false){ render(compact);dialog.showModal();notify(); }
+  dialog.addEventListener('close',notify);
+  get('.expand-month').onclick=()=>{render();get('h2').focus()};
   const key='clinic-schedule-hidden';
   open.hidden=false;
-  open.onclick=show;
+  open.onclick=()=>show();
   document.querySelector('#holiday-notice')?.remove();
   get('.cal-top button').onclick=get('.cal-end button:last-child').onclick=()=>dialog.close();
   get('.cal-end button').onclick=()=>{
     try{localStorage.setItem(key,date())}catch{}
     dialog.close();
   };
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden && dialog.open)render()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden && dialog.open)render(dialog.classList.contains('compact') && upcoming())});
   let hidden=false;
   try{hidden=localStorage.getItem(key)===date()}catch{}
-  if(!hidden && !location.hash)show();
+  if(!hidden && !location.hash && upcoming())show(true);
 })();

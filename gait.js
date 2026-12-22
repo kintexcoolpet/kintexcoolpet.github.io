@@ -58,9 +58,10 @@
     play(true);
   };
   function sync() {
-    if (!visible || document.hidden) stop();
+    if (!visible || document.hidden || document.querySelector("#clinic-calendar[open]")) stop();
     else if (!running && !pausedByUser && !reduced.matches && !navigator.connection?.saveData) play(true);
   }
+  document.addEventListener('calendar-change', sync);
   document.addEventListener('visibilitychange', sync);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
