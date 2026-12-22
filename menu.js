@@ -1,18 +1,19 @@
-// Show only upcoming closures, using the clinic's time zone.
+// Show only upcoming schedule changes, using the clinic's time zone.
 function updateHolidayNotice() {
   if (document.querySelector('#clinic-calendar')) return;
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
   const periods = [
-    ['2026-12-25', '2026년 12월 23일(수)~25일(금)'],
-    ['2027-01-01', '2027년 1월 1일(금)']
+    ['2026-12-25', '2026년 12월 23일(수)~25일(금) 휴진'],
+    ['2026-12-30', '12월 30일(수) 정상 진료 10:00–19:00'],
+    ['2027-01-01', '2027년 1월 1일(금) 휴진']
   ].filter(([end]) => today <= end);
   document.querySelector('#holiday-notice')?.remove();
   if (!periods.length) return;
   const notice = document.createElement('aside');
   notice.id = 'holiday-notice';
-  notice.setAttribute('aria-label', '연말연시 휴진 안내');
+  notice.setAttribute('aria-label', '연말연시 진료 안내');
   const title = document.createElement('strong');
-  title.textContent = '휴진 안내';
+  title.textContent = '진료 안내';
   notice.append(title);
   for (const [, label] of periods) {
     const item = document.createElement('span');

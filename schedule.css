@@ -35,3 +35,8 @@ html:has(#clinic-calendar[open]){overflow:hidden}
 #clinic-calendar .expand-month{display:block;margin:14px auto 0;color:#00716a;font-weight:650;min-height:38px}
 .cal-breaks small{display:block;text-align:right;color:#42616a;font-size:14px;margin-top:4px;font-weight:500}
 .cal-breaks small+div{border-top:1px solid #d1e3e1;margin-top:10px;padding-top:10px}
+
+.cal-days .special-day{background:#006e69;color:white;font-weight:720}
+#clinic-calendar.compact #month-title{font-size:clamp(21px,6vw,26px)}
+#clinic-calendar.compact .cal-top svg{width:25%}
+.date-notice{display:block;color:#00706b;font-size:15px;font-weight:650;margin-top:6px}

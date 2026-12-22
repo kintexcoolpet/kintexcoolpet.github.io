@@ -2,6 +2,7 @@
   const open = document.querySelector('#schedule-open');
   if (!open || !window.HTMLDialogElement) return;
   const date = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+  const specialDay = '2026-12-30';
   const breaks = [
     ['2026-12-23','2026-12-25','연말 휴진','12월 23일(수) – 25일(금)','12월 26일(토)'],
     ['2027-01-01','2027-01-01','신정 휴진','2027년 1월 1일(금)','1월 2일(토)']
@@ -44,29 +45,48 @@
     const month = today.slice(0,7);
     const next = new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);
     get('small span').textContent = compact ? "진료 일정" : y+"년";
-    get('h2').textContent = compact ? '휴진 안내' : m+'월 진료 일정';
+    get('h2').textContent = compact ? '연말연시 진료 안내' : m+'월 진료 일정';
     get('svg').style.visibility = [12,1,2].includes(m)?'visible':'hidden';
     const days = get('.cal-days');
     days.innerHTML = [...'일월화수목금토'].map(d=>'<b>'+d+'</b>').join('');
     for(let i=1;i<=new Date(y,m,0).getDate();i++) {
       const day = new Date(y,m-1,i).getDay();
       const iso = month+'-'+String(i).padStart(2,'0');
-      const closed = day===0 || day===3 || breaks.some(([a,b])=>iso>=a && iso<=b);
+      const closed = day===0 || (day===3 && iso!==specialDay) || breaks.some(([a,b])=>iso>=a && iso<=b);
       const cell = document.createElement('span');
       if(i===1) cell.style.gridColumnStart=day+1;
       cell.textContent=i;
       if(closed) cell.className='off';
       cell.setAttribute('aria-label',m+'월 '+i+'일'+(closed?' 휴진':''));
+      if(iso===specialDay){
+        cell.className='special-day';
+        cell.setAttribute('aria-label','12월 30일 정상 진료');
+      }
       days.append(cell);
     }
-    get('.cal-breaks').innerHTML=breaks.filter(([a,b])=>b>=today && a.slice(0,7)<=next)
-      .map(([, ,label,range,resume])=>'<div><b>'+label+'</b>'+range+'</div><small>'+resume+' 진료 재개</small>').join('');
+    const entries=breaks.filter(([a,b])=>b>=today && a.slice(0,7)<=next)
+      .map(([start,,label,range,resume])=>[start,label,range,resume+' 진료 재개']);
+    if(today<=specialDay) entries.push([specialDay,'정상 진료','12월 30일(수)','10:00–19:00 · 점심 13:00–14:00']);
+    entries.sort(([a],[b])=>a.localeCompare(b));
+    get('.cal-breaks').innerHTML=entries.map(([,label,range,info])=>
+      '<div><b>'+label+'</b>'+range+'</div><small>'+info+'</small>').join('');
+    document.querySelectorAll('.date-notice').forEach(el=>el.remove());
+    for(const target of document.querySelectorAll('#visit-hours .way-label, .hours > div:first-child')){
+      for(const [,label,range] of entries){
+        const note=document.createElement('span');
+        note.className='date-notice';
+        note.textContent=range+' '+label;
+        if(target.matches('.way-label')) target.parentElement.append(note);
+        else target.append(note);
+      }
+    }
   }
   const notify=()=>document.dispatchEvent(new Event('calendar-change'));
+  render();
   function show(compact=false){ render(compact);dialog.showModal();notify(); }
   dialog.addEventListener('close',notify);
   get('.expand-month').onclick=()=>{render();get('h2').focus()};
-  const key='clinic-schedule-hidden';
+  const key='clinic-schedule-hidden-20261230';
   open.hidden=false;
   open.onclick=()=>show();
   document.querySelector('#holiday-notice')?.remove();
