@@ -221,6 +221,7 @@
 @media(max-width:720px){.channels .wrap{justify-content:center;gap:32px}}
 </style><link rel="stylesheet" href="clinic.css"><link rel="stylesheet" href="gait.css">
 <script defer src="gait.js"></script><link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="plan.css">
+<link rel="stylesheet" href="visit.css">
 </head><body>
 <div class="channels"><div class="wrap">
 <a href="https://blog.naver.com/coolpetkin" target="_blank" rel="noopener"><b>N</b>네이버 블로그</a>
@@ -257,6 +258,15 @@
     </details></header>
 <main>
 <div class="story">
+  <div class="scene" id="lecture-scene">
+    <video id="lecture" muted playsinline loop preload="metadata" poster="images/lecture.jpg" src="images/lecture.mp4" aria-label="노현준 대표원장의 정형외과 강연"></video>
+    <div class="wrap">
+      <div class="chapter">노현준 대표원장</div>
+      <h2>진료실에서 얻은<br><em>경험을 나눕니다</em></h2>
+      <a href="director.html">원장 소개　↗</a>
+    </div>
+    <button type="button">영상 재생</button>
+  </div>
   <div class="scene" id="walk">
     <video muted playsinline loop preload="metadata" poster="images/walk-frame.jpg" src="images/walk.mp4" aria-label="수술 후 야외에서 산책하는 강아지"></video>
     <div class="wrap">
@@ -298,15 +308,7 @@
       <a href="#safety">수술 과정 보기　↗</a>
     </div>
   </div>
-  <div class="scene" id="lecture-scene">
-    <video id="lecture" muted playsinline loop preload="none" poster="images/lecture.jpg" src="images/lecture.mp4" aria-label="노현준 대표원장의 정형외과 강연"></video>
-    <div class="wrap">
-      <div class="chapter">노현준 대표원장</div>
-      <h2>진료실에서 얻은<br><em>경험을 나눕니다</em></h2>
-      <a href="director.html">원장 소개　↗</a>
-    </div>
-    <button type="button">영상 재생</button>
-  </div>
+
 </div>
 
 <aside class="hours wrap" aria-label="진료시간">
@@ -430,13 +432,43 @@
     <div class="rooms">        <figure><img src="images/photo_waiting.jpg" alt="쿨펫외과동물병원 접수 데스크와 소파가 있는 대기실" loading="lazy"><figcaption>접수 · 대기실</figcaption></figure>        <figure class="tall"><img src="images/photo_consult.jpg" alt="쿨펫외과동물병원 진료실 내부. 관절 모형과 현미경이 놓인 책상" loading="lazy"><figcaption>진료실</figcaption></figure></div>
   </div>
 </section>
-<section id=visit><div class="wrap row"><div class="arrival"><figure><img src="images/photo_corner.jpg" alt="지하 2층 병원 모퉁이의 B2 표지와 간판" loading="lazy"><figcaption>① 지하 2층 A01 기둥 앞</figcaption></figure><figure><img src="images/photo_front.jpg" alt="쿨펫동물병원 정면 입구" loading="lazy"><figcaption>② 쿨펫 간판 아래 유리문</figcaption></figure></div><div><div class=label>킨텍스 쿨펫 오시는 길</div><h2>진료시간과 위치</h2><b>월 · 화 · 목 · 금 · 토　10:00 – 19:00</b><p>수요일 · 일요일 휴진　점심 13:00 – 14:00<br>14시부터 16시까지는 수술로 일반 진료가 어려울 수 있어 방문 전 전화 부탁드립니다.</p><br>경기도 고양시 일산서구 킨텍스로 171<br>스타필드마켓 일산 지하 2층 A01 기둥 앞 입구<br><a class=btn href=tel:031-911-9975>031-911-9975</a><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fhome&amp;searchType=place">네이버 지도 ↗</a><p class="visit-more"><a href="#parking">주차와 방문 준비 ↓</a>　<a class="reviews" href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Freview%2Fvisitor&amp;searchType=place">네이버 플레이스 리뷰</a></p></div></div>
-<div class="wrap">
- <details class="extra" id="access"><summary>주차장 위치와 방문 전 준비사항 · 김포·파주에서 오시는 길</summary>
-         <iframe class="map" title="쿨펫외과동물병원 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC%20%ED%82%A8%ED%85%8D%EC%8A%A4%EB%A1%9C%20171&z=16&output=embed"></iframe>
-      <div id="parking">
-        <h3>처음 방문하시는 보호자님께</h3>
+<section id=visit aria-labelledby="visit-title">
+  <div class="way-grid way-start">
+    <div>
+      <div class="way-label">킨텍스 쿨펫 오시는 길</div>
+      <h2 id="visit-title">스타필드마켓 일산<br><span>지하 2층</span>으로 오세요.</h2>
+      <p>경기도 고양시 일산서구 킨텍스로 171</p>
+      <p class="way-hint">내비게이션에서 ‘스타필드마켓 일산’을 검색해 주세요.</p>
+      <div class="way-actions"><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fhome&amp;searchType=place">네이버 지도 열기　↗</a><a href="#parking">입구 사진 보기　↓</a></div>
+    </div>
+    <div class="way-map"><iframe class="map" title="쿨펫외과동물병원 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC%20%ED%82%A8%ED%85%8D%EC%8A%A4%EB%A1%9C%20171&z=16&output=embed"></iframe></div>
+  </div>
+  <div id="parking">
+    <div class="way-inner">
+      <div class="way-label">병원 입구</div>
+      <h2>지하 2층 주차장<br><span>A01 기둥 바로 앞</span>입니다.</h2>
+      <div class="way-pics">
+        <figure><img src="images/photo_corner.jpg" alt="지하 2층 모퉁이에 보이는 쿨펫 간판과 B2 표지" loading="lazy"><figcaption><b>01</b>모퉁이의 쿨펫 간판을 찾아주세요.</figcaption></figure>
+        <figure><img src="images/photo_front.jpg" alt="Cool Pet 간판 아래 병원 정면 유리문" loading="lazy"><figcaption><b>02</b>간판 아래 유리문으로 들어오세요.</figcaption></figure>
+      </div>
+      <a class="way-call" href="tel:031-911-9975">입구를 찾기 어려우신가요?　<strong>031-911-9975</strong></a>
+    </div>
+  </div>
+  <div class="way-grid way-time" id="visit-hours">
+    <div><div class="way-label">방문 전 확인</div><h2>진료시간</h2>
+      <a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Freview%2Fvisitor&amp;searchType=place">네이버 플레이스 리뷰 ↗</a></div>
+    <div>
+      <dl><dt>월 · 화 · 목 · 금 · 토</dt><dd>10:00 – 19:00</dd>
+      <dt>점심시간</dt><dd>13:00 – 14:00</dd>
+      <dt>수술시간</dt><dd>14:00 – 16:00</dd>
+      <dt>휴진</dt><dd>수요일 · 일요일</dd></dl>
+      <p>오후 2시부터 4시까지는 수술로 일반 진료가 어려울 수 있습니다. 방문 전에 <a href="tel:031-911-9975">031-911-9975</a>로 전화해 주세요.</p>
+    </div>
+  </div>
+  <div class="way-inner">
+    <details class="extra" id="access"><summary>김포·파주에서 오시는 길과 방문 준비사항</summary>
+      <div class="way-prep"><h3>처음 방문하시는 보호자님께</h3>
         <p>내비게이션에서 <b>스타필드마켓 일산</b>(구 이마트타운 킨텍스점)을 검색해 주세요. 지하 2층 주차장에서 병원으로 바로 연결됩니다.</p>
         <div class="visit-steps">
           <h3>수술 상담부터 재진까지</h3>
@@ -487,7 +519,7 @@
         <p>본원에서 정형외과 수술을 받은 경우 수술 후 3개월 동안 방사선 촬영은 무료입니다. 다른 검사와 처치 비용은 상담 시 확인해 주세요.</p>
       </details>
   <details class="other-questions"><summary><span>다른 질문 8개 더 보기</span><span>추가 질문 접기</span></summary>
-  <details><summary>주차장에서 병원은 어떻게 찾나요?</summary><p>지하 2층 A01 기둥 앞 입구를 이용해 주세요. <a href="#visit">입구 사진 보기 →</a></p><img width=300 style="max-width:100%" src=images/photo_corner.jpg alt="주차장 입구"></details>
+  <details><summary>주차장에서 병원은 어떻게 찾나요?</summary><p>지하 2층 A01 기둥 앞 입구를 이용해 주세요. <a href="#parking">입구 사진 보기 →</a></p><img width=300 style="max-width:100%" src=images/photo_corner.jpg alt="주차장 입구"></details>
 <details>
         <summary>나이가 많은 강아지도 수술 상담을 받을 수 있나요?</summary>
         <p>네. 아이의 나이와 현재 건강 상태, 기존 질환, 검사 결과를 함께 살펴보고 수술 가능 여부와 치료 방법을 상담합니다.</p>
@@ -516,7 +548,7 @@
       </details>
 <details>
         <summary>오후에 방문해도 되나요?</summary>
-        <p>오후 2시~4시는 수술시간이라 진료가 어려울 수 있습니다. 내원 전에 031-911-9975로 미리 연락해 주세요. <a href="#visit">진료시간 보기 →</a></p>
+        <p>오후 2시~4시는 수술시간이라 진료가 어려울 수 있습니다. 내원 전에 031-911-9975로 미리 연락해 주세요. <a href="#visit-hours">진료시간 보기 →</a></p>
       </details>
   </details>
 </div></section>

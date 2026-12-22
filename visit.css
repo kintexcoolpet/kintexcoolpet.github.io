@@ -1,0 +1,48 @@
+#visit {padding:0 0 64px;background:#f8f7f3;color:#112e40;word-break:keep-all;text-align:left}
+#visit .way-inner,.way-grid {width:min(88%,1120px);margin:auto}
+.way-grid,.way-pics {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.way-grid,#parking {padding:clamp(54px,7vw,102px) 0}
+.way-label {display:flex;align-items:center;gap:12px;color:#00766c;font-size:15px;font-weight:700}
+.way-label:before {content:"";width:32px;height:2px;background:currentColor}
+#visit h2 {font-size:clamp(30px,3.15vw,46px);font-weight:700;line-height:1.32;letter-spacing:-.055em;color:inherit;margin:18px 0 24px}
+#visit h2 span {color:#00766c}
+#visit .way-grid p {margin:6px 0;line-height:1.7;font-size:17px}
+#visit p.way-hint,#visit .way-time p {font-size:15px;color:#465e69}
+#visit .way-map iframe {display:block;border:0;width:100%;height:365px;border-radius:16px;background:#e3ecea}
+.way-actions {display:flex;gap:10px;margin-top:28px}
+#visit .way-actions a {display:block;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 20px;border:1px solid #a8bdbc;border-radius:8px;color:#102e42;text-align:center}
+#visit .way-actions a:first-child {background:#00726c;color:white;border-color:#00726c}
+#parking {background:#102e42;color:#fff}
+#parking .way-label,#parking h2 span,#parking b {color:#8bdfd2}
+.way-pics {gap:24px;margin:34px 0}
+.way-pics figure {margin:0}
+.way-pics img {display:block;width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:12px}
+#visit .way-pics figcaption {color:white;margin-top:14px;font-size:17px;text-align:left}
+.way-pics b {font:italic 19px Georgia;margin-right:12px}
+#visit .way-call {display:block;border-top:1px solid #426277;padding-top:20px;color:#d6e5ed;text-decoration:none}
+.way-call strong {color:white}
+#visit .way-time {align-items:start;padding-bottom:24px}
+.way-time dl {display:grid;grid-template-columns:1fr auto;margin:0 0 15px}
+.way-time dt,.way-time dd {margin:0;padding:14px 0;border-bottom:1px solid #ccd8d8}
+.way-time dd {text-align:right;font-weight:bold;font-variant-numeric:tabular-nums}
+#visit .way-time a {color:#006a65;font-weight:600}
+.way-prep dt {font-weight:700;margin-top:12px}
+.way-prep dd {margin:3px 0;color:#516477}
+@media(max-width:850px){
+.way-grid,.way-pics {grid-template-columns:100%;gap:24px}
+#visit .way-map iframe {height:clamp(210px,32svh,300px)}
+#visit h2 {font-size:clamp(27px,7.7vw,34px);margin:14px 0 18px}
+#visit .way-grid p,#visit .way-pics figcaption,#visit .way-call,.way-time dl {font-size:15px}
+#visit .way-hint {text-wrap:balance}
+.way-actions {margin-top:20px;gap:8px}
+#visit .way-actions a {flex:1;padding:13px 2px;font-size:14px}
+.way-pics {margin:22px 0}
+#visit .way-pics figcaption {margin-top:7px}
+.way-call strong {display:inline-block}
+#visit .way-time {gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.way-start>div:first-child,.way-pics figure,.way-time>div,#parking h2 {animation:way-show linear both;animation-timeline:view();animation-range:entry 0% entry 42%}
+@keyframes way-show {from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}}
