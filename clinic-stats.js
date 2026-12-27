@@ -11,6 +11,12 @@
   if (!pages.includes(page)) return;
 
   function count(action) {
+    try {
+      if (localStorage.getItem('clinic-stats-excluded') === '1') return;
+    } catch {
+      // Respect browsers that block site storage.
+      return;
+    }
     fetch(endpoint, {
       method: 'POST', mode: 'no-cors', credentials: 'omit',
       referrerPolicy: 'no-referrer', keepalive: true, body: page + '.' + action

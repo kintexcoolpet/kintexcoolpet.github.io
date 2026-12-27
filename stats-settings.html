@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>통계 제외 설정 | 쿨펫외과동물병원</title>
+<style>
+body{font:17px/1.7 system-ui,sans-serif;color:#123047;background:#eff8f7;margin:12vh auto;padding:24px;max-width:480px;word-break:keep-all}
+h1{font-size:26px;line-height:1.4}strong,a{color:#00756e}button{font:inherit;border:1px solid #00756e;border-radius:8px;padding:8px 16px;background:white;color:#00756e;margin:12px 0}
+</style>
+<strong>쿨펫외과동물병원</strong>
+<h1 id="state">설정을 확인하고 있습니다</h1>
+<p id="detail"></p>
+<p>이 설정은 현재 브라우저에만 적용됩니다. 사이트 데이터를 삭제하거나 다른 브라우저를 사용하면 다시 설정해 주세요.</p>
+<a href="/">홈페이지로 이동</a><br>
+<button hidden></button>
+<noscript>자바스크립트를 켜고 다시 열어 주세요.</noscript>
+<script>
+const key = 'clinic-stats-excluded';
+const button = document.querySelector('button');
+function show(change) {
+  try {
+    if (change === 'exclude') localStorage.setItem(key, '1');
+    if (change === 'restore') localStorage.removeItem(key);
+    const off = localStorage.getItem(key) === '1';
+    if (change && off !== (change === 'exclude')) throw Error();
+    document.querySelector('#state').textContent = off ? '이 브라우저는 통계에서 제외됩니다' : '통계 제외 설정이 해제되었습니다';
+    document.querySelector('#detail').textContent = off ? '앞으로 홈페이지 조회와 전화·네이버 예약 버튼 클릭을 집계하지 않습니다.' : '브라우저의 추적 방지 설정은 그대로 유지됩니다.';
+    button.textContent = off ? '제외 해제' : '통계에서 제외하기';
+    button.onclick = () => show(off ? 'restore' : 'exclude');
+    button.hidden = false;
+  } catch {
+    button.hidden = true;
+    document.querySelector('#state').textContent = '설정을 저장하지 못했습니다';
+    document.querySelector('#detail').textContent = '일반 브라우저에서 사이트 데이터 저장을 허용한 뒤 다시 열어 주세요.';
+  }
+}
+show(location.search === '?exclude' ? 'exclude' : '');
+if (location.search) history.replaceState(null, '', location.pathname);
+addEventListener('pageshow', () => show());
+</script>
+</html>
