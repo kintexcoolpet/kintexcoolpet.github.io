@@ -13,10 +13,10 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 a,button{color:white;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5}
 section{position:absolute;bottom:13%;left:7.5%;right:7.5%}
-h1{font-size:clamp(32px,9.5vw,66px);line-height:1.22;letter-spacing:-.045em;font-weight:450;margin:0 0 24px}
-section a{display:grid;place-items:center;background:#ffffff30;backdrop-filter:blur(12px);border-radius:12px;font-size:16px;height:56px;max-width:360px}
+h1{font-size:clamp(32px,9.5vw,66px);line-height:1.22;letter-spacing:-.045em;font-weight:550;margin:0 0 24px}
+section a{display:grid;place-items:center;justify-items:start;font-weight:600;font-size:16px;height:56px;max-width:360px}
 aside{position:absolute;right:7.5%;bottom:3%}
-aside button{background:#ffffff30;border-radius:50%;width:38px;height:38px;font-size:16px}
+aside button{width:38px;height:38px;font-size:16px}
 nav{position:absolute;top:78px;left:7%;background:#081117ee;padding:24px;line-height:2.5}
 nav a{display:block}
 @media(min-aspect-ratio:1/1){video{object-position:50% 35%;width:71%;left:29%}
@@ -26,13 +26,13 @@ section{bottom:14%}
 
 @media(max-aspect-ratio:1/1){video{transform:scale(1.55);transform-origin:9% 53%}
 }
-img{filter:brightness(0) invert(1);width:44px}
+
 header img{height:auto}
 
 .film{height:100vh;height:100svh;min-height:440px;position:relative;overflow:hidden;background:#03070b}
-header img{width:54px;filter:drop-shadow(0 0 8px #ffffffa6)}
-.shade{background:radial-gradient(ellipse 86px 68px at 50% 36px,#ffffffcf,transparent),linear-gradient(#020911cc,transparent 18%,transparent 39%,#03060955 53%,#030508f7 92%)}
-@media(min-aspect-ratio:1/1){.shade{background:radial-gradient(ellipse 95px 75px at 50% 36px,#ffffffbf,transparent),linear-gradient(90deg,#03070b 29%,transparent 65%),linear-gradient(#0009,transparent 23%,#0000 60%,#000a)}}
+header img{width:54px;filter:none}
+.shade{background:linear-gradient(#020911cc,transparent 18%,transparent 39%,#03060955 53%,#030508f7 92%)}
+@media(min-aspect-ratio:1/1){.shade{background:linear-gradient(90deg,#03070b 29%,transparent 65%),linear-gradient(#0009,transparent 23%,#0000 60%,#000a)}}
 nav{max-height:70svh;overflow:auto;border-radius:16px;z-index:2}
 #explore,#about{color:#17181b;--pad:6vw;padding:36px 0 22px;letter-spacing:-.045em}
 h2{font-size:clamp(21px,3vw,36px);margin:0 var(--pad) 22px}
@@ -46,7 +46,7 @@ small{color:#00776e;font-size:14px}
 #rail a:nth-child(3) .photo{background-position:center top;background-size:auto 134%;background-color:#615d5a;background-repeat:no-repeat}
 b{position:absolute;top:0;right:0;color:teal;font:32px/30px Arial}
 :is(#controls,#ctrl){display:flex;gap:12px;align-items:center;padding:0 var(--pad);justify-content:flex-end}
-:is(#controls,#ctrl) button{font:30px/34px Arial;text-align:center;width:36px;height:36px;border-radius:50%;background:#dedee2;color:#23262a}
+:is(#controls,#ctrl) button{font:30px/34px Arial;text-align:center;width:36px;height:36px;border-radius:50%;color:#23262a}
 button:disabled{opacity:.4}
 output{margin-right:auto;color:#6d7175;font-size:15px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px}
@@ -56,8 +56,40 @@ output{margin-right:auto;color:#6d7175;font-size:15px}
 .xr{width:100%;aspect-ratio:1/1.38;background-repeat:no-repeat;background-color:#111;border-radius:17px}
 #surgeries a{line-height:1.5}
 #surgeries{gap:6vw}
-.quick{padding:32px 7.5%;background:#101416;display:flex;align-items:center;gap:24px}
-.quick a:last-child{margin-left:auto;background:white;color:#111;padding:14px 24px;border-radius:9px;font-weight:600}
+.quick{padding:32px 7.5%;background:white;color:#142c35;display:flex;align-items:center;gap:24px}
+.quick a{color:inherit}.quick a:last-child{margin-left:auto;color:#00776e;padding:14px 0;font-weight:600}
 @media(max-width:760px){.quick{font-size:14px;gap:12px;padding:22px 5%}.quick a:last-child{padding:12px}}
 @media(min-width:820px){#surgeries a,#rail a{width:min(32vw,410px)}#surgeries,#rail{gap:3vw}output{display:none}}
 }
+
+#compact section a::after{content:"↓";margin-left:10px}
+#compact section a{display:flex;align-items:center;width:fit-content}
+#surgery .cards a,#surgery .cards .hip-pair,#surgery .film-caption b,
+#full-guide :is(.clinic-shortcuts,.clinic-shortcuts a,.card,.btn,.tag,.way-actions a),
+#full-guide #walk .actions a,body .dock a:nth-child(n){
+  background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0
+}
+#surgery .cards .hip-pair{gap:4px;grid-template-rows:26px minmax(0,1fr)}
+#surgery .hip-pair :is(svg,img){border-radius:12px}
+#surgery .film-caption b{color:#364952}
+#surgery .film-caption b+b,#full-guide :is(.tag,.btn,.way-actions a),body .dock a:nth-child(2){color:#00756d!important}
+#surgery .cards h3{padding:10px 0 14px}
+#full-guide #walk .actions a{color:white}
+body .dock{background:white!important;color:#142c35;box-shadow:none}
+body .dock a{color:inherit}
+
+#compact h2,#compact h3,#surgery h2,#surgery h3{color:#1d1d1f;font-weight:650;letter-spacing:-.045em}
+#compact h2 span{color:#6e6e73;font-weight:550;margin-left:.14em}
+#compact #surgeries a,#compact #rail a{color:#56565b}
+#surgery.light{background:#fff}
+#surgery .label:before{display:none}
+#surgery .label{font-weight:600;letter-spacing:-.02em}
+#surgery h2{font-size:clamp(27px,3vw,44px);line-height:1.22}
+#surgery .intro16{color:#606065;line-height:1.62}
+#surgery .cards{gap:clamp(16px,3vw,32px)}
+#surgery .cards h3{font-weight:600;padding:12px 0 6px}
+#surgery .cards .hip-pair{grid-template-rows:28px minmax(0,1fr)}
+#surgery .film-caption b{font-size:13px;font-weight:600}
+#full-guide .extra .card,#full-guide .follow,#full-guide .care-grid article{background:transparent;box-shadow:none;border:none}
+body .dock{backdrop-filter:blur(18px);background:rgba(255,255,255,.94)!important;font-weight:600}
+#compact a:focus-visible,#compact button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
