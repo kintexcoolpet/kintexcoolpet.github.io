@@ -72,7 +72,7 @@ output{margin-right:auto;color:#6d7175;font-size:15px}
 #surgery .cards .hip-pair{gap:4px;grid-template-rows:26px minmax(0,1fr)}
 #surgery .hip-pair :is(svg,img){border-radius:12px}
 #surgery .film-caption b{color:#364952}
-#surgery .film-caption b+b,#full-guide :is(.tag,.btn,.way-actions a),body .dock a:nth-child(2){color:#00756d!important}
+#surgery .film-caption b+b,#full-guide :is(.tag,.btn,.way-actions a),body .dock a:nth-child(1){color:#00756d!important}
 #surgery .cards h3{padding:10px 0 14px}
 #full-guide #walk .actions a{color:white}
 body .dock{background:white!important;color:#142c35;box-shadow:none}
@@ -98,12 +98,22 @@ body .dock{backdrop-filter:blur(18px);background:rgba(255,255,255,.94)!important
   display:block;width:100%;aspect-ratio:2/1.38;object-fit:cover;
   margin-top:50px;border-radius:17px;
 }
-footer .clinic-social {
-  display:flex;justify-content:center;gap:clamp(24px,6vw,60px);
-  padding:18px 0 0;font-size:15px;font-weight:600;
-}
-footer .clinic-social a {display:inline-flex;align-items:center;min-height:44px;color:white}
-footer .clinic-social a:hover {text-decoration:underline;text-underline-offset:5px}
+
 
 #joint-care{margin-top:40px;scroll-margin-top:32px;line-height:1.65;word-break:keep-all}
 #joint-care a{color:#00756d;font-weight:600}
+
+#compact header{display:grid;grid-template-columns:1fr auto 1fr;padding:14px 5vw}
+#compact header button,#compact .top-links a{display:grid;place-items:center;width:clamp(36px,10.6vw,48px);height:44px}
+#compact .top-links{display:flex;justify-self:end}
+#compact header svg,.contact-row svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:480px){#compact header{padding-inline:2vw}#compact header img{width:48px}}
+footer .contact-row{display:grid;grid-template-columns:repeat(4,1fr);margin:auto;max-width:720px;padding:22px 2% 0}
+body .contact-row a:nth-child(n){display:flex;align-items:center;justify-content:center;flex:1;gap:8px;min-height:48px;font-size:15px;font-weight:600;line-height:1.25;white-space:nowrap;color:inherit}
+footer .contact-row a:first-child{color:#8ce5d6}
+.contact-row a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){
+  body .contact-row a:nth-child(n){flex-direction:column;gap:6px;font-size:13px;min-height:58px}
+  body:not(:has(#full-guide[open])):has(.dock){padding-bottom:env(safe-area-inset-bottom)}
+  body:has(#full-guide[open]) footer .contact-row{display:none}
+}
