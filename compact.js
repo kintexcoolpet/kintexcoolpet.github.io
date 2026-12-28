@@ -51,7 +51,8 @@
     function update() {
       prev.disabled = rail.scrollLeft < 2;
       next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
-      number.value = (next.disabled ? 4 : 1 + Math.round(rail.scrollLeft / step())) + ' / 4';
+      const count = rail.children.length;
+      number.value = (next.disabled ? count : 1 + Math.round(rail.scrollLeft / step())) + ' / ' + count;
     }
     const go = d => rail.scrollBy({left:d * step(),behavior:reduced.matches?'instant':'smooth'});
     prev.onclick = () => go(-1);

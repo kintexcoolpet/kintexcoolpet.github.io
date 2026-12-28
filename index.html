@@ -232,8 +232,8 @@
   .clinic-shortcuts a:nth-child(n+4){border-top:1px solid #cbdedc}
 }
 </style>
-<link rel="stylesheet" href="compact.css">
-<script defer src="compact.js"></script>
+<link rel="stylesheet" href="compact.css?v=5">
+<script defer src="compact.js?v=5"></script>
 </head><body>
 <div id="compact">
 <div class=film id=lecture-scene>
@@ -257,7 +257,7 @@
 <a href="https://www.instagram.com/kintex_coolpet_surgical_ah/">인스타그램</a></nav></div></div>
 <div id=explore>
 <h2>수술 안내 <span>부위별로 살펴보세요</span></h2>
-<div id=surgeries aria-label="수술 전후 엑스레이" tabindex=0>
+<div id=surgeries aria-label="수술 안내" tabindex=0>
 <a href="patella.html"><h3>슬개골 탈구</h3>탈구 단계와 걸음걸이를 살펴<br>수술이 필요한지 판단합니다.
 <div class="pair">
 <div><strong>수술 전</strong>
@@ -276,13 +276,17 @@
 <div class="xr" style="background-image:url(images/hip-bap-before.jpg);background-size:241.46341463414635% auto;background-position:-100cqw -39.53658536585366cqw"></div></div>
 <div><strong>수술 후</strong>
 <div class="xr" style="background-image:url(images/hip-bap-after.jpg);background-size:253.65853658536585% auto;background-position:-101.21951219512195cqw -23.682926829268293cqw"></div></div></div><b>›</b></a>
-<a href="fracture.html"><h3>골절 수술</h3>부러진 정강뼈를 어떻게 맞추고<br>고정했는지 살펴보세요.
+<a href="fracture.html"><h3>골절 수술</h3>부러진 뼈를 어떻게 맞추고<br>고정했는지 살펴보세요.
 <div class="pair">
 <div><strong>수술 전</strong>
 <div class="xr" style="background-image:url(images/tibia-before.jpg);background-size:91.1504424778761% auto;background-position:3.982300884955752cqw -50.469026548672566cqw"></div></div>
 <div><strong>수술 후</strong>
-<div class="xr" style="background-image:url(images/tibia-after.jpg);background-size:77.87610619469027% auto;background-position:11.061946902654867cqw -20.38053097345133cqw"></div></div></div><b>›</b></a></div>
-<div id=ctrl><output id=idxS>1 / 4</output>
+<div class="xr" style="background-image:url(images/tibia-after.jpg);background-size:77.87610619469027% auto;background-position:11.061946902654867cqw -20.38053097345133cqw"></div></div></div><b>›</b></a>
+<a href="#joint-care" class="general-care"><h3>관절 고정·각기형 교정</h3>어깨·앞발목·무릎 관절 고정술과<br>휘어진 다리뼈를 교정하는 수술입니다.
+<img src="images/eq_carm.jpg" alt="수술실 영상 장비" loading="lazy"><b>›</b></a>
+<a href="general-surgery.html" class="general-care"><h3>일반외과 수술</h3>결석 제거와 중성화 수술,<br>비장·유선·피부 종양 제거 수술을 합니다.
+<img src="images/eq_drager.jpg" alt="수술실 마취 장비" loading="lazy"><b>›</b></a></div>
+<div id=ctrl><output id=idxS>1 / 6</output>
 <button id=prevS aria-label="이전 카드">‹</button>
 <button id=nextS aria-label="다음 카드">›</button></div></div>
 <div id=about>
@@ -357,7 +361,13 @@
     </div>
     <button type="button">영상 재생</button>
   </div>
-  <div id="clinics"></div><section id=surgery class=light><div class=wrap><div class=label>정형외과</div><h2>수술이 꼭 필요할까요?</h2><p class="intro16">걸음걸이와 통증, 엑스레이를 함께 살펴<br>수술이 필요한지, 지켜봐도 되는지 설명드립니다.</p><div class="grid cards"><a href=patella.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="슬개골 수술 전" viewBox="60 80 414 627"><clipPath id="patella-film-0"><rect x="60" y="80" width="414" height="627"/></clipPath><image clip-path="url(#patella-film-0)" href="images/case_patella.jpg" width="1095" height="720"/></svg><svg role="img" aria-label="슬개골 수술 후" viewBox="618 80 414 627"><clipPath id="patella-film-1"><rect x="618" y="80" width="414" height="627"/></clipPath><image clip-path="url(#patella-film-1)" href="images/case_patella.jpg" width="1095" height="720"/></svg></span><h3><span>↗</span>슬개골 탈구</h3></a><a href=cruciate.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="TPLO 수술 전" viewBox="6 148 195 393"><clipPath id="TPLO0"><rect x="6" y="148" width="195" height="393"/></clipPath><image clip-path="url(#TPLO0)" href="images/case_tplo.jpg" width="1400" height="554"/></svg><svg role="img" aria-label="TPLO 수술 후" viewBox="380 148 195 393"><clipPath id="TPLO1"><rect x="380" y="148" width="195" height="393"/></clipPath><image clip-path="url(#TPLO1)" href="images/case_tplo.jpg" width="1400" height="554"/></svg></span><h3><span>↗</span>십자인대 파열</h3></a><a href=hip.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="왼쪽 고관절 수술 전" viewBox="450 250 386 906" overflow="hidden"><clipPath id="left-leg"><rect x="450" y="250" width="386" height="906"/></clipPath><g clip-path="url(#left-leg)"><image transform="translate(18 0) rotate(-5.6 570 700)" href="images/hip-siru-before.jpg" width="966" height="1156"/></g></svg><svg role="img" aria-label="왼쪽 고관절 수술 후" viewBox="0 0 621 1458" overflow="hidden"><image href="images/hip-siru-after.jpg" width="621" height="1458"/></svg></span><h3><span>↗</span>고관절</h3></a><a href=fracture.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="흑진주 골절 수술 전" viewBox="0 0 966 2056"><clipPath id="fracture-film-0"><rect x="0" y="0" width="966" height="2056"/></clipPath><image clip-path="url(#fracture-film-0)" href="images/tibia-before.jpg" width="966" height="2056"/></svg><svg role="img" aria-label="흑진주 골절 수술 후" viewBox="0 0 840 2101"><clipPath id="fracture-film-1"><rect x="0" y="0" width="840" height="2101"/></clipPath><image clip-path="url(#fracture-film-1)" href="images/tibia-after.jpg" width="840" height="2101"/></svg></span><h3><span>↗</span>골절</h3></a></div><div class=actions style="flex-wrap:wrap"><a href=tplo.html>TPLO 수술 ↗</a>　<a href=general-surgery.html>일반외과 ↗</a>　<a href=stone.html>결석 수술 ↗</a>　<a href=cases.html>수술 사례 전체 보기 ↗</a></div></div></section><section id="gait" aria-labelledby="gait-title"><div class="wrap gait-layout">
+  <div id="clinics"></div><section id=surgery class=light><div class=wrap><div class=label>정형외과</div><h2>수술이 꼭 필요할까요?</h2><p class="intro16">걸음걸이와 통증, 엑스레이를 함께 살펴<br>수술이 필요한지, 지켜봐도 되는지 설명드립니다.</p><div class="grid cards"><a href=patella.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="슬개골 수술 전" viewBox="60 80 414 627"><clipPath id="patella-film-0"><rect x="60" y="80" width="414" height="627"/></clipPath><image clip-path="url(#patella-film-0)" href="images/case_patella.jpg" width="1095" height="720"/></svg><svg role="img" aria-label="슬개골 수술 후" viewBox="618 80 414 627"><clipPath id="patella-film-1"><rect x="618" y="80" width="414" height="627"/></clipPath><image clip-path="url(#patella-film-1)" href="images/case_patella.jpg" width="1095" height="720"/></svg></span><h3><span>↗</span>슬개골 탈구</h3></a><a href=cruciate.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="TPLO 수술 전" viewBox="6 148 195 393"><clipPath id="TPLO0"><rect x="6" y="148" width="195" height="393"/></clipPath><image clip-path="url(#TPLO0)" href="images/case_tplo.jpg" width="1400" height="554"/></svg><svg role="img" aria-label="TPLO 수술 후" viewBox="380 148 195 393"><clipPath id="TPLO1"><rect x="380" y="148" width="195" height="393"/></clipPath><image clip-path="url(#TPLO1)" href="images/case_tplo.jpg" width="1400" height="554"/></svg></span><h3><span>↗</span>십자인대 파열</h3></a><a href=hip.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="왼쪽 고관절 수술 전" viewBox="450 250 386 906" overflow="hidden"><clipPath id="left-leg"><rect x="450" y="250" width="386" height="906"/></clipPath><g clip-path="url(#left-leg)"><image transform="translate(18 0) rotate(-5.6 570 700)" href="images/hip-siru-before.jpg" width="966" height="1156"/></g></svg><svg role="img" aria-label="왼쪽 고관절 수술 후" viewBox="0 0 621 1458" overflow="hidden"><image href="images/hip-siru-after.jpg" width="621" height="1458"/></svg></span><h3><span>↗</span>고관절</h3></a><a href=fracture.html><span class="hip-pair"><span class="film-caption" aria-hidden="true"><b>수술 전</b><b>수술 후</b></span><svg role="img" aria-label="흑진주 골절 수술 전" viewBox="0 0 966 2056"><clipPath id="fracture-film-0"><rect x="0" y="0" width="966" height="2056"/></clipPath><image clip-path="url(#fracture-film-0)" href="images/tibia-before.jpg" width="966" height="2056"/></svg><svg role="img" aria-label="흑진주 골절 수술 후" viewBox="0 0 840 2101"><clipPath id="fracture-film-1"><rect x="0" y="0" width="840" height="2101"/></clipPath><image clip-path="url(#fracture-film-1)" href="images/tibia-after.jpg" width="840" height="2101"/></svg></span><h3><span>↗</span>골절</h3></a></div><div class=actions style="flex-wrap:wrap"><a href=tplo.html>TPLO 수술 ↗</a>　<a href=general-surgery.html>일반외과 ↗</a>　<a href=stone.html>결석 수술 ↗</a>　<a href=cases.html>수술 사례 전체 보기 ↗</a></div>
+<div id="joint-care">
+<h3>관절 고정·각기형 교정</h3>
+<p>관절 고정술은 어깨(견관절), 앞발목, 무릎(슬관절) 등 수술 부위에 따라 달라집니다.</p>
+<p>각기형 교정술은 다리뼈가 휘어진 부위와 각도를 확인해 뼈의 정렬을 바로잡는 수술입니다.</p>
+<a href="tel:031-911-9975">전화 상담 ↗</a>
+</div></div></section><section id="gait" aria-labelledby="gait-title"><div class="wrap gait-layout">
 <div class="gait-copy"><div class="gait-label">보행 기록</div><h2 id="gait-title">수술 전과 후,<br>걸음이 어떻게 <br>달라졌을까요?</h2><p>병원에서 걷던 모습과<br>수술 후 산책하는 모습을 함께 보세요.</p></div>
 <div class="gait-pair"><figure><figcaption>수술 전<span>병원 보행</span></figcaption><video muted playsinline preload="none" poster="images/gait-frame.jpg" src="images/gait.mp4" aria-label="수술 전 병원 보행"></video></figure><figure><figcaption>수술 후<span>야외 산책</span></figcaption><video muted playsinline preload="none" poster="images/walk-frame.jpg" src="images/walk.mp4" aria-label="수술 후 야외 산책"></video></figure></div>
 <div class="gait-ctrl"><div class="gait-bar"><i></i></div><div><button type="button">두 영상 재생</button><button type="button">↺　처음부터</button></div><small>두 영상은 촬영 장소와 각도가 다릅니다.<br>회복 과정은 아이마다 다를 수 있습니다.</small></div>
@@ -677,7 +687,8 @@
   </div>
 </section>
 </div></main></details>
-<footer><div class=wrap>쿨펫외과동물병원 킨텍스로점 · 대표 노현준<a href="#checkup">건강검진 ↑</a></div></footer>
+<footer><div class="clinic-social"><a href="https://blog.naver.com/coolpetkin" target="_blank" rel="noopener">네이버 블로그 ↗</a><a href="https://www.instagram.com/kintex_coolpet_surgical_ah/" target="_blank" rel="noopener">인스타그램 ↗</a></div>
+<div class=wrap>쿨펫외과동물병원 킨텍스로점 · 대표 노현준<a href="#checkup">건강검진 ↑</a></div></footer>
 <div class=dock><a href=tel:031-911-9975>전화 상담</a><a href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약</a><a href="#visit">오시는 길</a></div>
 <script>
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -93,3 +93,17 @@ body .dock a{color:inherit}
 #full-guide .extra .card,#full-guide .follow,#full-guide .care-grid article{background:transparent;box-shadow:none;border:none}
 body .dock{backdrop-filter:blur(18px);background:rgba(255,255,255,.94)!important;font-weight:600}
 #compact a:focus-visible,#compact button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+#compact #surgeries .general-care img {
+  display:block;width:100%;aspect-ratio:2/1.38;object-fit:cover;
+  margin-top:50px;border-radius:17px;
+}
+footer .clinic-social {
+  display:flex;justify-content:center;gap:clamp(24px,6vw,60px);
+  padding:18px 0 0;font-size:15px;font-weight:600;
+}
+footer .clinic-social a {display:inline-flex;align-items:center;min-height:44px;color:white}
+footer .clinic-social a:hover {text-decoration:underline;text-underline-offset:5px}
+
+#joint-care{margin-top:40px;scroll-margin-top:32px;line-height:1.65;word-break:keep-all}
+#joint-care a{color:#00756d;font-weight:600}
