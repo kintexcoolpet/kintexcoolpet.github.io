@@ -31,6 +31,7 @@
     if (!link || event.defaultPrevented || !event.isTrusted) return;
     const url = new URL(link.href, location.href);
     if (url.protocol === 'tel:') count('phone');
-    else if (url.hostname === 'map.naver.com' && url.searchParams.get('placePath') === '/booking') count('booking');
+    else if ((url.hostname === 'map.naver.com' && url.searchParams.get('placePath') === '/booking') ||
+             url.href === 'https://m.place.naver.com/pet/37455090/booking') count('booking');
   });
 })();
