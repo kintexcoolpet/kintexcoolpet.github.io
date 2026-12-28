@@ -39,3 +39,11 @@ html{scroll-padding-top:calc(62px + env(safe-area-inset-top))}
  .directory-fixed:not([hidden]){left:0;top:0;padding:env(safe-area-inset-top) 20px 0;height:calc(48px + env(safe-area-inset-top));border-radius:0;background:white;box-shadow:none}
  .directory-fixed::before{content:"";position:absolute;inset:0 auto 0 0;width:100vw;background:white;border-bottom:1px solid #eee;z-index:-1;pointer-events:none}
 }
+
+body footer .contact-row,body .dock.contact-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+body .contact-row a:nth-child(n){white-space:nowrap}
+@media(max-width:900px){
+ body .contact-row.contact-row a:nth-child(n){font-size:clamp(10px,3vw,13px);letter-spacing:-.055em;padding-inline:0;min-width:0;flex:1 1 0}
+}
+#visit .way-time .priority{font-size:18px;margin:12px 0 18px}
+#visit .priority strong{color:#00756d}

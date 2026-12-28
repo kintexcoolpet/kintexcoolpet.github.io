@@ -56,6 +56,18 @@ document.addEventListener('visibilitychange', () => {
   const contact = document.querySelector('footer .contact-row').cloneNode(true);
   contact.className = 'directory-contact';
   dialog.append(contact);
+  for (const row of document.querySelectorAll('.contact-row')) {
+    const path = hero ? '' : './';
+    for (const [section,label,icon] of [
+      ['visit-hours','진료시간','<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>'],
+      ['directions','오시는 길','<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>']
+    ]) {
+      const link = document.createElement('a');
+      link.href = path + '#' + section;
+      link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24">' + icon + '</svg>' + label;
+      row.insertBefore(link,row.children[section === 'visit-hours' ? 2 : 3]);
+    }
+  }
   document.body.append(dialog);
   const floating = document.createElement('button');
   floating.type = 'button';
