@@ -61,3 +61,50 @@ body main .counts a{justify-content:space-between}
  body main .case-filter a{padding:6px 0;font-size:14px}
 }
 body main .case-actions a:nth-child(n){background:none!important;color:#00756d!important;border:0;padding:8px 0}
+
+#surgery .procedure-title{font-size:clamp(18px,1.55vw,22px);line-height:1.5;text-wrap:balance}
+.procedure-title span{white-space:nowrap}
+#surgery:has(.procedure-title) .grid{margin-top:32px;row-gap:34px}
+#surgery:has(.procedure-title) .card ul{padding:0;list-style:none;margin:22px 0 0}
+#surgery:has(.procedure-title) .card li+li{margin-top:18px}
+#surgery:has(.procedure-title) .card li b{display:block;margin-bottom:3px;color:#1d1d1f}
+#surgery:has(.procedure-title) .wrap>p+p{margin-top:16px}
+@media(min-width:370px) and (max-width:720px){#surgery .procedure-title{font-size:clamp(15px,4vw,19px);letter-spacing:-.055em}}
+
+/* Keep the comparison with its own clinical history. */
+body main .case-item[data-groups="fracture"]{border-top:1px solid #ddd;padding-top:26px}
+.case-item[data-groups="fracture"] .case-text{padding:0 0 18px}
+.case-item[data-groups="fracture"] .films{gap:10px}
+.case-item[data-groups="fracture"] .films img{display:block;height:clamp(200px,54vw,320px);object-fit:contain}
+.case-item[data-groups="fracture"] .films img[src*="radius-"]{height:auto;border-radius:8px}
+.case-item[data-groups="fracture"] .films span{padding:8px 0;text-decoration:none}
+.case-item[data-groups="fracture"] .films span::after{color:#00756d}
+.case-item[data-groups="fracture"] .films a{text-decoration:none}
+body main #gait{background:white;color:#1d1d1f}
+body main #gait h2{color:#1d1d1f;font-size:clamp(25px,3vw,38px);margin:8px 0 14px}
+#gait .gait-label,#gait .gait-ctrl button{color:#00756d}
+#gait figure,#gait figcaption,#gait .gait-ctrl button{background:none}
+#gait figcaption{padding:10px 0}
+#gait figcaption span,#gait small{color:#616569}
+#gait figure+figure figcaption{color:#00756d!important}
+#gait video{border-radius:16px}
+#gait .gait-bar{background:#e5e5e7}
+#gait .gait-bar i{background:#00756d}
+
+main .case-item:has(.films) .case-text{padding:0 0 18px}
+main .case-item:has(.films){border-top:1px solid #e5e5e7;padding-top:26px}
+main .films a{text-decoration:none}
+main .films span::after{color:#00756d}
+main .films:has(.leg-view){gap:10px}
+main .films .leg-view,main .films img[src*="hip-siru-after"]{display:block;width:100%;height:auto;aspect-ratio:621/1458;max-height:400px;overflow:hidden}
+main .film-row{display:block;margin:0 auto 18px;width:100%;max-width:440px;text-align:center;font-size:15px;line-height:2;color:#1d1d1f}
+main .film-row svg{display:block;width:100%;height:auto;overflow:hidden}
+main .plates:has(.film-row)>div{display:block;background:white;height:auto}
+main .films:has(img[src*="tibia-side"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+
+main .films:has(.leg-view) a{max-width:170px}
+main .films:has(.leg-view){justify-content:center}
+main .films .leg-view,main .films img[src*="hip-siru-after"]{border-radius:12px}
+#gait .gait-pair{gap:10px}
+
+main #hip-bap .films .leg-view{aspect-ratio:82/158}

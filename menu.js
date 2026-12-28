@@ -57,6 +57,25 @@ document.addEventListener('visibilitychange', () => {
   contact.className = 'directory-contact';
   dialog.append(contact);
   document.body.append(dialog);
+  const floating = document.createElement('button');
+  floating.type = 'button';
+  floating.className = 'directory-toggle directory-fixed';
+  floating.setAttribute('aria-haspopup','dialog');
+  floating.setAttribute('aria-controls','directory');
+  floating.append(button.querySelector('svg').cloneNode(true), '전체 메뉴');
+  floating.hidden = true;
+  document.body.prepend(floating);
+  const triggers = [...document.querySelectorAll('header .directory-toggle')];
+  function syncMenu() {
+    floating.hidden = triggers.some(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.height && rect.bottom > 0 && rect.top < 70;
+    });
+  }
+  syncMenu();
+  window.addEventListener('scroll', syncMenu, {passive:true});
+  window.addEventListener('resize', syncMenu);
+  window.addEventListener('pageshow', syncMenu);
   for (const trigger of document.querySelectorAll('.directory-toggle')) {
     trigger.onclick = () => { dialog.showModal(); dialog.scrollTop = 0; };
   }

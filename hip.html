@@ -172,13 +172,13 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 @media(min-width:761px){#case .case-item{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}}
 </style>
 <link rel="stylesheet" href="cases.css">
-<script defer src="cases.js"></script>
+<script defer src="cases.js?v=3"></script>
 <link rel="stylesheet" href="navigation.css">
-<script defer src="menu.js?v=unified2"></script>
+<script defer src="menu.js?v=unified3"></script>
 <link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="menu.css?v=5690171">
-<script defer src="clinic-stats.js?v=2"></script><link rel="stylesheet" href="detail.css">
+<script defer src="clinic-stats.js?v=2"></script><link rel="stylesheet" href="detail.css?v=3">
 <script defer src="booking.js"></script>
-<link rel="stylesheet" href="directory.css">
+<link rel="stylesheet" href="directory.css?v=3">
 </head>
 <body>
 
@@ -192,6 +192,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
           <a href="fracture.html">골절 수술</a>
           <a href="./#joint-care">관절 고정·각기형 교정</a>
           <a href="general-surgery.html">일반외과</a>
+          <a href="./#safety">수술과 회복</a>
         </div>
         <div><strong>병원 안내</strong>
           <a href="director.html">대표원장 소개</a>
@@ -199,6 +200,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
           <a href="./#fees">수술 비용</a>
           <a href="./#checkup">건강검진</a>
           <a href="./#visit">진료시간·오시는 길</a>
+          <a href="./#tour">병원 둘러보기</a>
           <a href="./#faq">자주 묻는 질문</a>
         </div>
       </div>
@@ -213,7 +215,6 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
       <p class="lead"><b>고관절 수술 누적 300건 이상</b><br>일산 킨텍스 쿨펫외과동물병원 노현준 대표원장이 직접 집도합니다.</p>
       <p>고관절 탈구, 레그-칼베-페르테스병, 고관절 이형성증을 진료합니다. 수술이 필요한지 먼저 살피고, 상태에 따라 대퇴골두·경부 절제술(FHNO)이나 탈구 정복·고정술을 시행합니다. 수술 후에는 당일 퇴원을 원칙으로 합니다.</p>
       <div class="case-actions"><a class="case-primary" href="tel:031-911-9975">고관절 수술 전화 상담</a><a href="#case">수술 전후 사진 보기 ↓</a></div>
-      <p class="muted" style="font-size:15px">진료 월 · 화 · 목 · 금 · 토 10:00 ~ 19:00 (수 · 일 휴진) · 수술시간 오후 2~4시 · 전화 <a href="tel:031-911-9975">031-911-9975</a></p>
       <nav class="jump-list" aria-label="수술 안내 바로가기">
         <a href="#signs">증상</a>
         <a href="#what">고관절 질환</a>
@@ -292,22 +293,22 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
       <p>노현준 대표원장이 집도한 FHNO 수술 두 건입니다. 사진을 누르면 확대됩니다. 블로그 원문에는 수술 장면이 포함될 수 있습니다.</p>
       <div class="case-list">
       <article class="case-item" data-groups="hip" id="hip-bap">
-        <div class="films"><a href="images/hip-bap-before.jpg" aria-label="2살 비숑 밥풀이의 왼쪽 고관절 수술 · 수술 전 방사선 사진 확대"><img src="images/hip-bap-before.jpg" alt="2살 비숑 밥풀이의 왼쪽 고관절 수술 · 수술 전 방사선 사진" loading="lazy"><span>수술 전</span></a><a href="images/hip-bap-after.jpg" aria-label="2살 비숑 밥풀이의 왼쪽 고관절 수술 · 수술 후 방사선 사진 확대"><img src="images/hip-bap-after.jpg" alt="2살 비숑 밥풀이의 왼쪽 고관절 수술 · 수술 후 방사선 사진" loading="lazy"><span>수술 후</span></a></div>
         <div class="case-text">
           <p class="kicker">고관절 이형성 · FHNO</p>
           <h3>2살 비숑 밥풀이의 왼쪽 고관절 수술</h3>
           <p>슬개골 수술 전 검사에서 고관절 이형성 소견이 있었던 밥풀이입니다. 다시 내원했을 때 고관절 상태를 확인하고 통증을 줄이기 위해 왼쪽 대퇴골두 절제술을 시행했습니다. 빨간 원은 수술 부위입니다.</p>
           <a href="hip.html#surgery">수술 방법 →</a><a href="https://blog.naver.com/coolpetkin/224488242962">블로그 원문 ↗</a>
         </div>
+        <div class="films"><a href="images/hip-bap-before.jpg" aria-label="2살 비숑 밥풀이의 왼쪽 고관절 수술 · 수술 전 방사선 사진 확대"><svg class="leg-view" role="img" aria-label="왼쪽 고관절 수술 전" viewBox="69 22 82 158"><image href="images/hip-bap-before.jpg" width="172" height="191" preserveAspectRatio="none"/></svg><span>수술 전</span></a><a href="images/hip-bap-after.jpg" aria-label="2살 비숑 밥풀이의 왼쪽 고관절 수술 · 수술 후 방사선 사진 확대"><svg class="leg-view" role="img" aria-label="왼쪽 고관절 수술 후" viewBox="62 11 82 158"><image href="images/hip-bap-after.jpg" width="172" height="182" preserveAspectRatio="none"/></svg><span>수술 후</span></a></div>
       </article>
       <article class="case-item" data-groups="hip" id="hip-siru">
-        <div class="films"><a href="images/hip-siru-before.jpg" aria-label="1살 시루의 대퇴골두 괴사 수술 · 수술 전 방사선 사진 확대"><img src="images/hip-siru-before.jpg" alt="1살 시루의 대퇴골두 괴사 수술 · 수술 전 방사선 사진" loading="lazy"><span>수술 전</span></a><a href="images/hip-siru-after.jpg" aria-label="1살 시루의 대퇴골두 괴사 수술 · 수술 후 방사선 사진 확대"><img src="images/hip-siru-after.jpg" alt="1살 시루의 대퇴골두 괴사 수술 · 수술 후 방사선 사진" loading="lazy"><span>수술 후</span></a></div>
         <div class="case-text">
           <p class="kicker">레그페르테스병 · FHNO</p>
           <h3>1살 시루의 대퇴골두 괴사 수술</h3>
           <p>시루는 한 달 전부터 간헐적으로 다리를 절었습니다. 양쪽 고관절을 비교해 대퇴골두 괴사를 확인하고 대퇴골두·경부 절제술을 시행했습니다. 수술 후 사진은 수술한 다리를 중심으로 촬영한 모습입니다.</p>
           <a href="hip.html#surgery">수술 방법 →</a><a href="https://blog.naver.com/coolpetkin/224463723631">블로그 원문 ↗</a>
         </div>
+        <div class="films"><a href="images/hip-siru-before.jpg" aria-label="1살 시루의 대퇴골두 괴사 수술 · 수술 전 방사선 사진 확대"><svg class="leg-view" role="img" aria-label="왼쪽 고관절 수술 전" viewBox="450 250 386 906"><image transform="translate(18 0) rotate(-5.6 570 700)" href="images/hip-siru-before.jpg" width="966" height="1156"/></svg><span>수술 전</span></a><a href="images/hip-siru-after.jpg" aria-label="1살 시루의 대퇴골두 괴사 수술 · 수술 후 방사선 사진 확대"><img src="images/hip-siru-after.jpg" alt="1살 시루의 대퇴골두 괴사 수술 · 수술 후 방사선 사진" loading="lazy"><span>수술 후</span></a></div>
       </article>
       </div>
       <div class="case-actions"><a href="cases.html#hip">고관절 사례 모아보기 →</a></div>
@@ -370,11 +371,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
       <p>뒷다리를 들고 다닌다면 엑스레이로 먼저 확인하세요.</p>
       <div class="access-links"><a class="naver" href="https://map.naver.com/p/entry/place/37455090?lng=126.7444135&amp;lat=37.6617516&amp;placePath=%2Fbooking&amp;searchType=place">네이버 예약</a><a class="naver" href="https://blog.naver.com/coolpetkin">네이버 블로그 보기</a></div>
       <a class="tel" href="tel:031-911-9975">031-911-9975</a><br>
-      <div class="box">
-        월 · 화 · 목 · 금 · 토 10:00 ~ 19:00 · 점심 13:00 ~ 14:00 · 휴진 수요일, 일요일<br>
-        <em>※ 오후 2~4시는 수술시간으로 진료가 어렵습니다</em>
-      </div><br>
-      <a class="back" href="./#visit">킨텍스 쿨펫 오시는 길</a>
+      <a class="back" href="./#visit">진료시간·오시는 길 →</a>
     </div>
   </div>
 </main>

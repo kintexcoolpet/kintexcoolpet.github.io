@@ -25,3 +25,17 @@ header .directory-toggle svg{width:21px;height:21px;stroke:currentColor;fill:non
  header.mast .brand,header.wrap .brand{margin:auto}
  header.mast::after,header.wrap::after{content:'';width:32px}
 }
+
+.directory-fixed:not([hidden]){
+ position:fixed;z-index:45;top:calc(8px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));
+ display:flex;align-items:center;gap:7px;padding:0 14px;height:44px;border:0;border-radius:24px;
+ color:#152529;background:rgba(255,255,255,.95);box-shadow:0 2px 13px #1124351c;
+ font:600 14px/1 Clinic,p,'Malgun Gothic',sans-serif;letter-spacing:-.035em;cursor:pointer
+}
+.directory-fixed svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
+html{scroll-padding-top:calc(62px + env(safe-area-inset-top))}
+
+@media(max-width:1150px){
+ .directory-fixed:not([hidden]){left:0;top:0;padding:env(safe-area-inset-top) 20px 0;height:calc(48px + env(safe-area-inset-top));border-radius:0;background:white;box-shadow:none}
+ .directory-fixed::before{content:"";position:absolute;inset:0 auto 0 0;width:100vw;background:white;border-bottom:1px solid #eee;z-index:-1;pointer-events:none}
+}

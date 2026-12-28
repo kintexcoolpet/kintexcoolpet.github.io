@@ -34,7 +34,7 @@
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       photo.src = link.href;
-      photo.alt = link.querySelector('img').alt;
+      photo.alt = link.querySelector('img')?.alt || link.getAttribute('aria-label');
       viewer.querySelector('strong').textContent = photo.alt;
       viewer.showModal();
     });
