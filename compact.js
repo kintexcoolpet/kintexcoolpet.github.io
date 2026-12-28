@@ -1,20 +1,9 @@
 (() => {
   const byId = id => document.getElementById(id);
   const guide = byId('full-guide');
-  const menu = byId('menuBox');
-  const toggle = document.querySelector('#compact header button');
-  function showMenu(open) {
-    menu.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-  }
-  toggle.onclick = () => showMenu(menu.hidden);
   document.addEventListener('click', event => {
-    if (!toggle.contains(event.target)) showMenu(false);
     const link = event.target.closest('a');
     if (link && link.pathname === location.pathname && link.hash) reveal(link.hash);
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !menu.hidden) { showMenu(false); toggle.focus(); }
   });
   function reveal(hash) {
     const target = byId(hash.slice(1));

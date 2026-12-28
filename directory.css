@@ -1,0 +1,27 @@
+
+html:has(#directory[open]){overflow:hidden}
+header .directory-toggle{display:grid;place-items:center;background:none;color:#172329;border:0;cursor:pointer;width:42px;height:44px;flex:none;padding:0}
+header .directory-toggle svg{width:21px;height:21px;stroke:currentColor;fill:none}
+#directory{box-sizing:border-box;position:fixed;inset:0;margin:0 auto auto;width:min(100%,760px);max-width:none;height:fit-content;max-height:96vh;max-height:96dvh;overflow:auto;overscroll-behavior:contain;background:white;color:#1d1d1f;border:none;padding:0 clamp(18px,5vw,60px) 18px;border-radius:0 0 23px 23px;font:500 16px/1.4 Clinic,p,'Malgun Gothic',sans-serif;letter-spacing:-.035em}
+#directory::backdrop{background:#0b151e70;backdrop-filter:blur(6px)}
+#directory a{color:inherit;text-decoration:none}
+#directory .directory-top,#directory-title{display:flex;align-items:center;gap:10px}
+#directory .directory-top{justify-content:space-between;background:white;position:sticky;top:0;padding:10px 0 12px}
+#directory-title{font-size:18px;font-weight:700}
+#directory-title img{width:36px;height:auto}
+#directory button{cursor:pointer;font:300 32px/1 Arial;color:inherit;border:none;background:none;width:44px;height:44px;margin-right:-10px}
+#directory [role=navigation]{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;padding:14px 0 26px}
+#directory strong{display:block;font-size:14px;color:#00766d;margin-bottom:8px}
+#directory [role=navigation] a{display:flex;align-items:center;min-height:46px;word-break:keep-all}
+#directory .directory-contact{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e6e8ea;padding-top:14px}
+#directory .directory-contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+#directory .directory-contact svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+#directory .directory-contact a:first-child,#directory a:hover,#directory a[aria-current]{color:#00766d}
+@media(max-width:900px){
+ #directory [role=navigation]{grid-template-columns:1fr 1fr;gap:22px 12px;font-size:clamp(13px,3.75vw,16px);padding:8px 0 20px}
+ #directory [role=navigation] a{min-height:clamp(40px,6dvh,46px)}
+ #directory .directory-contact a{flex-direction:column;font-size:13px;gap:5px}
+ header.mast .directory-toggle,header.wrap .directory-toggle{margin-left:-10px}
+ header.mast .brand,header.wrap .brand{margin:auto}
+ header.mast::after,header.wrap::after{content:'';width:32px}
+}

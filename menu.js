@@ -28,21 +28,42 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) updateHolidayNotice();
 });
 
-const menu = document.querySelector('.site-menu');
-document.addEventListener('click', event => {
-  if (menu.open && (!menu.contains(event.target) || event.target.closest('a'))) {
-    menu.open = false;
+// Keep the original HTML directory as the no-script fallback.
+(() => {
+  const fallback = document.querySelector('.site-menu');
+  const hero = document.querySelector('#compact header button');
+  const button = hero || document.createElement('button');
+  button.classList.add('directory-toggle');
+  button.setAttribute('aria-label', '전체 메뉴');
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-controls', 'directory');
+  if (!hero) {
+    button.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 5H22M2 12H22M2 19H22"/></svg>';
+    fallback.parentElement.prepend(button);
   }
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.open) {
-    menu.open = false;
-    menu.querySelector('summary').focus();
+  const dialog = document.createElement('dialog');
+  dialog.id = 'directory';
+  dialog.setAttribute('aria-labelledby', 'directory-title');
+  dialog.innerHTML = '<div class="directory-top"><a href="./" id="directory-title"><img src="images/logo.png" alt="">쿨펫외과동물병원</a><button type="button" aria-label="메뉴 닫기" autofocus>×</button></div>';
+  const list = fallback.querySelector('[role=navigation]');
+  for (const a of list.querySelectorAll('a')) {
+    if (hero && a.hash) a.setAttribute('href', a.hash);
+    if (a.pathname === location.pathname && !a.hash) a.setAttribute('aria-current','page');
   }
-});
-document.addEventListener('focusin', event => {
-  if (!menu.contains(event.target)) menu.open = false;
-});
+  dialog.append(list);
+  if (hero) fallback.replaceWith(button.cloneNode(true));
+  else fallback.remove();
+  const contact = document.querySelector('footer .contact-row').cloneNode(true);
+  contact.className = 'directory-contact';
+  dialog.append(contact);
+  document.body.append(dialog);
+  for (const trigger of document.querySelectorAll('.directory-toggle')) {
+    trigger.onclick = () => { dialog.showModal(); dialog.scrollTop = 0; };
+  }
+  dialog.addEventListener('click', event => {
+    if (event.target.closest('a,button') || event.target === dialog) dialog.close();
+  });
+})();
 for (const link of document.querySelectorAll('header nav a')) {
   if (link.pathname === location.pathname && !link.hash) link.setAttribute('aria-current', 'page');
 }
