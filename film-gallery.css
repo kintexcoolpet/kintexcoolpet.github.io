@@ -27,8 +27,41 @@
   border-radius: 14px;
   margin-bottom: 8px;
 }
-#stone .film-gallery img { aspect-ratio: 1.08; }
 .film-gallery small { display: block; font-size: 12px; }
-@media (max-width: 580px) {
-  #stone .film-gallery { grid-template-columns: 1fr; }
+main .stone-pair, main .plates > .stone-pair {
+  display: grid;
+  max-width: 560px;
+  gap: 8px;
+  background: transparent;
+}
+main .stone-pair strong { display: block; line-height: 38px; color: #525860; }
+main .stone-pair a + a strong { color: #00776e; }
+main .stone-pair .bladder-view, #compact .bladder-view {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.38;
+  border-radius: 17px;
+  margin-bottom: 6px;
+}
+main .stone-pair .bladder-view img, #compact #surgeries .bladder-view img {
+  position: absolute;
+  margin: 0;
+  max-width: none;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  width: var(--scale);
+  left: var(--x);
+  top: var(--y);
+}
+.bladder-view {
+  --scale: 285%;
+  --x: -115%;
+  --y: -38%;
+}
+*:nth-child(2) > .bladder-view {
+  --scale: 395%;
+  --x: -198%;
+  --y: -82%;
 }
