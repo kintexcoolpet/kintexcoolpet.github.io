@@ -86,6 +86,8 @@ body .dock a{color:inherit}
 #surgery .label{font-weight:600;letter-spacing:-.02em}
 #surgery h2{font-size:clamp(27px,3vw,44px);line-height:1.22}
 #surgery .intro16{color:#606065;line-height:1.62}
+#surgery .general-links{display:flex;flex-wrap:wrap;gap:0 clamp(14px,5vw,32px);margin:4px 0 24px}
+#surgery .general-links a{display:inline-flex;align-items:center;min-height:44px;color:#00756d;font-size:clamp(14px,3.8vw,17px);font-weight:600;white-space:nowrap}
 #surgery .cards{gap:clamp(16px,3vw,32px)}
 #surgery .cards h3{font-weight:600;padding:12px 0 6px}
 #surgery .cards .hip-pair{grid-template-rows:28px minmax(0,1fr)}
