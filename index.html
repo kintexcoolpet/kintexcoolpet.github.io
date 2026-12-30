@@ -740,4 +740,45 @@ for(const scene of scenes){
     syncScene();
   },{threshold:[0,.32]}).observe(scene);
 }
-</script><script defer src="experience.js"></script></body></html>
+</script><script defer src="experience.js"></script>
+<style>
+#thanks26{margin:auto;padding:0;border:0;border-radius:16px;width:min(440px,94vw,calc(76dvh - 44px));max-height:96dvh;background:white}
+#thanks26::backdrop{background:rgb(10 22 30 / 58%)}
+#thanks26 img{display:block;width:100%;height:auto}
+#thanks26 form{display:flex;margin:0}
+#thanks26 button{flex:1;padding:0;min-height:48px;background:white;border:0;color:#164942;font:600 14px sans-serif;cursor:pointer}
+#thanks26 button+button{border-left:1px solid #ddd}
+</style>
+<dialog id="thanks26" aria-label="2026 수술 이력과 새해 인사">
+  <img width="1080" height="1350" alt="2026년 한 해 동안 킨텍스 쿨펫을 믿고 아이들을 맡겨주신 보호자 여러분께 감사드립니다. 새해에도 아이들과 함께 걷고 웃는 날이 많기를 바랍니다. 슬개골 264건, 십자인대 106건, 고관절 42건, 골절 2건, 관절 고정 2건, DFO 2건, 척골 절골 1건, 중성화 23건, 자궁축농증 2건, 결석 7건, 치과 50건, 기타 10건.">
+  <form method="dialog"><button value="today">오늘 하루 보지 않기</button><button autofocus value="close">닫기</button></form>
+</dialog>
+<script>
+(() => {
+  const popup = document.getElementById('thanks26');
+  const now = Date.now();
+  const end = Date.parse('2027-01-30T00:00:00+09:00');
+  if (!popup.showModal || location.hash || now < Date.parse('2026-12-30T00:00:00+09:00') || now >= end) return;
+  const day = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
+  try { if (localStorage.getItem('thanks26') === day()) return; } catch {}
+  const card = popup.querySelector('img');
+  function showThanks() {
+    const calendar = document.querySelector('#clinic-calendar[open]');
+    if (calendar) {
+      calendar.addEventListener('close', showThanks, {once:true});
+      return;
+    }
+    if (Date.now() < end && !location.hash && !document.querySelector('dialog[open]')) popup.showModal();
+  }
+  card.onload = () => {
+    if (document.readyState !== 'complete' && !document.querySelector('#clinic-calendar')) {
+      window.addEventListener('load', showThanks, {once:true});
+    } else showThanks();
+  };
+  popup.querySelector('[value="today"]').onclick = () => {
+    try { localStorage.setItem('thanks26', day()); } catch {}
+  };
+  card.src = 'images/surgery-2026.png';
+})();
+</script>
+</body></html>
