@@ -98,5 +98,6 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden && dialog.open)render(dialog.classList.contains('compact') && upcoming())});
   let hidden=false;
   try{hidden=localStorage.getItem(key)===date()}catch{}
-  if(!hidden && !location.hash && upcoming())show(true);
+  const januaryCard = document.querySelector('#thanks26') && date() >= '2026-12-31' && date() <= '2027-01-30';
+  if(!januaryCard && !hidden && !location.hash && upcoming())show(true);
 })();
