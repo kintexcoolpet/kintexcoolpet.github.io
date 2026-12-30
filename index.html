@@ -791,7 +791,7 @@ for(const scene of scenes){
     card.alt = schedule ? '1월 1일(금) 신정과 매주 수요일·일요일은 휴진합니다. 1월 2일(토)부터 정상 진료합니다. 진료 문의 031-911-9975' : thanks;
     tabs.children[0].setAttribute('aria-pressed', schedule);
     tabs.children[1].setAttribute('aria-pressed', !schedule);
-    card.src = schedule ? 'images/january-2027.png' : 'images/surgery-2026.png?v=sunrise';
+    card.src = schedule ? 'images/january-2027.png?v=white' : 'images/surgery-2026.png?v=sunrise';
   }
   if (january && now < Date.parse('2027-01-30T00:00:00+09:00')) {
     tabs.hidden = false;
