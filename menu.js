@@ -81,7 +81,8 @@ document.addEventListener('visibilitychange', () => {
   function syncMenu() {
     floating.hidden = triggers.some(el => {
       const rect = el.getBoundingClientRect();
-      return rect.height && rect.bottom > 0 && rect.top < 70;
+      const limit = el.closest('#lecture-scene') ? 70 + (document.getElementById('dailyvet')?.offsetHeight || 0) : 70;
+      return rect.height && rect.bottom > 0 && rect.top < limit;
     });
   }
   syncMenu();

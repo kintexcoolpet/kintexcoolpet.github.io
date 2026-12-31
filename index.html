@@ -211,7 +211,7 @@
 .film-caption b{background:#21455c}
 .film-caption b+b{background:#007c76}
 </style>
-<script defer src="menu.js?v=unified4"></script><link rel="stylesheet" href="menu.css?v=5690171">
+<script defer src="menu.js?v=press5"></script><link rel="stylesheet" href="menu.css?v=5690171">
 <link rel="stylesheet" href="schedule.css?v=20261230">
 <script defer src="schedule.js?v=20261231"></script>
 <style>
@@ -238,8 +238,21 @@
 <script defer src="compact.js?v=9"></script>
 <link rel="stylesheet" href="directory.css?v=4">
 <link rel="stylesheet" href="film-gallery.css?v=2">
+<style>
+#compact{--press-height:58px}
+#compact #dailyvet{display:flex;align-items:center;justify-content:center;gap:16px;min-height:var(--press-height);padding:8px 5%;background:#e3f6f2;color:#123435;font-size:17px;line-height:1.35;letter-spacing:-.035em;word-break:keep-all;scroll-margin-top:0}
+#compact #dailyvet strong{background:#07695f;color:white;padding:5px 10px;border-radius:6px;white-space:nowrap;font-size:14px}
+#compact #dailyvet span:last-child{font-size:21px;color:#07695f}
+#compact #lecture-scene{height:calc(100vh - var(--press-height));height:calc(100svh - var(--press-height))}
+@media(max-width:600px){#compact{--press-height:66px}#compact #dailyvet{gap:10px;font-size:15px;padding-inline:4%}#compact #dailyvet strong{font-size:12px;padding:5px 7px}#compact #dailyvet span:nth-child(2){text-wrap:balance}}
+</style>
 </head><body>
 <div id="compact">
+<a id="dailyvet" href="https://www.dailyvet.co.kr/news/academy/310188" rel="noopener">
+  <strong>데일리벳 보도</strong>
+  <span>노현준 대표원장의 소형견 무릎 수술 공동연구</span>
+  <span aria-hidden="true">↗</span>
+</a>
 <div class=film id=lecture-scene>
 <video id=lecture aria-label="노현준 대표원장 강연" src="images/lecture.mp4" poster="images/lecture.jpg" muted loop playsinline></video>
 <div class="shade">
@@ -296,11 +309,7 @@
 <button id=prevS aria-label="이전 카드">‹</button>
 <button id=nextS aria-label="다음 카드">›</button></div></div>
 <div id=about>
-<a id="dailyvet" href="https://www.dailyvet.co.kr/news/academy/310188" rel="noopener" style="display:block;margin:32px 6% 12px;padding:20px 22px;background:#eef7f5;border-left:4px solid #08776e;color:#102d37;line-height:1.55;word-break:keep-all;text-decoration:none">
-  <span style="display:block;color:#08665e;font-size:14px;font-weight:700">데일리벳 보도　·　2026.12.31</span>
-  <strong style="display:block;margin:6px 0;font-size:clamp(18px,2vw,24px)">슬개골 탈구와 십자인대 파열이 함께 있을 때, 두 수술법의 차이는?</strong>
-  <span style="font-size:15px">노현준 대표원장이 참여한 소형견 무릎 수술 공동연구 기사 읽기 ↗</span>
-</a>
+
 <h2>병원 안내 <span>진료와 방문 정보</span></h2>
 <div id=rail aria-label="병원 안내" tabindex=0>
 <a href="#surgery"><small>수술 안내</small><h3>정형외과·일반외과 수술</h3>슬개골·십자인대·골절 수술부터<br>중성화·종양 제거·결석 수술까지 안내합니다.
