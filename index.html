@@ -238,21 +238,9 @@
 <script defer src="compact.js?v=9"></script>
 <link rel="stylesheet" href="directory.css?v=4">
 <link rel="stylesheet" href="film-gallery.css?v=2">
-<style>
-#compact{--press-height:58px}
-#compact #dailyvet{display:flex;align-items:center;justify-content:center;gap:16px;min-height:var(--press-height);padding:8px 5%;background:#e3f6f2;color:#123435;font-size:17px;line-height:1.35;letter-spacing:-.035em;word-break:keep-all;scroll-margin-top:0}
-#compact #dailyvet strong{background:#07695f;color:white;padding:5px 10px;border-radius:6px;white-space:nowrap;font-size:14px}
-#compact #dailyvet span:last-child{font-size:21px;color:#07695f}
-#compact #lecture-scene{height:calc(100vh - var(--press-height));height:calc(100svh - var(--press-height))}
-@media(max-width:600px){#compact{--press-height:66px}#compact #dailyvet{gap:10px;font-size:15px;padding-inline:4%}#compact #dailyvet strong{font-size:12px;padding:5px 7px}#compact #dailyvet span:nth-child(2){text-wrap:balance}}
-</style>
 </head><body>
 <div id="compact">
-<a id="dailyvet" href="https://www.dailyvet.co.kr/news/academy/310188" rel="noopener">
-  <strong>데일리벳 보도</strong>
-  <span>노현준 대표원장의 소형견 무릎 수술 공동연구</span>
-  <span aria-hidden="true">↗</span>
-</a>
+
 <div class=film id=lecture-scene>
 <video id=lecture aria-label="노현준 대표원장 강연" src="images/lecture.mp4" poster="images/lecture.jpg" muted loop playsinline></video>
 <div class="shade">
@@ -759,6 +747,9 @@ for(const scene of scenes){
 <style>
 #thanks26{margin:auto;padding:0;border:0;border-radius:16px;width:min(440px,94vw,calc(76dvh - 44px));max-height:96dvh;background:white}
 #thanks26::backdrop{background:rgb(10 22 30 / 58%)}
+#thanks26 [hidden]{display:none!important}
+#thanks26 .press-link{display:block;text-align:center;background:#07695f;color:white;font:600 15px/42px sans-serif;text-decoration:none}
+#thanks26:has(.press-link:not([hidden])){width:min(440px,94vw,calc(76dvh - 116px))}
 #thanks26 img{display:block;width:100%;height:auto}
 #thanks26 form{display:flex;margin:0}
 #thanks26 button{flex:1;padding:0;min-height:48px;background:white;border:0;color:#164942;font:600 14px sans-serif;cursor:pointer}
@@ -768,8 +759,9 @@ for(const scene of scenes){
 #thanks26 button[aria-pressed=true]{background:#14181f;color:#40ceff}
 </style>
 <dialog id="thanks26" aria-label="2026 수술 이력과 새해 인사">
-  <div class="notices" hidden><button type="button">1월 진료 안내</button><button type="button">2026 수술 이력</button></div>
+  <div class="notices" hidden><button type="button">데일리벳 보도</button><button type="button">1월 진료 안내</button><button type="button">2026 수술 이력</button></div>
   <img width="1080" height="1350" alt="2026년 한 해 동안 킨텍스 쿨펫을 믿고 아이들을 맡겨주신 보호자 여러분께 감사드립니다. 새해에도 아이들과 함께 걷고 웃는 날이 많기를 바랍니다. 슬개골 264건, 십자인대 106건, 고관절 42건, 그 외 정형외과 17건, 일반외과 32건, 치과 50건.">
+  <a class="press-link" hidden href="https://www.dailyvet.co.kr/news/academy/310188" target="_blank" rel="noopener">데일리벳 기사 보기 ↗</a>
   <form method="dialog"><button value="today">오늘 하루 보지 않기</button><button autofocus value="close">닫기</button></form>
 </dialog>
 <script>
@@ -778,9 +770,9 @@ for(const scene of scenes){
   const now = Date.now();
   const january = now >= Date.parse('2026-12-31T00:00:00+09:00');
   const end = Date.parse('2027-01-31T00:00:00+09:00');
-  if (!popup.showModal || location.hash || now < Date.parse('2026-12-30T00:00:00+09:00') || now >= end) return;
+  if (!popup.showModal || (location.hash && location.hash !== '#dailyvet') || now < Date.parse('2026-12-30T00:00:00+09:00') || now >= end) return;
   const day = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
-  try { if (localStorage.getItem('thanks26') === day()) return; } catch {}
+  try { if (!location.hash && localStorage.getItem('thanks26') === day()) return; } catch {}
   const card = popup.querySelector('img');
   function showThanks() {
     const calendar = document.querySelector('#clinic-calendar[open]');
@@ -788,10 +780,11 @@ for(const scene of scenes){
       calendar.addEventListener('close', showThanks, {once:true});
       return;
     }
-    if (Date.now() < end && !location.hash && !document.querySelector('dialog[open]')) popup.showModal();
+    if (Date.now() < end && (!location.hash || location.hash === "#dailyvet") && !document.querySelector('dialog[open]')) popup.showModal();
   }
   card.onload = () => {
     if (popup.open) return;
+    card.onload = null;
     if (document.readyState !== 'complete' && !document.querySelector('#clinic-calendar')) {
       window.addEventListener('load', showThanks, {once:true});
     } else showThanks();
@@ -801,19 +794,23 @@ for(const scene of scenes){
   };
   const tabs = popup.querySelector('.notices');
   const thanks = card.alt;
-  function select(schedule) {
-    popup.setAttribute('aria-label', schedule ? '2027년 1월 진료 안내' : '2026 수술 이력과 새해 인사');
-    card.alt = schedule ? '1월 1일(금) 신정과 매주 수요일·일요일은 휴진합니다. 1월 2일(토)부터 정상 진료합니다. 진료 문의 031-911-9975' : thanks;
-    tabs.children[0].setAttribute('aria-pressed', schedule);
-    tabs.children[1].setAttribute('aria-pressed', !schedule);
-    card.src = schedule ? 'images/january-2027.png?v=white' : 'images/surgery-2026.png?v=sunrise';
+  const link = popup.querySelector('.press-link');
+  const notices = [
+    ['데일리벳 보도', '노현준 대표원장의 소형견 무릎 수술 공동연구. 슬개골 탈구와 십자인대 파열이 함께 있는 소형견, 두 수술법의 차이는?', 'images/dailyvet.png'],
+    ['2027년 1월 진료 안내', '1월 1일(금) 신정과 매주 수요일·일요일은 휴진합니다. 1월 2일(토)부터 정상 진료합니다. 진료 문의 031-911-9975', 'images/january-2027.png?v=white'],
+    ['2026 수술 이력과 새해 인사', thanks, 'images/surgery-2026.png?v=sunrise']
+  ];
+  function select(index) {
+    const [title, alt, src] = notices[index];
+    popup.setAttribute('aria-label', title);
+    link.hidden = index !== 0;
+    card.alt = alt;
+    card.src = src;
+    Array.from(tabs.children).forEach((button, i) => button.setAttribute('aria-pressed', i === index));
   }
-  if (january && now < Date.parse('2027-01-30T00:00:00+09:00')) {
-    tabs.hidden = false;
-    tabs.children[0].onclick = () => select(true);
-    tabs.children[1].onclick = () => select(false);
-  }
-  select(january);
+  tabs.hidden = !january;
+  Array.from(tabs.children).forEach((button, i) => button.onclick = () => select(i));
+  select(january ? 0 : 2);
 })();
 </script>
 </body></html>
