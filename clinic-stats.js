@@ -84,28 +84,9 @@
   function init() {
     count('view');
     if (preference() === 'yes') return startAnalytics();
-    if (preference() === 'no') return;
-    const box = document.createElement('section');
-    box.setAttribute('aria-label', '선택 방문 통계');
-    box.style.cssText = 'position:fixed;z-index:40;bottom:calc(76px + env(safe-area-inset-bottom));right:12px;width:min(360px,calc(100% - 24px));box-sizing:border-box;padding:16px;border:1px solid #cedddc;border-radius:14px;background:white;color:#163a40;box-shadow:0 3px 20px #10283e24;font:14px/1.55 system-ui,sans-serif;word-break:keep-all';
-    box.innerHTML = '방문자 수와 유입 경로를 알아보기 위해 Google 애널리틱스 쿠키를 사용해도 될까요? 거절해도 진료 안내와 예약을 이용하실 수 있어요. <a style="color:inherit;text-decoration:underline" href="/stats-settings.html" target="_blank" rel="noopener">자세히 보기</a><div style="display:flex;gap:10px;margin-top:10px"></div>';
-    for (const [value,label] of [['no','거절'],['yes','동의']]) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = label;
-      button.style.cssText = 'flex:1;min-height:42px;border:1px solid #1e6763;border-radius:8px;background:#f3faf9;color:#154a47;cursor:pointer;font:600 15px system-ui';
-      button.onclick = () => {
-        box.remove();
-        try { localStorage.setItem(choice,value); } catch { return; }
-        if (value === 'yes') startAnalytics();
-      };
-      box.lastElementChild.appendChild(button);
-    }
-    document.body.appendChild(box);
   }
   function sync() {
     window[disabled] = preference() !== 'yes';
-    if (preference()) document.querySelector('section[aria-label="선택 방문 통계"]')?.remove();
     if (!document.prerendering && !window[disabled]) startAnalytics();
   }
   window.addEventListener('storage', sync);
