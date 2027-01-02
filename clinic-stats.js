@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  // The existing counter receives only a page key and action, independently of GA.
+  // Aggregate keys only. No identifier or raw URL is sent to the counter.
   const endpoint = 'https://script.google.com/macros/s/AKfycbx5eNVaLLF2xwNH1oGHRWx5J1x7tTV4jGJiQPR5VCbZknoqAjumhQfSdTvgVS8chLq1/exec';
   if (!endpoint || location.hostname !== 'kintexcoolpet.co.kr' ||
       navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
@@ -11,16 +11,55 @@
   if (!pages.includes(page)) return;
 
   function count(action) {
+    return sendCount(page + '.' + action);
+  }
+  function sendCount(body) {
     try {
       if (localStorage.getItem('clinic-stats-excluded') === '1') return;
     } catch {
       // Respect browsers that block site storage.
       return;
     }
-    fetch(endpoint, {
+    return fetch(endpoint, {
       method: 'POST', mode: 'no-cors', credentials: 'omit',
-      referrerPolicy: 'no-referrer', keepalive: true, body: page + '.' + action
-    }).catch(() => {});
+      referrerPolicy: 'no-referrer', keepalive: true, body
+    }).then(() => true, () => false);
+  }
+
+  function firstSource() {
+    const source = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+    if (/^(naver|naver_blog|naver_place|naver_cafe|google|google_maps|instagram|threads|facebook|kakao|kakaotalk|daangn|youtube|chatgpt|gemini|claude|daum|bing)$/.test(source)) return source;
+    if (!document.referrer) return 'direct_unknown';
+    let host;
+    try { host = new URL(document.referrer).hostname; } catch { return 'direct_unknown'; }
+    if (host === location.hostname) return 'internal';
+    const domains = [
+      ['blog.naver.com','naver_blog'], ['cafe.naver.com','naver_cafe'],
+      ['place.naver.com','naver_place'], ['map.naver.com','naver_place'],
+      ['naver.com','naver'], ['maps.google.com','google_maps'],
+      ['gemini.google.com','gemini'], ['google.com','google'], ['google.co.kr','google'],
+      ['instagram.com','instagram'], ['threads.net','threads'], ['threads.com','threads'],
+      ['facebook.com','facebook'], ['daum.net','daum'], ['kakao.com','kakao'],
+      ['daangn.com','daangn'], ['youtube.com','youtube'], ['chatgpt.com','chatgpt'],
+      ['claude.ai','claude'], ['bing.com','bing']
+    ];
+    const match = domains.find(([domain]) => host === domain || host.endsWith('.' + domain));
+    return match ? match[1] : 'other';
+  }
+
+  async function dailyVisit() {
+    const key = 'clinic-visit-kst';
+    const day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    const record = async () => {
+      if (localStorage.getItem('clinic-stats-excluded') === '1' || localStorage.getItem(key) === day) return;
+      const source = firstSource();
+      localStorage.setItem(key, day);
+      if (!await sendCount('uv.' + source) && localStorage.getItem(key) === day) localStorage.removeItem(key);
+    };
+    try {
+      if (navigator.locks) await navigator.locks.request(key, record);
+      else await record();
+    } catch { /* Storage blocked or page closed. */ }
   }
   const measurement = 'G-JHNL9SBT4N';
   const choice = 'clinic-ga-consent';
@@ -83,6 +122,7 @@
 
   function init() {
     count('view');
+    dailyVisit();
     if (preference() === 'yes') return startAnalytics();
   }
   function sync() {
