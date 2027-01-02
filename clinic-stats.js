@@ -11,7 +11,12 @@
   if (!pages.includes(page)) return;
 
   function count(action) {
-    if (preference() !== 'yes') return;
+    try {
+      if (localStorage.getItem('clinic-stats-excluded') === '1') return;
+    } catch {
+      // Respect browsers that block site storage.
+      return;
+    }
     fetch(endpoint, {
       method: 'POST', mode: 'no-cors', credentials: 'omit',
       referrerPolicy: 'no-referrer', keepalive: true, body: page + '.' + action
@@ -58,7 +63,6 @@
   function startAnalytics() {
     if (started || preference() !== 'yes') return;
     started = true;
-    count('view');
     window[disabled] = false;
     window.dataLayer = window.dataLayer || [];
     tag('consent', 'default', {
@@ -77,14 +81,18 @@
     document.head.appendChild(script);
   }
 
+  function init() {
+    count('view');
+    if (preference() === 'yes') return startAnalytics();
+  }
   function sync() {
     window[disabled] = preference() !== 'yes';
     if (!document.prerendering && !window[disabled]) startAnalytics();
   }
   window.addEventListener('storage', sync);
   window.addEventListener('pageshow', sync);
-  if (document.prerendering) document.addEventListener('prerenderingchange', sync, {once:true});
-  else sync();
+  if (document.prerendering) document.addEventListener('prerenderingchange', init, {once:true});
+  else init();
 
   function contact(action) {
     count(action);
